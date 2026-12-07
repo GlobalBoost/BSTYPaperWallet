@@ -4,7 +4,7 @@ An open source paper wallet generator for GlobalBoost (BSTY). It creates legacy 
 
 Use it at [paperwallet.globalboost.ai](https://paperwallet.globalboost.ai), or download `index.html` and open it on your own computer.
 
-![Paper Wallet](paper%20wallet%20example.PNG)
+<img src="paper%20wallet%20example.PNG" alt="Three printable BSTY paper wallets" width="486">
 
 The keys in the picture are samples. Never send coins to an address you saw in a picture.
 
@@ -13,7 +13,7 @@ The keys in the picture are samples. Never send coins to an address you saw in a
 | Tab | What you get |
 | --- | --- |
 | **Single Wallet** | One address and its private key, each with a QR code. |
-| **Paper Wallet** | Printable wallets with the GlobalBoost artwork, three to a page, with optional BIP38 passphrase encryption. |
+| **Paper Wallet** | Printable wallets with the GlobalBoost roundel, three to a page, with optional BIP38 passphrase encryption. |
 | **Bulk Wallet** | Many addresses at once as comma separated values. |
 | **Brain Wallet** | A wallet derived from a passphrase you choose. |
 | **Vanity Wallet** | Combines two key parts into one wallet, for use with a vanity address pool. |
@@ -65,7 +65,8 @@ You can check a balance at any time, without the private key, at [bstyexplorer.g
 ## Staying safe
 
 - For larger amounts, download `index.html`, move it to a computer that is not connected to the internet, and create your wallets there.
-- The page loads nothing from other sites. A content security policy inside the page stops it from contacting anything outside itself.
+- The page loads nothing from other sites. The logos and typefaces are inside `index.html`, and a content security policy in the page stops it from contacting anything outside itself.
+- Links in the navigation and footer open in a new tab, so a wallet on screen is not lost by clicking one.
 - Random numbers come from the browser's cryptographic generator, mixed with your mouse movements, touches or key presses.
 - Anyone who sees a private key can spend the coins. Keep printed wallets somewhere dry and private, and treat them like cash.
 - A BIP38 passphrase cannot be recovered. If you lose it, the coins are gone.
@@ -83,6 +84,20 @@ The page carries its own tests. Add one of these to the address:
 
 The address and key formats follow `src/kernel/chainparams.cpp` in [GlobalBoost-Y](https://github.com/GlobalBoost/GlobalBoost-Y): address version 77 and private key version 128 on mainnet, 65 and 193 on testnet.
 
+## Look and feel
+
+The page shares its colors, typefaces, navigation and footer with [globalboost.ai](https://globalboost.ai). The two typefaces, Bricolage Grotesque and Instrument Sans, are embedded in `index.html` under the SIL Open Font License. The printable wallet is drawn as a vector, so it stays sharp at any print size.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole wallet. This one file is all you need to run it. |
+| `CNAME` | Tells GitHub Pages to serve the site at `paperwallet.globalboost.ai`. |
+| `apple-touch-icon.png` | The icon phones use when the site is added to a home screen. |
+| `paper wallet example.PNG` | The picture at the top of this page. |
+| `LICENSE` | The license and the notices for the code and typefaces inside `index.html`. |
+
 ## How the site is published
 
 The site is served by GitHub Pages straight from this repository.
@@ -95,8 +110,8 @@ Every change to `index.html` on the `main` branch goes live within a few minutes
 
 ## Credits
 
-This is a GlobalBoost edition of [bitaddress.org](https://github.com/pointbiz/bitaddress.org) by pointbiz, by way of liteaddress.org and the bstyaddress.org adaptation by mendozg. The JavaScript libraries inside `index.html` keep their own copyright notices and licenses next to their code.
+This is a GlobalBoost edition of [bitaddress.org](https://github.com/pointbiz/bitaddress.org) by pointbiz, by way of liteaddress.org and the bstyaddress.org adaptation by mendozg. The JavaScript libraries inside `index.html` keep their own copyright notices and licenses next to their code. The typefaces are Bricolage Grotesque by the Bricolage Grotesque Project Authors and Instrument Sans by the Instrument Sans Project Authors.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The GlobalBoost name and logo are not part of the open source license.

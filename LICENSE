@@ -24,6 +24,7 @@ SOFTWARE.
 --------------------------------------------------------------------------------
 
 The bitaddress.org name and logo are not part of the open source license.
+The GlobalBoost name and logo are not part of the open source license.
 
 index.html is a single file that also contains JavaScript libraries written by
 others. Each library keeps its own copyright notice and license inside the
@@ -37,3 +38,11 @@ file, next to its code:
   window.QRCode           MIT License
   window.Bitcoin          MIT License
   window.Crypto_scrypt    MIT License
+
+index.html also embeds two typefaces. Both are licensed under the SIL Open Font
+License, Version 1.1 (https://openfontlicense.org):
+
+  Bricolage Grotesque     Copyright 2022 The Bricolage Grotesque Project Authors
+                          (https://github.com/ateliertriay/bricolage)
+  Instrument Sans         Copyright 2022 The Instrument Sans Project Authors
+                          (https://github.com/Instrument/instrument-sans)
