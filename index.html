@@ -1,6 +1,7 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
+	<meta charset="utf-8">
 	<!--
 	Donation Address: Y2bVk5gmxYHMt4Qkw8VSV5ewrgAi6nBjjj 
 
@@ -22,7 +23,7 @@
 	window.EllipticCurve		BSD License
 	window.BigInteger		BSD License
 	window.QRCode			MIT License
-	window.GlobalBoost			MIT License
+	window.Bitcoin			MIT License
 	window.Crypto_scrypt		MIT License
 
 	The bitaddress.org software is available under The MIT License (MIT)
@@ -44,10 +45,18 @@
 	SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 	GitHub Repository: https://github.com/pointbiz/bitaddress.org
+
+	GlobalBoost (BSTY) edition, adapted from liteaddress.org and bstyaddress.org:
+	https://github.com/GlobalBoost/BSTYPaperWallet
 	-->
 
-	<title>bstyaddress.org</title>
-	<meta charset="utf-8">
+	<title>BSTY Paper Wallet | GlobalBoost</title>
+	<meta name="description" content="Open source paper wallet generator for GlobalBoost (BSTY). Keys are made in your browser and never leave your device.">
+	<meta name="viewport" content="width=850">
+	<meta name="referrer" content="no-referrer">
+	<!-- This page needs no network access. The policy below stops it from loading or contacting anything outside itself. -->
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; worker-src blob:; child-src blob:; base-uri 'none'; form-action 'none'">
+	<link rel="icon" type="image/png" href="data:image/png;base64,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">
 
 	<script type="text/javascript">
 // Array.prototype.map function is in the public domain.
@@ -5288,7 +5297,7 @@ Bitcoin.Address = function (bytes) {
 	this.version = Bitcoin.Address.networkVersion;
 };
 
-Bitcoin.Address.networkVersion = 0x4D; // mainnet
+Bitcoin.Address.networkVersion = 0x4D; // mainnet 0x4D (77, addresses start with X or Y)    testnet 0x41
 
 /**
 * Serialize this object as a standard Bitcoin address.
@@ -5327,7 +5336,7 @@ Bitcoin.Address.decodeString = function (string) {
 
 	var version = hash.shift();
 
-	if (version != 0) {
+	if (version != Bitcoin.Address.networkVersion) {
 		throw "Version " + version + " not supported!";
 	}
 
@@ -5665,7 +5674,45 @@ Bitcoin.ECKey = (function () {
 		this.compressed = (this.compressed == undefined) ? !!ECKey.compressByDefault : this.compressed;
 	};
 
-	ECKey.privateKeyPrefix = 0xd0; // mainnet 0xd0    testnet 0xEF
+	// Version byte in front of a private key in Wallet Import Format (WIF).
+	// GlobalBoost Core 25.x and later use 0x80 on mainnet and 0xC1 on testnet.
+	ECKey.privateKeyPrefix = 0x80; // mainnet 0x80    testnet 0xC1
+
+	// Version bytes written by older GlobalBoost-Y wallets. Keys in these formats are
+	// still read so that paper wallets printed in the past can be opened and converted.
+	// 0xD0: GlobalBoost-Y 0.17    0xCD: GlobalBoost-Y 0.16 and older (address version 77 + 128)
+	ECKey.legacyPrivateKeyPrefixes = [0xD0, 0xCD];
+
+	ECKey.isSupportedPrivateKeyPrefix = function (version) {
+		if (version == ECKey.privateKeyPrefix) return true;
+		for (var i = 0; i < ECKey.legacyPrivateKeyPrefixes.length; i++) {
+			if (version == ECKey.legacyPrivateKeyPrefixes[i]) return true;
+		}
+		return false;
+	};
+
+	// Returns the version byte of a Wallet Import Format key, or null when the text
+	// is not a WIF key of the given kind with a valid checksum.
+	ECKey.getWalletImportFormatVersion = function (key, compressed) {
+		key = key.toString();
+		if (!/^[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{51,52}$/.test(key)) return null;
+		var bytes;
+		try {
+			bytes = Bitcoin.Base58.decode(key);
+		} catch (e) {
+			return null;
+		}
+		// version byte, 32 byte key, optional 0x01 for compressed, 4 byte checksum
+		var payloadLength = compressed ? 34 : 33;
+		if (bytes.length != payloadLength + 4) return null;
+		if (compressed && bytes[33] != 0x01) return null;
+		var payload = bytes.slice(0, payloadLength);
+		var checksum = Crypto.SHA256(Crypto.SHA256(payload, { asBytes: true }), { asBytes: true });
+		for (var i = 0; i < 4; i++) {
+			if (checksum[i] != bytes[payloadLength + i]) return null;
+		}
+		return payload[0];
+	};
 
 	/**
 	* Whether public keys should be returned compressed by default.
@@ -5752,9 +5799,10 @@ Bitcoin.ECKey = (function () {
 	};
 
 	// Sipa Private Key Wallet Import Format 
-	ECKey.prototype.getBitcoinWalletImportFormat = function () {
+	// version: optional version byte, used to show a key in the format of an older wallet
+	ECKey.prototype.getBitcoinWalletImportFormat = function (version) {
 		var bytes = this.getBitcoinPrivateKeyByteArray();
-		bytes.unshift(ECKey.privateKeyPrefix); // prepend 0x80 byte
+		bytes.unshift((version === undefined) ? ECKey.privateKeyPrefix : version); // prepend version byte
 		if (this.compressed) bytes.push(0x01); // append 0x01 byte for compressed format
 		var checksum = Crypto.SHA256(Crypto.SHA256(bytes, { asBytes: true }), { asBytes: true });
 		bytes = bytes.concat(checksum.slice(0, 4));
@@ -5816,7 +5864,7 @@ Bitcoin.ECKey = (function () {
 			throw "Checksum validation failed!";
 		}
 		var version = hash.shift();
-		if (version != ECKey.privateKeyPrefix) {
+		if (!ECKey.isSupportedPrivateKeyPrefix(version)) {
 			throw "Version " + version + " not supported!";
 		}
 		return hash;
@@ -5836,7 +5884,7 @@ Bitcoin.ECKey = (function () {
 			throw "Checksum validation failed!";
 		}
 		var version = hash.shift();
-		if (version != ECKey.privateKeyPrefix) {
+		if (!ECKey.isSupportedPrivateKeyPrefix(version)) {
 			throw "Version " + version + " not supported!";
 		}
 		hash.pop();
@@ -5849,20 +5897,18 @@ Bitcoin.ECKey = (function () {
 		return /^[A-Fa-f0-9]{64}$/.test(key);
 	};
 
-	// 51 characters base58, always starts with a '5'
+	// 51 characters base58. Starts with a '5' in the current format.
+	// Older GlobalBoost-Y formats start with a '7' or an '8'.
 	ECKey.isWalletImportFormat = function (key) {
-		key = key.toString();
-		return (ECKey.privateKeyPrefix == 0xd0) ?
-							(/^6[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{50}$/.test(key)) :
-							(/^9[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{50}$/.test(key));
+		var version = ECKey.getWalletImportFormatVersion(key, false);
+		return (version != null && ECKey.isSupportedPrivateKeyPrefix(version));
 	};
 
-	// 52 characters base58
+	// 52 characters base58. Starts with a 'K' or an 'L' in the current format.
+	// Older GlobalBoost-Y formats start with an 'X'.
 	ECKey.isCompressedWalletImportFormat = function (key) {
-		key = key.toString();
-		return (ECKey.privateKeyPrefix == 0xd0) ?
-							(/^T[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{51}$/.test(key)) :
-							(/^c[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{51}$/.test(key));
+		var version = ECKey.getWalletImportFormatVersion(key, true);
+		return (version != null && ECKey.isSupportedPrivateKeyPrefix(version));
 	};
 
 	// 44 characters
@@ -6043,9 +6089,21 @@ Bitcoin.Util = {
 
 		var B = Crypto.PBKDF2(passwd, salt, p * 128 * r, PBKDF2_opts);
 
+		// run the calculation in this window when background workers are not available
+		var ranWithoutWorkers = false;
+		var runWithoutWorkers = function () {
+			if (ranWithoutWorkers) return;
+			ranWithoutWorkers = true;
+			window.setTimeout(function () {
+				scryptCore();
+				callback(Crypto.PBKDF2(passwd, B, dkLen, PBKDF2_opts));
+			}, 0);
+		};
+
 		try {
 			var i = 0;
 			var worksDone = 0;
+			var workers = [];
 			var makeWorker = function () {
 				if (!workerUrl) {
 					var code = '(' + scryptCore.toString() + ')()';
@@ -6061,7 +6119,13 @@ Bitcoin.Util = {
 					workerUrl = URL.createObjectURL(blob);
 				}
 				var worker = new Worker(workerUrl);
+				// a browser that refuses to start the worker reports it here instead of throwing
+				worker.onerror = function (event) {
+					if (event && event.preventDefault) event.preventDefault();
+					if (worksDone == 0) runWithoutWorkers();
+				};
 				worker.onmessage = function (event) {
+					if (ranWithoutWorkers) return;
 					var Bi = event.data[0], Bslice = event.data[1];
 					worksDone++;
 
@@ -6075,21 +6139,20 @@ Bitcoin.Util = {
 					}
 
 					if (worksDone == p) {
+						// finished: stop the workers so they do not pile up over many calculations
+						for (var w = 0; w < workers.length; w++) workers[w].terminate();
 						callback(Crypto.PBKDF2(passwd, B, dkLen, PBKDF2_opts));
 					}
 				};
 				return worker;
 			};
-			var workers = [makeWorker(), makeWorker()];
+			workers = [makeWorker(), makeWorker()];
 			workers[0].postMessage([N, r, p, B, i++]);
 			if (p > 1) {
 				workers[1].postMessage([N, r, p, B, i++]);
 			}
 		} catch (e) {
-			window.setTimeout(function () {
-				scryptCore();
-				callback(Crypto.PBKDF2(passwd, B, dkLen, PBKDF2_opts));
-			}, 0);
+			runWithoutWorkers();
 		}
 
 		// using this function to enclose everything needed to create a worker (but also invokable directly for synchronous use)
@@ -6376,7 +6439,7 @@ body, html { height: 99%; }
 }
 #paperarea .artwallet .btcencryptedkey
 {
-	position: absolute; top: 174px; left: 332px; z-index: 100; font-size: 8px; background-color: transparent;
+	position: absolute; top: 160px; left: 332px; z-index: 100; font-size: 8px; background-color: transparent;
 	font-weight:bold; color: #000000; margin: 0;  
 		-webkit-transform-origin:top left; -webkit-transform:rotate(-90deg);
 		-moz-transform-origin:top left;    -moz-transform:rotate(-90deg);
@@ -6406,7 +6469,11 @@ body, html { height: 99%; }
 #detailarea #detailqrcodeprivate { position: relative; float: left; margin: 0 10px 0 0; padding: 13px 11px 11px 11px; }
 #detailarea #detailqrcodeprivatecomp { position: relative; float: right; margin: 0 0 0 10px; padding: 13px 11px 11px 11px; }
 #detailpubkey { width: 590px; }
-#detailbip38commands { display: none; padding-top: 5px; }	
+#detailbip38commands { display: none; padding-top: 5px; }
+#detailarea #detailformatnotice { border: 2px solid #2165b3; border-radius: 5px; padding: 8px 10px; margin: 0 0 15px 0; }
+#detailoldformats .oldformat { display: block; padding: 6px 0 0 0; }
+#detailoldformats .output { font-size: 1em; }
+.answer code { font-family: monospace; font-size: 110%; word-wrap: break-word; }	
 #vanityarea { text-align: left; }
 #vanityarea .label { text-decoration: underline; }
 #vanityarea .output { font-family: monospace; font-size: 1.25em; display: block; }
@@ -6524,13 +6591,14 @@ body, html { height: 99%; }
 	#detailarea .privqr .item.right { width: 310px; }
 	#detailarea .privqr .item { width: 285px; }
 	#detailarea .notes { display: none; }
+	#detailformatnotice, #detailoldformats { display: none !important; }
 	#seedpoolarea { display: none; }
 	.faq { display: none; }
 }
 
 	</style>
 </head>
-<body onclick="SecureRandom.seedTime();" onmousemove="ninja.seeder.seed(event);">
+<body onclick="SecureRandom.seedTime();" onmousemove="ninja.seeder.seed(event);" ontouchmove="ninja.seeder.seed(event);">
 	<div id="busyblock"></div>
 	<div id="main">
 		<div id="culturemenu">
@@ -6546,7 +6614,7 @@ body, html { height: 99%; }
 			<span><a href="?culture=zh-cn" id="culturezh-cn">简体中文</a></span> | 
             <span><a href="?culture=ru" id="cultureru">Русский</a></span>
 		</div>
-		<img alt="liteaddress.org" title="bstyaddress.org" id="logo" src="data:image/png;base64,
+		<img alt="GlobalBoost-Y Address" title="BSTY Paper Wallet" id="logo" src="data:image/png;base64,
 iVBORw0KGgoAAAANSUhEUgAAAkIAAACACAIAAABoepHBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAH51SURBVHhe7f0HnBzXeeYLV67OYXryYCJmkAmQYAIBkhKTKFKJEmXKsmVTq7VJeWWLsn/X1npXdz9bV+vP1/6tLDmL+613qXUSJdsUJTOJQQwAA0gCRMbMAJPzdA6Vq77nPdUABiDiAAzy1oOZnkonVKH7/Ps59Z5TvOd53P8BYqfJW7bFc7xhGIIoGKaJ7Y7tYJ9Lu/GPXQqexzECvfCSJCGpoiiu46qqgv2yjC3skECBAgUK9D7Q+xFjqJBt24CKaVqonssoQ3I9TgBgBEBIFAAa3uN4x7Ydx7Esy3Zs18WRHPZgPwgkgTkiHUoQ8zzHwX7XJxrSgkQsM16WJAFZimIAp0CBAgX6mdP7BWPEGfYHUPIIN1ilbT6WQCOeF4CrXD63uLg4P7+wsLiQzxcq1Yqu6fBV2OW6SEipcCQQB3qBYyFViUQiiUQi09DQ1Nzc3EiKxeJUFOchDQeu4ZfSUCrADOsMcgHSAgUKFOhnQO85xizUwXVFWC2gizkxDjCibj1mu6rVyuTU1Cg0Pr64sKjpmuuAOv4/OgqeCkmIOuCOfy4EIJ4hDVuAKSyBWcQrSJbleDzR1tba19vb2dnZ1tYGRvrU9FnKHBplIZDZQyrZTxgoUKBAgd6Heg8xpuPX81QPmKkjhkT44rj5+fmhoeFDhw/NzM6a7CYW/BIvyKLAKaIREsphvqjyRYUryXxV9HTeM3nOBqvIRgmix0tAo8uHLC5s8QnDS2puUnfjuhOyXcF1bM9zgC1kmYjHe7q7165Z09fXB9/mo89/YSxDdlRPjguz10CBAgUK9P7Se4Ax19FdW5fUBJmuEyJDVSwW9x84sGfvXmAM7oy6+kRZlZy4nE9L00lxJsznJEFjtkl0OMH1BGSCE2BZkZUSJWV0qgYsruxQUZKkqPmSFlG5aMiTBM525aqdKNlNeau9YDXqturYtuvaSByLxVcNDGzYsL6rq4tFdpwk28jzgiLK0fp6oECBAgV6f+jdxZhneZzpOYIgnWRuQKypqSnQ68iRI5Vq1XU9UVTiarVFnWgOjSfkgiS6pi2QkQK3OAE2inHLBxhW8QfZEMbUcMis1TTdSCSTjmOpaqhcMY6MLnT2rBBUeeTwaE97uCnB856OE685iazZOat1Fcw0CKjIFOiRSCTWrFkDf4YFv3q+iHa8wXMSCqlvChQoUKBA77XeNYyhFJ3jRI5T6huYbNsGuvbs2bOYzWLV9XjRLbWpRzsiR2NSyeElmwsfOFJaLBg3XN1FnAKyWBQHqzWZOYrMEHnXdh3HwR5RVkq5BZH3YukWbJJkeX5uPqrY8YY2NRJVBOfZF/au7G1NxQSOTJgt8rbEW4ajzhs9c9aaittIXY6uIytKX2/vxk2bmhobqaInZKCa7CwoGCRQoECBAr23encwZrOfUH2NCdQZHh7e/dZbhUKB3c+S0tJUV2hvgzoHQtie4vLwPZISjru2OT461tjeFw5RwKIflEjxIDyfLeqcqEzPFXPZ0tUbOzjXEWS5nJsTBS7e0OG5liwr0xPjsRCX6egTeH5xMetoOUeIt7U2urbFBow5vMd4xlkib1as+IS+fs7otxwe9kuSxO6u7s2bN2cymXq96zIZRIPoj0CBAgV6j/UuYMyP36B4wuMaHx9//fXXs7kcnBTQ1KoO90T3xmTNdlWXlzlBBsBANooWFCXYo8nRwVBqRaFsHRmZj8XCIBY21nRr1+6hq6/dkIyro4cOWGKiuTGOVIWFGUkUUk3tOAb5zE6OhENypqO/ptlHBwfXDjQ1tvfo1SrzduzFcznP8QAz+DPPkgTDdvnxav+4tsGwFce2ALP+/n7ALBaL+fU/JsDsJHMZKFCgQIHeZb2zGHOssijDhJ1wLfBer7322uTkJIoGwdrDQysT+0KS5XghDgDjZV6UwS4aLMY6IlE7lxemjuyvWMrGa64Nqd7O554rmtHL1rTzohBNp6qlytxs1q3OcXI8lU7Co2Vnp2RZamgGxlzTdgvzE41NjVy6Z2ZsrL013bV6bX58hHwbG/OcL9RSiZAiibbthy86nAuXZgq84XrOeHnlaGWjYQOllhoKbdq4cd26dUsCQCzbrEpKqr4WKFCgQIHedYm/93u/V1+8pHKsqq0XRTnGw1r5Wxxn3759L7zwYrFYEGW1OTx1RdOLXen5si65QiwUjktyWFZCsqx6gjAxU8yVrIZUFDQTRalaKZqmlYzHDU3nbK1aKYFMnuNaDr9n79jAQKdWytqeEIlGUJBWLfG8EEskwOiaZnhWTQ1H4yGlt7dz5MC+l7YfWNXXIolirqg/9eyb7b2dus3NTOc62tPYKAKiooIfj1dhCtPhXGf8EMdzVbfVtp3p6SkAuKGhIRr1QxZFQVBMLQvYIgnbEihQoECB3lWd1Nd3qWSbZZ4XlWiTINYZli8UHn/88TfeeMP1uFjIuLLxmc1tr4VCytiC9PKrw4eGF8OxpBIKy6FQoWztG5zu37DG0vI/euoNl6M5okKRmGXoNIDMdYHAaJin8co8//xP31zTk8Iu23E5z2UTcQB88HmSS4OkBZo+UeAlRfU8t1oqKoqwssUrFqscL+zbd/CD17StbG9oTqjTE8OVmgPiyoqihsNKJK6EE1IoyclpXo4PNB3Z2vFYc2xBkkO5XO6JJ57EicC90YnxghJpBMNwyuxEAwUKFCjQu6pL7MZAC8es8KIsSscCOjzv0OHDLzz/fLValWW5O3FgU+vroZDgiXFRiXV0drWmpenJiXRLR4T69uS39h5IxuTmhngmk3Sr07M5s70ljWzLxZwgx8IhxTA0kXOj8bRl2RGxPDyW4+RIOq4UizUgxQFeDM3x+HAk6rre/NyCKjnRZKOqKIt5Lbcw15SJN7V1ZLMl0cq3dnaramh2PscZuURDYywa4UVp98HZqdl8Mh2DtyMrKcgeB3/mdiTGolK2ZK+wXWFubnZ6erqlpSUUotOkma9E1dILgiCBo/55BwoUKFCgd0GXGGOOVZPUGFpzf9WyrO07duzbt8/jhJhau7zlhY5MXlTSL7w8MTDQLUoKLFQs2aDnZ0YnSwP9nSBCbnEqlyt1dXWJslQr5yvlcntHO7xdpbCQK1mtrY1zc7n+1auqlRps18ort6zeuF7hzERLx4qB1XpxMRKLdW3YnGlt16tlJRzpv2JzW/+6bKE2m61VNXvTletb+9ca5bJt1myj0tzeA7IePDQcD3Mdnb2SJH//hy+l1Np1t3xwZnoxX6hlGpOCIPKAkyA7vBxVqx2xwzUrbngNlUp5ZGQkFoul02n/ZEFuz7VZZEqgQIECBXqXdCkxZtayaMrR6Pur5XL56WeemZmeFiW1LXrkivbX4FRGp+1sLdTd2TQ9tdjenhFo3g1ZFPiZibFYqjkWCbuOUSosSqFEPBqCtbLMWjrT7HFcuinT3Lc6V6i2r+yp5Au2aVi2k5+dzU5P1iq10uJibnbaMm2tVivMzhSzC7ZpW4ZeWVwoLc6rktDcmGxtztiGWV1cgEGMxuJ6tZTKtNY0c2pseOVAX0OmZeebhzOh0uXXXCMJfCGfHx0a7B/o5wROkAhjPI/zEjmBb4+PyXypZHeZpj0+MeG6bmtrK81BQjEprm2UBVHxVwMFChQo0DutSxOpiMabBmCJynEfNj8//9Pnn9d1XZbEgeQrHRl4KUkz5IG1Kz3HFiQFVsytFXneY/P7ivtffX66KH74tq0uxw/ueXVkxrz15msmJyaSiSjPy+CZnEiWFxc8jjd13XFdm57PQrMJ02NaHPa0Fn+GezYjPv5JkiiymA2RAhLZKpPE1mVZiTQ2To9Nj4/Pb7q8p7GpFQDc/uL2jpZk/8arkM+Tjz/blBI2bbmJ592JGbqplk6GLMO0bd1xNN6tVjR578KNmqm6rtPT07N161YYO//cbaOES3GiWzVQoECBAr1jujRuzLENSQFv6reFxsbHn3/+ecs0w4p7edMzmUTV4ZJ7d49ctWWjY5kC0OU6nGNQRAZFYViqqkiiNDc9JoXT8bDSvGqDpEojE/mmjraQohpazXJsvVy2LNvQ9FK5nF1YXFjMFouFWq0Mroi8oypcSBXoRxEUhZclz3UNQ69WyqVCIY+fSrliWw6L46cYEHglxzDSzc3969bIvGhXAFS+lJ9r7eoNhSKDR6b1wmRP38pkS/NL2/fNjB5p6Ogr5nKphjgPQ8aLHgcLabZHh0pGxvQS+XwO2F6xYoUfiy9IKgxf0LsYKFCgQO+CLoEbM2uLcih1vC9x+MiRV195xeW4uFK5vPl5SZEEOT4+UdBzs1fc+AEasIVSRfpXLBtPPL7j537uJh5OjhcP7nzhyJT+wQ9co8oCL4eBHK2QNU1YIKNcyM/OzlSqtUgs0tzSmGluUcNp3YmVNaWky1VdshzZdkWHZlzkBM4TBE8WnZBixxQzHrajiia6xVJhbmFuLp8tgmPNjc0NTS2hcESFW5Rgz/Aq2Z5drhipTOMTP/rJpnWtfZu2wGK+/PRPbMfb9qE7Duza3dLZFY8rju06NAOIYRllwa3un9+4UOu3LL2hoeGWW26JRCjo3/NcSy8o4Qb/mgQKFChQoHdIF4UxtPKOpQNgIvwH09DQ0CuvvgpbllQWrmjb4YlhUYoq4fjg3kPFxfmrbrotrNJtI/zm89UdL7yWDulyQ/+1V69yXW9xejza0umZtmDVHMu2LKdcyk6MDJWrteYVnV0Dq+VY+2IptlCK625aUVPhSCwaUpWQIooie0IYheDTkGl69BhF5IMlcGCabtQ0TauVPaeYUEtNyUpUnF+cHpoYGnR0bUVnb2PLCjWkirIshyM1TxobX+jra0k1NJjFrO1y86ODI8PDfVds62jNoJKlYmVsulAq1RyztnFDh+dUBLc8tLBqqrbRtvRkMnnrrbf6o8o813EdAxcnGFIWKFCgQO+cLgpjtlEW1Th1oBFFuOHh4ZdffpkXxAZ1dlPbKx4fFZSoJIeVUHjs0IHC3DSf7L3mmnVsqniel8Jo4fc+99jEbPnaD34wElWkcMIsFW1DtwwjOzc+PjIYaWgZ2Hy1HO+Zmk+UjeZIrLUhlYpEw4IAR+c5LkhBL+yWGInqRAxjL/BcHC8JbLorvBI8Ocu0yuVqPp9z7PmmZD4Vmp4een368IFUMrWid104Fhdl1DfGhqB5e94a7lvVrYj8oZ0v8NG2zddthglbXNR2/vSpxnRsy+0fKeWztllz7KrglEdyveOVK01TT6WTt916m+/JIFODJwum+QgUKFCgd0rLx5hllHkKogj5DBsbH3/hhRc4XsioM5uaX3GlqCjHJCUsSTKMjl6uHNnz2vSicfUHbm5pirmew1gjaYW8rVfDja22rrkUl2jOz4xOTx5t6V/Td9l1c8WWXKktmVzR1NSgyAo9wpmJlc/qDcNFAsj8+A7aSPzCCyQggec/hxPFUXyHJEuShD1IVylX5xcWXGuqpXHeKrw19MYLIVHpWnlZOAqY4VhZt12tUkllGvc8/3j36g2tPT26YT/6gyfX90Ta1189N7PY09NiYZOlEcns8mi+Z7R6lWXqmUzmtttuU1UV1XEdE55MVk965kugQIECBbpUWibGHLMCPvCCyibO4Ofn53/yk5/AGaWVxStbX3SEmKjEZDUsyfQIL0GQJDU0N7R/cuzo0Vnnpjtubm6MOpZrO+7k5Fx3X7deLgJg+ezM5MRo26o1K9ZcMzXbbLm9He0rYnF4IzJeAALKBcnqyHJcGy8UoUiz3buuQ0Tz/Rg5MfwTUDBJpAWskoOjs4V3FMAYRVGw1bLMxcV8NjuRTk1K1r6hnS9EFLWja5UaRuUV3eZHRuZWr26PRSOuZT7yz8/0NFiXf+BDNHmxqJjlHEVKmpZlGY5ZFp3SUG5gQrsCq+1t7bfccjNgSBW3dc6zJCUgWaBAgQJdei0XY07F48IAGAhRLpf/9bHHDMNIKJWrm37CSVFBjRPDJEWAWxNEHARyKNHk7MihycH9h0croXRHY1OyqSXT091iVMvVanli/GiitaNn49Uzs62u19/Z2RUOhwlZwA7R55jncl3LqsfYU7w9OTB2DCHMPxXq4SSMsT/4pW5FsJREfxjOONM0bcsCyeLxODwacJjL5Wdnx1KpMV7be+TN15oaGzNNbbIiq5GEZ5uiyL3w012qObN52wfURAoGC/zybKqB4zqOCZTpjlERneKB7KZpY61tGwMDA9u2bkWNcAzn1SQpzq5coECBAgW6lFoOxly35riS5/KSTAB47PHHc7lcRHGvzfxYUlRBiUtqWJbVJQwj3KEsIZwE4RzbpDI9Ry8uGrXqwuJc1RJWX705X26v1QZ6evrqIRLEJcKUTwLbsm3bYrbMd1+EMCCEFmgLbSfkoRj4MXJh5BPx4qPLd2RYRF0kmiuLtoGFWk3DllgsJssy2JjNAmZDrS1ji2NvlKZHYarCkQhygDM7+NqO1rbW1tWXOXqV56ge7OkujGNgmgFfpzlWRbCLb2ZvyJkdsItXX3XVhg0bQF3UThRsQVDeoUksAwUKFOj/WC0DY45h6B5Hw4nx+8ILLxw5clRV5c3xH8XDjqAkpFAUjT4sDjGDsCHCFXECTzTy8Er9f2j60bhrupbLFdNdK5OtvaNjnR0d6zKZBtDFL8avGDNerN+Q8QvyRzrjH7bQdrbR38swRnfqkEndiBHG2B8mf+wzfhlY2SKN7vJKpZJlWclkEv4MC5OT04ZxqDE1MrF3V1TxUqm0qMiRWHJ6YjoWjcRjMue4KIbAiR/bY/WzbB0Gr2obZc+uvJb/aMWMoBK3fehDYJ9hWqhhOISqBVGLgQIFCnQpdYEY8yw0yOAIHI+qKocHB3ds3wEHtir0XEdigZMSaigmK6oow+xIBAtGEJDFI//C4dWxiTfIoVItu1ykY93A9GKjZa3v6+sFQuqlMPlswi8ETPg4Q2KKTaQIxfofHINlOpheKPoD8IDxI0BhyUcVhSuS//JX/BdwlupWjwah65DNZsGwpqYmELpSqYyMHGpvPaovDlUXJhOJuKIqSjjOuxbnmMARTzPos+qheJCMfh3dMNhsjSVNt3dVP60bTjQW/cTHPy7JMtwkipclSxDqQYyBAgUKFOjidUGzeHgcb+kG0UKSpEq5/Oxzz3k83ywd6o0fcvmYrEZkme6HETVk8mrUw0fJgCMySgQf17Vsu6ZpicbuTH/v0EhnQ8M13d1dS55FSQIdCEbslxBFeVAm7C8BCzkBdGTyPM9k03UUi/lCIVcqFmu1KmwRygSoiFUMUXW0sdAP35yxvAlsVAqZOD4SiYTD4dnZWcMwGhoaMpmW2bmoq/BtHbFyNufaFs+cF++5lIBDBXB65P9QiG0zTFMvI+DmCp4mOzNFfq2m1WD1Vq5caeMI11VkKjToWgwUKFCgS6ULcGOuW6tpouMYaPvDqvrjf31sYWE+pmib44/wckIJJUIhYAwmTJIV+dCRxX2HJu+680pF4es+zMWPB4YBPun2PjscPXJ0ZX//ZdFo1AfJ20XEgtth9CMvZtM/YKdQLAwNDe7bu+/o0ZFisYD84Z/gomRZRla+4KsA2ng83pBp6O7qWrV6dUdHB1G2Pt0iYEu9ouSr3lZ6sVicn5/v6uqCQZybm89md/d3zZbHx/RqPhSSYeLIZ4KCnCd4/PBYdte+sTtuWo/qcnQLzzIM3dbLjpkfql694KyzbeuG66/v7+/XdF0UcG1MWQ7CPQIFChTo0uj8MWaBI5UqPekfluXAgQOvvvaaqqjr1O8nwq6kJsEwRVGJYQCZrO7bs8fWiysGLmtqbEARjsc5sE22pYRiifbukhuaml6/etVaVa1P/3FagV6U1qERZVidX5h/8YUXtm/fUSyWunu6161d19nV2dTUjExQLrhCpo0mGmYvMGEsva5p09NTE+MTC4vzqVTqsg2XrVmzBkkYyeryi1sqnOzw8DA8WWNjI4obH9+9qm/cmZ8rLk4pisgwxsNsIpPXd+5y9UJH37p0Mm5ZFPVBE2jpNcsoOUZxr/GZqonrpH7qk59EQTiXaESWJJQY3CQLFChQoEug88WY65RKFdFxTUAKHumf/vmfXY9vFXf2RQ9wcjocicuqKoky8zj0G860cKGYm5+1TYOGdHmuaTtyOJFo78xZkWz28lWrVp/SkXiKUDGfYXBiO3fu/Kd/+qfJycmrrrrq+utv6OnrDakqdpFDs20/WtGHFhLSvThUArWgutDtMJ9YcE/VSu3QoQNHjh7JNGS2bNkCRIF2Pskgv9ylGh0dNQxj9erV1WpteHjXqt4jXHY+Pzvuk4z6K3leTTe6ctTKTltazYQXsx0KwjRMS69YerGoq8PeZwxD6+vtvfmmm8vVqihIYdVRggHRgQIFCnQpdF4YI1Q4dqWq4eB4PP70M0+Pj41FZX1D6HuCnFIjCVUNK4p8jBck0MO3RkgCusDKiUok2tpR4lK5wlWrVq0CX+q5n06+D8Prs88++/d///fRaPTjH//4FZs3J+JwPLZFnYu2Ty4QzAcYXpkbA618NLH7YKgOuwFG3Yh0q4wF2vP84uLirl27TNO8+uqrm5qafJihSljwK3Bcc3NzExMTV155paZpg4O7VnUfduZnygvTioozpLyYB6QKUMAJOG/hhehqGLpplF0jd1TfkvM2YNMdH/5wQ0PGssxoFMhXJKn+YJdAgQIFCrRsnRfG0NyXK1WgAy1vuVT818cek5VQr/f9dLgqhVKhUExVFVAAXsy3NsAB4OF57PYRc1ScKCsNrW6ieS57zerVa87CMJ9ewMlrr732V3/1V4lE4nOf+9zlV1whiaIJRBArwC02Ygyv/v0yxg/GMR9jFM2BHAAvYhe7EQbVqUZzitA6DgOZXn75ZbzCmQHPrO6kU2CWz+cPHjyIY+DJjhx5c9WK/frEZLWUDSmixyHLunEkkNF4ANeiYA7HMk2YMFMvmnp5kPtCzfAyDQ0f/8QnkAmKD4dC4XDwQLJAgQIFulidG2OAB/5VqlW0zclk8tFHH83lcklhfEB5ilMaQ5G4qqoyzVVId4sAC1kmQrg0mQYLeiC48I4ST/b1jkxfu379ZaDKqZbnmHxbhfy/+c1vTk5OfuELX7j++utBHX87RL2H/lBoGlNMw4ohxjZmhlAee2xm3YYRVKko350hHxmVI4DBoNEBfqGlUmnnzp3pdHrNmjW+XaNj3kayffv2bdu2rVAsjo/t7E3vqo5P2rYuy+wBY4zWqCP7RxizaI4RxzAMy6iYWn5e75qX7zBN7cYbbujq7sb2aJjCYUKhgGSBAgUKdFE6d+Q3GnT4FXADrmZsdHRhYQEcanaes7gw3A72MmhRzyFDjOvYtknhII5lOaaJZStXNpNdzYdH1w6sWgNGENxOJ6TF6/PPP/+rv/qrvb29f/mXf3nTTTf5j1QGVxhaqIsS5Qgiz6hJhg/schwOUGMkI87Rsu3BFZFxI5yivrIiy+CTY1uwSMjhOMMgGL5bbrmlra0NMKtUKqwHlVLWd1OQP5dKpVatWvXCiy/i4KbmyyZLq6yQYtmeQc+DpmfKIA1VBGePv6yPkXlCweNljw+l+IOSu4Cqv/Hmm6g2duuGjitbLyBQoECBAi1X5xg3hta5Wqlquo4WOhqNPPvccyBTwt6TkY7yUlxmE9hbLr+Y12l0sCLRzBZknKiTj9p0MKxQ6VjdeWR+Q1//tZFwCE33caOz1PH45PiLv/iLH/3oR7/7u7/7kY985HgQIw6jHIkrHrkqGneFbeSzsJn5HyYUSfKTEPlY5yH1HzJPRlZRRh0VFYfqug78+Iz0FY/HV6xYMTQ0hJxgkvy6oTTax3KNhMNA4ODQUH//ylJZlVQ9N31QpMrQtMT+iWOJjuZ43fSGx7INqTC7i0e/vDGjha6oVSrhSDiTycDj0qXgOFSSiggUKFCgQMvSOdwY2lmTzWaIBn1sfCKXy0kin7ZfsjyV5yXgAvCxBVXNZF59/dBTzx82bZq3HvBj46fMcrkihLlFvbeh6YpIJMxMG2HOBw7klwKGgSug1/j4+J/+6Z9u3rx5KeGYWOwhgxJZHM6DrbJggiiWwqLbY3RbCr/YQEIFsJfm/6VIEAe50QNamINDxgBkLBbDaj6fr1ar9RIYUS6//HLkMzMzwxJSdn4l8Yo69/X1gWRAXXt761xxfceqjdPTk5puojCDGVDWpymOTpVe2XmwqSlqe1QgJ0gur0S8UcmaxgXds2cPNiJzwzRxRn7RgQIFChRoeToHxnL5PBkXx1FU9dVXXkFDrWi7Zd7geJkjI8KBIUeHxjNh/lO/+PEP377xpy8d0A0wjJ5eopvm+PjIioHNBWNjY1OGWnk03tT1RtzxCQY8YDtY8lu/9VvwQ1//+tcbGxvZnpN0HGqgC4QkBEPyPaDGCbFQxPofJgo1QRFIAqqibDJzx7oT4cvS6TQWpqamwDx/I9TT04OagGR1TLIfwhiLKLlu69bdu3ZVKpWu7u4j2Y3NHU3ZxQXdMHFKmuEsFownnt3vufpnP//x9s52xzJRKHtujOxwoWjtOUFUFhYXDw8eRjVMw8wXCsizXnCgQIECBbpwnQ1j1ATzgmnZwMXk1NThoWFN1+PGDptTeUEEW3CALEtXbe574smdL/7kZbTXd3/uzmqtBvsGJ3Ro/4Ertly7Z3wlwIAjwSwYHB9DgAKab3JyzIf99m//dmdn51e/+lV/bvvTCiAh0SLdc6qzCn8ECtnADhRBnoxukeE4l46kYMV6ZAdesYHmEFly0wtCiW1tbfPz89lstr6J45qamjKZDE2xyACImhLnKMDEM03r9g/f/ugPH1VkJdU4wGduXZidqWkaDnM5YWF2/jOfu2XDlRvH9u8vzE6SV6RbZfBoosfLYeeIWZ3OF4ovvLgd0AX5UBbZtUCBAgUKtFyd7d5YoVisVKsAUiQSfva552AjUtJcq7yPk2KSHBbp2SsQmmjphluvLS4uvLRjUC8WWltStZpWyGVdR1Dar482bksm437AIDkaSkBM8jvWsPRf/st/gQMDyc4Vtocs6N4YiEXc4uj+m2WZPmdYVjSZIe1lIkAwSBDzjlEPNGP5nAQPLCcSCdB0enoa/szfBa+GSpYrZSDQN0x4xR72irNxj46M9lHspbu6y3lz+4vppgyM38arN00dHS1n5wFonCuOp3gPn9l0o9C0DC1rt5dKxZ7u7nAkApJhXyQSTBYcKFCgQMvU2dyYLMmGacCQAEuHh4ZESW7kdjMrxqISyABRL1+5UDjy1t6uld2f/txHVl+2qlQqm4ZxYM/g1ddvmaqsacikWBci9exRW+5HELKOPnDir7/z15VK5Td/67eOB3ScSUCCDxifJZSn57EwDrCJwuhpN8k/uO7DcACRrx55Qj6M4vD9g05WQ0MDbNn+/fuBbeQM1sKoIedajUYa+B2MMGfMkzlr160fHDyEmne0d0yZG+OJdHZhwdD1kUNDhlaj6rnc4FjpxZ0Tuw4u1nSb+jaZIUu4BxWJx7nvfOMNmERkizOo1yBQoECBAl24zoixarW2SA8usUGI/QcPGIYREo0IN+5yaHYJBbmimSubvCBST55tzY4cObrr1Zmjg4amT46Pr143cGB+RVdXH6DFCxxcExiAH2rhQQI05La9Y/uLLzz/wu/+p/8UCYepD/BcQqEEI48DnmSF+gnZFpei3FnOTIxXLE6SYEIPgxZYfAcNza5ndAbBFa1Zs2b37t3VWs1nLUhGs0pRWCNVmWBGXZeubhi33nrrk08+GQqHTLFn7ZYPHd5/RDd0MM80nULZ2LFzpL+36fO/8tGPf/KGcDhCVCR6SjxnJrkxrAwODmk1Al6xQDPz12sQKFCgQIEuUGds2dWQSuCxLFmWd+/eg5Y36R1xKRRP9HsFEzHRMa3tr40Nj5dsFm6BRt4wTF3XZmdmVq5dX/ZWhf3oRNc1wUNGAkAANMNasVT45je/9R/+w5daWlqwj0GHMeqsYsOrYbBEj4EKrgqrcHIh8ITJ/xPGHzUE1IFhcGI+RJaOFTutUDpwt3Pnzn/4h38gOjJFozGckWkCZ0RKwzJZL6GbSKXxZ3pqurW1aaQ00NvfPTcza1kmasUJ8i/+yl3Jxswb21//l+8/q1V1OjFcIl50OSXp7BUltVqrDg4Po3rIMBwO12sQKFCgQIEuUGds2Scnp0yTAu3gFaZnZkRRSbiHHI/A4Lo03X06k77s2sv/3f13bdzYs3vv9Jv7Z21st+zZmcnV61cfmGvrWNEFmyQKnK4bIADYBQyAV6AY4PLnf/pnW7dtu/qaa0A+lIIDQLJzYgw0oleBJ0yF6qBCUlQVfhG2Ca++kJ0gCCFVDUciCnuAiw8zP59T5JeK0v/rf/2v+/fvv/3228FUIJw45rmyrNhkJ1mIP2oPIAPMhnnTTTc9/ZOfYK+nruhetw1Iw7mA1Zmk+tQjz/zo0e2z09lPfeq6pva0yZ7+7HG8x0uKMx2WDNR5zx7wTMIVm5qaxiqrQqBAgQIFujCdcTKqqenp+cVFQGL/gYNPPfN0U0JeK/yDFE6Gowm4H2yHXUPDL4hCY0tba0+vbBb37hnUa9WRkdGbbr11d/GOjRsvF0QRrDFNGnZGUxoyASVDg4f+9Nt/9t+++c10QwOFGgo83d2iuEPwhiI48G92dvarX/1qR0fHqTXEEXRXTPzqf/yPaP3J2dEoNdZdyWCAQumeGBO8GtwkYEY3z84s0AqIAsPK5fLX/u//G26O9VICrhSpAVMKQhLmcNqcAGsFHMJZIuEPf/jPl19+ZTKVmj66wxl50LDsTGNjQ3NboqWrKROtVmujB/eVi2XUEaYUGDS0sl7JzXo3HS01S5L46//hi0BoMhHv7uw8E2IDBQoUKNBZdHqMLSwsZgv5crkCK/MPDz88OTnZF59tl15Uwg3hcIw8EFjBYiUkkQYm247X1NQ0NzdfzC+m0k1u4spI96czDelIWDUt6voDloArPw3Q8jv/1/9150c+dvuHPww2iGwOQ1mS6A9gA0gIAjg0NTX153/+53/wB3/w9hpiC/wQsmV9lQQyEo3vopBCUSB6UTA+m4NKOvb0mDNxArmDUr/7n343lUx95Td/izhKT92k0Hzq7aRbbwySjgm7CAzjeNTIIwdpVyqlx//1iU/efffBQ4cH5H/dueOpjhUrRElmpdUDMx0CIZIgG0uv1bRavmK1HTRu0rTyPZ/+dHdXJyqZSibbW1vrFQoUKFCgQOet03cqUmgDDel1NF0HTgRBiTgjridyvAC/YzlcueYADdRUe57JKDIzM2uaRk0zOzqaZ7TueCyKjS4siEn7ydn4vHGcl3dsBw+2bL2OnpJMacEez2Sk0HXdJwdW/JqAP76vOlmyqiiEKcYroAWY9NgtK7CMgjA8GvHmR3aAYfh3JoZB5VLp13/911uaW77067+Ow5BQ1w3UAYz0XRpypHNxKcYfq6ipye6B4aTisYRlG4V8vrExM6uvaMg0Vsplm+YPocOQHEYTVF4sOIUK3BtPgwU4UbZnVImCSA4PDuL8cHAkuD0WKFCgQMvS6TE2MTUJ5gBRs7OzmqahzVWcWWCM+SJPlaWQJB86UtwzWJjJmpbLOy5v2VatWsk0tS5W5EiqCy04MKdpum9mSI5jOTZw84/f+95dn/ok2IJN+OdxQB09pEs36BYaIwfF4mPBr8zb3ZhvmPBC48Tg3rCJYk/oyLrYjBvIDRvr/ZinE/YuLi4+8MADa9as+dKv/4aqqiAr3RLzaKYo5EDj0hwayo0t4BIKwV6K42BIxgE1Xb/yqitfefXVaCQyW23t6u6uVjWWA18z3MkFY/eB/NGx6vo1nes3rGVnwsNseq4W4fJYGxkZxXkin9m5ecMw6tUKFChQoEDnrdNjTFFDaLXht44cPQqchLgS52kumQkas2W7zlVbr/jM5+78whc+um7dwMKiiXzQrMNLNTWmjy42NDU2wMrAAmk6uSy094xjoJi9b98e1+HWrd+AVptttNGOG3A3TH4QI5iBrAhLcH5LpolaKjAAdBIlkVkcohoZLvqtv/rw8v+dSQsL83Bg123d+qv33c+qCYh6Na0GOBqmwTBGfCVjhX/0h6we6oy/qC0ZMtvt7u4dHhrETjncaApNajgKBHKcq0qhq6/a8Cu/+olPfPoWTxLGR4bYfCjImxxt2J5GHXO5fL5YRKaornKukXPnqeHhx799/7Zt7Er42rbt/m9/+/Hh+n5o+NvYve3bS7bU9fj99SQndLrDlqG353yJMj5fndepneagc2gbXdzHh9/VU3m/6jyu3smXnL0Pz6z7H68ft3z5VboEGZ22rheQ70UmD3R2EcbQjPorx1WtVNEuwzCNjY1zvBBx59H6AhY4EI07/NnrL7/84pNPbH/2GcOo3nrHlmQiBI+iqFFR9IpOhyzLgBOL6aM+ONbuO3Avoij86NEf3XTzzSKbigmoA2lqGgGjpsPEEC6Qyu9aBKiYraHbYISXkz0Z3gX4BamQp6oqkiQWCrnDhw7u37dn71u7h4YOl0oFRaEbY6elGHKbmJz44v2/9uEPf/iee+4BXVBJwzBRBiAExKL+zB26ICx2+b2IqJcgwneyE/NPy3UAp7bW5smJiYZ0YrKYbm5qrEK12tqNK3PZuZ8++eSOZ54aHz6kVXFJLXa3jGqv2DOiJKOomZkZVAanPDMzy6q2fDF+8QMDdz7M3fO1oSFk6+uhr6078PCdAzxrcOmjPfCVHRy348BQPd0J3fEdlmDosW9trW+5VDqW8yXP+Hx1XqdWP4h0ck23fuuxE9eTaQh67Fv3cTt2PPiVOwfo4i79ovB/pPyrh8ty38mX+L5vHb922x/or28k9T+wnW09+T9l6331i/2dO+pblq3HH3mQ/jz4yMUD4/R1PW9dZPJAZxdh7O0DqkzLYAbKml+YFwRRseccdl8HzT1ZFsfWNZ04ZOjT4yNvbN8+N7+gadV4Mr1QcMPxNhg4SRZqNQorrxsxhrNCPjsyMrb+Mlgxek4K5HoOxcibho8FcmTgoeF36LFbU2wjVolbJwvrsFzjY2Pf+pM/eeCBL//1X3/njTd2Tc/OzS9mx8cmnv7J03/zP/7m0R/+cGpqqp7gmPBuOnz48Jd/48u/9Eu/dPenP43MgS7LtHTwyzSwu1atOa7n+0XsYZUBs6i3k50ReMRqiF022GZs2Lhh3969aii0UMvEE1E6xjLf3LlrfnqyfqbsXFAuCmemlhfsrCxQhOT4+IRAE1ea8XisXr/laPjx+7cN3PmVB3dsRZux/TsP3NF/or3ov+OB72xHu8xRg8vzd7KP9tmEBF+7r758adX/wEPv7cf4vE+tf+lxW+/5yB1L21+oH6Lrikabre948M6Bd9lgvj+Fy/Kd7fWLUteqU67dqVr6n3LfY+zdW1+7ONUpBo5945L9z1zkZ+Od+2j9Hy0C2OzcnL9yXNRme16pVKpUqjSrk5NjTTABAE2w7XIlzTMsDtYEB1YrNbgPtOmhkDJViDY0pNHmS6Kg6fVuQ4gBwNm587WV/QPRaAwOBngAPatVHdsBRYY58mc+IMEwAACtPDHOnx0KtuzkyeDz+fx//s//+Q//8A/Xb9jw+7//9a9+9T9+9hd+4dZbbr3l5ltuve3Wn/u5e+699/Mf/OAHJyYmnnjiiYWFhXoyjtu3b9/v/M7vfPGLX8ReIKfepYkiQW8a4kYODOWiOCIZoxb9UBXhFA1UGxvBc5wEgIUcWtvap6YmsehJKc1WVTWC/HBNsAtXTRB4SZEESa7pFIpCt/E8nvNqKq/DZU5NT8OcAYdYOOUEz1vD3wbCHoTDAsNO/r67RPg++N55oX+7QqN9vM3e8ZWBn/GOIur7uhQwXnJRzg8iA+vorYn378VbsGMa/vY3jn9h2/HwvwbfMP4NizCWTqX8leNCgw1sLCxmgRZFcHi34nqwYrARniCGMx3r+wdWh8PpkQl7btF02XyJHC96jrlYS0fCITgwtMjURWg78DIEKMeWJP6Vl1/bdPnlgAZabdaj6GkEMOADFAFB2OBl0wAvqjWNGTkCCQMctsAhUdcmKuZXcvv27atXr/6Lv/iLOz58R6Yhw+6TUWcjL/CyosgyDUWLx+Nbtmy55ZZbpqen33jjDeTz0ksvAX6/8eUvX3nVVSipptVQN1AH5RqWiRpgEfihO2R+vyJOgcIOCcU4KU03gSU6H/8EiWLUKauqUrFYjEVjcyUlFI7quom6VHRhct4aHDOOjOI8lM7ODh5XiaJReNezFa+MCi8sLiB3ZBMKh2m8wQWLGEadhOyL7JkY5gskO/lrcqBLoTvuWtJkX4L+q38TuuO3T3xn2vGVe88BsuF/fRhv4fu+dvb37wXJz/KYAo79m5YAKoxPTNbXjgktNGAwvzCPvQqne66Bxpc6xVwuHgs52owS8tZvXv2ZX7rjtjs+CLShkecFiW4q8Y3EEYHTqWOQfAwBgDX3Wq06P7/Q1d0NgIEJruswB0R3wuCH4NbY7IUgi0Uk0cmfIQfyQ7YNU4iNyAyoI5Qx3X777ffee280GhUEQVEUNq1HSIEVCkcUNmAsFFIlUUKtgYfLLrts1erVr772KrD327/zO5dfsbmmoWRdq1FgIWpAYn9QB0CFakLkAmOplthCsPEj7/GHVtmkJBSI71RremfnirGxsXg8slCOSpIIMCP1+oGOT911yxd/7e7P/+pd135gcyQRxhWkWf3pYnKKWwR1cWp+UEm1Ui1c+OSKw9++12cYvsn+9nl8kV3yNXnfYPDBvjTyrYSvn22ODR1Y0vRfnE7qP97xlT8+22V5/I/xJj6/N/D5imV537eOV+EcNQj0My2K6ovFTn3KFwAiCtLC4iLaXJmrudTq0twZ4FEqlSyWxReeP/Av//TT7/7Nv+x4fns4LNu26XpiRffkUBrNuigKGgvc8A2Lb1omxscaMhmwBk0/2nh4mkpVww44Hp8WEHkvy9Y0DczAKlIBLAQbuBvTqmo1LMMkQagk/BZ5L56nEA8ZuHKRie+ZJEkCz7ALtQbkfF+FJBs3bvrDP/qjgYGBWrWKMlEQ8q9Wa0hFxfsERR0ITxYWAB0Ckn8esGXYbNs66w7FArJlhKNyOzs7x0dHAc+SEeM813Y85Ad+vrHzlR//8z//+Afff/mZpwb376nVNBoOzXG4sJJT4gURJZZKJWSF4+Ed2eU/b52AGN2+Ob9vsku/Jge69PpZ/nZw/GbSJdFJIHvwzjP2t/q9f5fUirEzARcf+Mg9J2oQGOV/sxJqtVq+WKyvHRNIAATk8gXP4xVgjDrC6sOLBwcPrVzV9O/v++QXv3j35+69+4qrN2ZzRWKAYZd0KRKNEQJFHtbK724DAvAPLfvg4GBnVzc24QDLtCSRr2mab8iIDdSbyEIqDENjPolytMmxwa3AhGlaDcYFh1aqVerrY2PCfIEBqC28Vzwei8Ui0WhEUShAEa7HlyAK4JSBTHQtHAqhJI9zAGUk5TlX4CkgRaSuSEGRYexERRIiYRWUjEZDqirHoqG52cnZ2RkfyDXNEESergWLX2ELbjrTOD09jUxNLmZSjyxN2rF/38FiPgdGYhVXj46jflG6nPhSILpVQZCQYbFYogNcL5fP10/p/MS+cfo6b4qhdVny0Q50ybXhXAEN719dWopB5wMy/6vYpbViDIzsI7H0zR5w7N+shEgkAmjV147Jb27hEjielzkDy2AGjSmGI7HsPa+9+s9///c//sHDj//Lwzu3vwhCkG0yzJKmACE4BiaIXBGFP4Bl9AeWaGx0vL2jw4ITI3DVOxXBKgIZ814AF5Z18MYyADLqkHRsLAC0MDGlchkwg3Mql8vgH1DHKkWiTkVZ4TgabY3ssF0S6RkuzI3xyLNcrtiOmy+WcrlCNpcvlStA72K2kCuUFrL5bL6YxXK+mM+Xc/ky7coVsTA/n8Pr4iIOKB08cGB6egpIxoWhKA+eJzzXz48ulqKo8HK2afFiRDM4x6aZGCG6mB5frHKFCmfYVCW6kizOg3c12FawrVgqArrgO07EP6Pz0tJb2BfUeAYcu8Ra2hW3dd1AfelnTY/ff+4Y1gvWSQGfpwOZ/1Xs0loxdlusnuXSClzCgMVA7ysJ+UIBzXB97ZiwBU4I9KD7XI7mkhkjc8MWmJ3wPP/mEFku1pYDPmVDURQZrTucB16RA0SvLrydt7i4mE6ngSyswnoAXdgLcMHQ+PfQ6v2KjGYAEjaDFLBlgFa1RlYM7CqWSlgtFIs1jeCG7X6FUR+QAfViWCQ35G8HSgiBpTISYlepTMGXcHcVetVoSnyGvpquseBJJsCnPoUH4RanhpoQxNkUWWw75U94pnBFohkjtStLUqVakWWlZvIUpElfDrxCRYqleq695soPfOD69ZdvVSMZVlv6cR0DlhTXqlgqw54hB1bQ+eqkW9gX1nj6HDvdwLFAy9Dw4L760gW54veR2IjDdwBipLMGLfpfxS6tFatT7K5jWS6JwAkCPf6NCj5GtsxTZ8qAvUDDbJgm2Qe3/jRkYhgnLZa4XJUv63zVEGAvPF6l9txyLcsznLAkUswINeqk+ivWQAZdNxVVJTbZDsdzdAeKGOBTjNhBJLMtilSkG1QUwQgSaOAMMFatwpYBWuAQgAQslSvV6dlZIEo3aP5D+JhwJByJhKOxWIINwKIMLQvQgtcplOC0CsiBIFYpI7Vv8jQUgx/Yq2OhJagnFoiEkE9ZIjFMGE6KzoedGb0A5thDXYXsNHFcOBKqVauhcNi0ZRo14NgA2803X9nTl9as8vzCRG5huLEhTB6RcddzLJFNHwwc44IgR9SIXf7z0kl34y+wJ+vS+bFTpwypz2pR33seOiWD801en6tk6dQIF1z0JdKS7xNnjxVd9rVaXsKTU/lJkIZi6peYIja9BBtxWN9AwwbqaXxddAD+UpCdHLRYD+146FJasXpwx3GKLZ9j7ALWLwK7gBf25rrA5Ow/4iQtufA0LLS+8f4z/Xf4/99LS6Qiz1Hl83uTnKRlJHnHJcB+oAGtrx0T2mjWJWYLvMB77FlZOIb3mjKJu+/c9pE7brnx+m0bNlyxsm9tcyaJptyyHM/hXB5ttIDUZLjQtFMb7/+4lmkgB0EUGdRg/jwQAouMF/TqgwMw8HFCICGfQxNcATmEMk0HuirVaqEA9wIqQIsL2cWp6ZliuYzMJTZNPhDhTxaMVOOTk4vZXDaXRwqYTni4qlYDAMsMY362LKaDOTB2wqhTvTKs/xA1wisq4jtQOifGMNQcSKetFP1C+5AkGo0iH/hRy5N1zWede/TozHPP7nllx5H9+2ZLZSmZzuCkWApcZHoYG5a1mkadio7z9libM2upBbhwsUkFLnKIDvtooQHct+Ge41NcDD30tQ37aJD1eX3m6Z0/8A3urof8GQ5oigOOTYpx9qZzGB+jgYFvHLjroWMJ2dQR9Qk1Lsm4p/PX8Sibrfc9duZBT8u+VstMiGS4sgfWfe2heho2lcs3BgAoGp2xJAzl2PQSJ6YtoQH0S3USmd/e2ELnvOKnB9k7Edrh3+A7xd4tiWo634BF9tYE3PHNpH41cAEfufd831zLSH5ino8T5tUXMhuAVb5vK50E3uNvH5x47F3yIE3fw3JBPl+7h3uQzS9zpjLP/01yXMtI8q5IAB7QNtfXjgltLBgCCQI1sAxz1GYvLGbLeu3AwbemZscspxxKSJnGlEuju9DWc7xATyCjAx3qNiSbgracmnMaxRyJxkR6xCUJp0+koJ1+FDszZVhhCGGOiFGMEgIz5Jk0g3oCq1XqXYQnW1hcBJ4mp6Ynp6dHRscWs4vIMAyFQqhsNl+YmZs/MjI6Oze3mM0Wi0VgDD84WcrCpyL5MCIYoMlQSiClClFFyDL6FQNxsIjzJyjRfvgyOjf/grCthDLsIICZpiyKnKjWqthrw13BYn3mF2//9/d/8ud/6c6169v37dlNORy7npLA08UxTbgxmLT5+RNjtM+lSxgavRz5Hy36Kj20dNYFNoUDNYjnntQCX/oHvrLhMbSSJ1LfgY8y+xRj5xlS4wM7gI8rFbtkphK/XL8BeLcGIfuGkD69RDBWn/qeU7Tsa7XchEDrnQ+eMh2GP+XI8eb83dZphpHVrdgl7U/EqR8L7liqCwz0oOuOuvnX/dglZBfwsQ14cz3ibzijLi55/ymhxPQ9CW93b/tv31PfcsopAC3+5Af3nf7DdIbP0jLeJO/D91VdQjQWRRNcXzsmtLNkqOCw6I4Tsw7MVAEzO1/dOT81OXl0+MjBffvf2Hno0BCDjWs5riip7Ghq5QnUaPrZKhpssAlE9LPBflGkx06ynksgDRkwY0Nrx0DCOvCwDWyhH4iiQUwQqMYcFchUqpTm5udnZueOHB05OHho1569E5OT8Fpv7n7r1ddfHxwenpqeBsbgxWDfiIDVat160R0wE6bPtmlwG7KnkpkYPAEaVIAhC86JwiA9FCeIPCynzy7soYvElul8sIXu/9FJ0cwmtlet0OXDdZgaG3/sB997+KH/+cjf/+3rL70Ac8kuTv0mI11ql2L3yds5bnNLs3/93++qT8uID+rp+oP66/Fp5+TJfY+dxr4c++Z+2tQUhkAFn7Zz6EQDcKnv5aMuvu9YqgH6+ruDZgB86LeXzv11ipZ9rZaf8NReteM6nujdvy16rGgmeKL7738nrNjS4I6lOinQ4xwcO3bdT5cPvTkffPCsNxEvMjnUv2pDfcmH2Aa/q/r0X1wZWmjhbB+mS/MmeV++r3wJM7OzsAJvF7WyLlpXFlnHY4HYhgYY7TXNriQLaK+REKYGB6K1R8MuSjJrmf0Gntpq5MCaedZu05SMbBcdRA8qQ/NPW9gBhD7soI3+X5aa3ZECEIhrWAZiKP6RevDIO1k0SBlgqNSqlWpldnZ2cHBo3759RboDVq5Vq+CRrlHEyDFQ0R0sZM+MFsGTTvAYWhl1UCzVkFWbdhG1WG1Bv5Aapl1sL/tTP4Z+2AIOQw48T09lM3S6DPhldhZ76Fr5W+iPnwrXlS4sO106hJ9+2/SP70sdD5E8YzzD8W+/Z+XJaT8R0PF7GW9LfaIn9fSdQ8cbgEv8ecL3avZffopocmDWvQfIneHex7Kv1fIv8lnD5k+KHFyGjvdBLtU5Jo+p6ySQoTG/9Fbs1OCOpVpyg+ysb8rj1/1M+Zx92OVFJj9VOCHu7RfpREAXUY7B7YyX8liBF/8meUffVxcpoaO9HQ18fe24gC+KRCCoEK/8dpceYilUNWE2K8/nQrOL6mJRQDON49Cgm44nS/4DyaBjYKyvUkx8fQm7PA4QopRs3U+CV1Yida7hg3E8IXbQKhOVJYARBAVZlrCqKko4pDakUq3NLX09PclErFwqNWcauld0tjY3tzQ1ZTIN0UiYZvdQ5JCqgryyJIkoW+DxytcZw4qu14NtYKtULp03zksqFUtqKMSIUz+ALbB6si3Y5u9D7SRRtCws0+z7uhUpa1LVkGumbDqKx0frhVJCgeb3ogkWaQsWOlasoF3npaUzR5xLw6e7oXGSzu6aTtbxkIazROUdb2LPck/9TBRbcm7v88iyftaj4t9V2kE9fG+7W7Xsa3XRF/mMnuMCG9JLqZNAhjfAJbZizC6cuT0/r0CP49f9jMG/S73S23SRyU/VECh2/P8f/3Hs0QFbT1y383qX1Au8RG+S9+P7Cq3uyMgoi8s4WTyHNh5/gDFegMeidhYQiURiH/74x7/8m7/4pS9/5td+/Z7P3Xt3a0s7kqNV10xPVbBA7TteKRO/ySfx/owbtOg3/95pptWHfBL4R9aP5+m5YljEKz3MmR7nLCI3VVXD4XAiEU8mE40NDclEUhT4udm5UqlUKBRURQ6HQ8lEoiGdSibi+I1FI/F4zE8FniEfWVFYbgJeiY+MbVQQUa3+g02ogijypVJZDamEJlZ5Cnyhqvo1rNcWno+ywI/nWDacFrIQPnTzVR/96Idvu/Wm67ddf801125Y23/8auNgFvwJF0v4R8q3T8Z/Zl3Ix2HpV+iTurGP34C+gGiPE5/Us4VHnvBFZ2oyzjJG4MS5neKqqB30nwJyyb/IX4Rwef1+UNQXLFvylWDZ1+piLnL9S8CDd54hnJHeDRcZ3bNsLX3XXtggkfMQC+44c3u+pJ09M8dO9Nyd8cKf7QvkRSY/RQceWUIx+o/DdyZ43+P/eef3Ljmmkz5Ly3iTvJ/fV0Jfby8uTX3tmNAwo21Fi2w7jkB3vOquI5OO//SpJ777N3/7N//9b//nf/+7v//uD0AAaohFrqy5qkTxe9Qi141WvZ1HUkCD7nux50Ni3bYdEAQJGatYiw9Rs08UYMk9MAVb/A3EG0FUFAUcAsOiLJQDNisRjydicWyHe5qfmwPAdF2fnZlxHReAAuHwimMVWYlFoiBZNBqJRSLRSIRsnKrgFTkjOV5RAnIWAElGShSHWpFxo6rRNFQokVaYF8Rmz6OpQ0iMA0BdrVpDOtSX7uixvchocmZq//5dI6ODC9mpQiVncja2s4sJnEkOc3uoAGMj19lx/m7s5I/D+YcIHf8KD8EPnfvdf6ouNLZkOf17Z/6o1z/KJ/qxhocff/zb999fDzV+h8Y+nVNLv4ouGeS77Gt1MRf5hEnzH8zDOjzvR9Pzb/vpnn533mnvYtY14Pe/kc4UsHg+8b9LUXyKLjL5Kdrx4INLKfZ2nc+75EQv50mNxDLeJO/n95UwOj7me46ThBZcEGVRpOgDQSWeoOnlvGKpfNPtt2/d9sEP3LANJuOXv3BPRa+gXVZkvlx1VdHCMcQqv6muN/PEMlGSaXSZZdEKzVhBGMN+4IK16OSBUAnqMhQIJXjBHwCMiCIRwIAQYCaEJVkKMUcVCYUBJPxEImFd03K5HAsEMavVarFYAL1AEUqihkAjHIcckURVlVCIZYBXrNKcwtiGbGWaUJhF7UtAGYOZBBMpCIah4yi4N9RNIBNFM1fh/AiwtE6nK0tiqVxBLli1DE2U6UR1wzgyOLQwMzUzPjo+PHj04P6h/fssy6YbhjhrUTEpVIRDfQBFZDa/eP6RiifxaFms+JnQmfgMevmDVwYGvvGNA+vW3fW1hx6Cszzmit51ndQ4nSuI4B0WPOvJ12EHGkQ0PeweHn+G79I/62LO5L7H6CvOmbWkK+I9/j86T52PyyI9eCf+Z0+rpexe2kgs403yPn5fCb09PfXFJaJONjToqgIu8EoMJKKABpemp9r+9L9OjB+amZ/et/f1H3//e4VcAS0y7EQFGBMqSMZcFXthP1ignjOPg28CyKjNxxaXbqQBWmRfqFOSCkRaBi9iCCGMOCEAKvTMFcKKhFfwB0LaWCyK1t+/Q4b3JwXLs7l6CTQcp2kavBEWVFlBRtSXSF6KZt5CJigC2wldihzyJ8ZnN88IZTIzZzJZMqz4SJufnWtqbsYCAUyCNUQGFN9Cdw3ZpcIpoMKlQtFPAY5Gw1R50FhGVpQn7Chhm+BOv3RlJDlimeRfo9Gob2Fbmi8kUvEkjr1nIzbeEZ2tb8YfVTpAI2k2PEbPuN6+/TsPPHDHHf1nDhZ8N7RMc/zOqP+O79AgvFOewuyLfZc++1iIn0H5FDvj3da6LiRg8f2g8+53PRe/fZ3c5beMN8n79n0lzM7O+k3/UhFreD4ajlCMoBChSDw/RNz1ALbZyfGx4cPZuRl4L3agICu8prsyX0Ijzgtop/0bWmwfewVimpoay+Wy31lXb8zRzDN04WD/lfhA7gsuiIIesVxniSRGwmEcQSYsHME2EAcEwi7U1tB12zJAlkgkFI2GUAWKaHQssmwhBZBoSKdguGKxCEEJVGE2C0LdVEXFKnLDAnJDxmTNZAUH+l2O4bA6MjLS29sL7DK6kjX0LxEzjRC94NI4rheLxRVJyOfKqSQbhS1KNSfjcC1VPTmbVWom8hdxRfxrLKoxzTBwHRI0sb2LK3BBs3ic/KE8c2//qbrQ/qpTdeYOv6U60b1yUbdATk3MRlLRjBMUO3jSyLH3pZZ9rS7BRfbDT6ChocfQ8viDZ4/p3E8AO6HH73+XR5QvQ2cN7liq8w1YPMtXkfPpObzo5L7OYcbO711yNi3jTXLJ3leXUkJ7WxvjykkCfQCtRDJBkehizHPJ8RCdmAdB+6yi8Zdl25N1O8xiJQSORkHnFIV6IG3LASsIX8cwBrfU3d01MzODJp+1/YJlOSFVARbQ3KM8IhVyJitGewESRjWBOSQZOKI/OITnQS+QDJWkLj1BcB2a+3H37r3f//7DP/7xjx577LFHH330H//xH//qr/7yj//4j7/9rW/9+Z//2be/9Sd/9Zd/WS6VcDzy9AFG5RAmCW3YiAqgnqw0smnYpoZUHBCLRoaHjnZ3d2MZxzCgqrbjUmJgirlJVKRWrWA3UBiSrdxiJZNCQdKK9rYbP7Duptuvuudzd3zpgc/eduedikpPR8P1ho2TwilN17GUBvSYA04mEuzyn7eWzI5wvhy7kE/RaXXCBJ7Nc5zNT/k6Sz/oiTqenPj4kJwzzV900Se3fJ307eBYtZd9rS7iIoM6Jwee9vffgZbnO9v9tuexer/aeXdDv4fX9Lx1juCOpTp7wOJJPRxn0Fm+B15k8gvViZ7ss71LmPD9b2kQ7TLeJJf6fXVJJVQqVTS49bVjQkvruE4m04BlnaPuODAMQtNtOuHZnFooRwWpbc3qTR++bWtIDaHNjql2LrsQVikry7Thaej2DzXxaOjh9viu7p7ZmRkCBhkvQdPMWDTMoEiddeAHO5aRjJkw0AVbWByGQiuShIKIHYANRc+Hjo+V1rRaOBy94YYPbtmy7dprt1533fUf+MBNt99+x92fuvtzv/TL9977+X//K/d95SsPNDRkkBZlIRNUDzkRrlAc2TOsMcIBU8RUqmJIUfEKn6frRmNTE1WB/USjYZhLpMNe/0hZFOdmZxubmkFflS8Wc1o8QRmjlJeeP/CD7z39d9/957/7X/+4c8eLHS24pOxbAy6okjYMHemTyQTqpaoqDWS7QJ0A2flNs3MiuGnZOv5ZPQs5j7d9Z/mKfObvq8fqeEri4wNXztRiXYKTW65OauxPdG4t+1pd3EU+s9HAd+l6WOU5W74lOtNXkfeHWBTDeVLspGics3LsTO3xWbF+kckvVMfP5SzvEhINL+PWDZx8gZbxJrnU76tLJiGVSvLcqa0nmAFCNDfSo5xrFrgSApPoH+d9YMu6B770ic/9u49vuXFjKM4fGR1JJ+M8L7ZluPHJQkjScaRpO+GwQliqi0CWTKVNo+Y4DlgAI+U4rqrKaMSJDAQRLMAkkYlh9o76/eAIUROfYjBhDDwscJ8iA4UQewJnpVLRNR3QYHfNSD6cXNetaRooFw6F0ukkivNYnKRfGspCQTiSOv6wxBwhKoEV6t7keOymOgn88PBQT28vsqVbc+wnrCouDZKjQ5mxQ03UI0NH+vr6FMC1NmXTWGnKYH5h/mN3bfvSr3367k/ctu2GD1619YZiuYL6+xizpZRr2+BxIp7AFcJXGpTiX/8L0R3fOTYL21meTHhM/kD8x459dVqejndmnvHDc5wnZxsadMZosTMkPmcDwE7uvdFSgN63dDqFZV+ri7vIZ/1Ow/qizrfZp1LOec/pPZV/Hc6ftCdQc7rLdKKn/vQ3z87xJrvI5Beqc79LSCiUO03/xTLeJJfufXVpJYAEaujU1hNNOFrV5uZmNLnFmhWKphnCPN7jXt+979Udr/7we3/3wpOPH97z5vT46OzCItr/9hb+6Lgm2ZOEEI9izcEAAgFaaAIPTdHU0d6Wz+V87wNgwLSFVJVgwDr04F3wyhhTRwYSg0bkxuDVOB7cQt185qE2SFooFMBFi57GQjJoqikSFtg8H/SAFUCtWtVodkTWccdRVCHYw8HlYZWY6teUlikuEZzDucsKxRrGopGXXtx+xRWbsRu1QrkhqiQdTre52JmAZpGwenR0tLunJxSKzI0fTEYdWVUBZM51n3/yqccf/dGBg/umxg+/9cpzZWAM+XIezrLm0umkkolwmFxmIhan6i1D7MYrAxON6ThzuNDwt7fd+eDWbw195447zjvo9/QCOll5p+8KPzGL0pnnyt1KXeqn4+6xeQnennjJN93TfGb9kzu5p/5dEk1qV2+cTjM/8LKv1TIT1m+Y4K1whm/OrNl/O/pO7/9w8GmmkXg/qQ6GCzABSzh2Otgc7+A4zdvz8fu/se9bZ/8SeJHJL1Qn3iUDp//oP37/NhR6CsSW8SZZ7vvqXRHry3JOfcwVuIHXhlQKCCmWKkq8nUPjS0Ee9ACUoyNj1BKzQdFo2XEwAJBKiYvzjlXYFwqFwQXbcdHuE8HIYBEosGXj5ZuGBg9T24/WXxBrmhGPR8AEIIG6EyXiGQ4FLsjlkDciZqEmsDvYgRJBMuTI6sibhpWIxwTBwbEUl8FoB/zJsgIwJJKxhoa4aerzc1nUGV6MJeTpoc48D8OHNVYR5r7YifhFE9EoQlL2XE/XqgsL2f7+fhyFvYBfJBIyLZtRWESBfiXpgWhVPZPJKBI3tPdgT6ekKmo4FIHdxBk4jl1YnM/Nzzm2Qz2KLLolFE5WTArC7OjooCsgSZZlojbs1JYhGnsIV7aVzRbLYl+XNEX+JLb8wMP3PDbkD7hacofgdBo+MfHMjgNDp3vXojwqjj49SyNtWUE0eIva89POUcRuDdz32Pbt24e+dd/Wk8dSUhA9Nc5b7/vW6RL3H58EAi37ic8si73HyW1Aid/ZXv92iuYJ+7Hn1OdanPvUfC057pSW/YT868qmH6cz/hZV4DQj8ZZ9rZadkLSV+wrNKnLKO4FdYe603y9OfLM/xk0cfe/D95z+NuSyhIt6wlGf1UCcl45fCIiu0YlLdDYNP87sW10Em1NTERpYNN7Sr4UobNu2b3Bf2/7A8WiaB79x2hIvMvmSd57/Lj6Hjr1LUNxJb5P6BwNlPnTp3iTLSvLOi7xSKp2urx0TYIBWOxqJNmYytmVKsU7YKRrwSzRDS0zICYUUSVU1W85X0BqHFLTcgjE58lY0Qt5ON6xYNATnQWxgGEPCFZ1d83OzIAqSU8CeR52NFBVIo7XIb4GpPvaYpK7OFfFYFPsBjBgWFFnkOSAKyTmOJoYvVarFYs1x3EhEBbRaW9Pt7ZmWllQ0qtZq2tTUfC5X1HR6ZhmYxOglu66nyNSrycCE6tEIAVQFeRKTROpNxflgP87ohZ8+f/kVm1UWrM+wJ0VCimVSNyvqT/6MRYUcPniwt68PzlKwZseHZjtW4DxU05Ym5r1SjTpJKahSofNk+VDYSyy9wjBdnNRAXx8cJ3a1tLb6F3/ZgivbTgFEX7uHe/gb97IBikwD9977CHfXQ0NL578+PcfoNi5LUW8bSDTHEtOp3y1ZcUM0q+DDxw7hB77xMAdW+lGE9eNO0vDgvmP+gUYyDz1GdT2Reh8IR5PFn+FjR59Y+shuZbiup8LZrfva8RLRhhz7TGPXI+vuqvdxnNepHTsIWnocayTr25dqAKe7b8MG4Ivi/pfO+32qlnWtSBeekN33J74h3RA9RWPJO+HYpTrD5aVrxxpg/3S33fvIXWduAc9bS6ZCw0U9AZCTLurbbfnZxTL1g1aPa0d9VO7pAyuPVwOpliQ6/i44KZH/3qRrcew9goux6qGHcMXrV5jpWImnFric5Evqd5p3KHSWS3TsXXIfxx7g42vbvX88eNdDl+xNchHvq3dedEtmaHh44OTI5dffeDNHc7qLTz/zzODQ0PWbOnN7vq2E+VAoIsmS44kVTbBtsSmTvGxDX+/Kjhef++n83PSB/cV4U8vHf+XbszkPrXYmHcvmyxKLH2Fz5nLhUOiN119uaGzr6+tzHJoSHkBJxOPlag3tu38nDJ6PEMK67FgPHtUQCKT7WJJkWhYdwHm2bRcKxXKlooFXmuZ3JOKVBggIyFZSVBVcwWs0Gk2lUolEAskd14VXY06Shmnj9F2XZujAKirJNlLOMHSGacgS/7tf/U9f+vIDYDmqgQqDo6GQnM+XcGWQAjQybQvY/vaffHPzldds2LiJzz77//uDP/nQR9KhcPyKq65s6egcG5k8sH9kZjYXCknpuE11NHStVmnsvevZwyHLMj732c82NTWG1dCK9vbm5iZ2+QMFChQo0PmK+tPa29r9leNqyDSg0UeDvrKvD+ypuTFVTVDbz+zb+rVr7v7oti/9xj233HGd4VSf+clTfqxGT5e4/2CVK73JSCSAGWRrYD6wj3kd23Guueba/Xv3sC1kwsAC/KPxxtQ5J8OfATwijBqzLJZFz/3iOZpCl0HKor4+z9N1o1qlaBFgB68Akv+KXczt8FjBFrz6FLQtS9d1nA5MEmjlb0TxKANpsEq+jOpJw7/APuyFe3r6J0+v37ChubkZdpLOQRDgL3XNoJrR/L90Cw07qpXS9Mzs6jWrUb8ju19Z0QFPGVJkZXR46KVnn65UCtfesOnff/Huez5zGwgKF0h2FvUOd8Hmwu82NTWh5Fgs5seFBgoUKFCgCxJhzGCPFVmqaqWiKgoa29bWVjibxUIt2dTPojxcAObI0SHDsR75x394/onHxocOmbq+kM1Rh1ss5OrV+dGXCQm8oGlWPBZGGgCA3VsibMhqOJNJ5XM5NgqM+hurFS2RjFKXHQ1FAxtc6sRjIANcfMDAAoJ54BBQgS3+MsiEVWaq6M6WLxwM4QDCJs186FmWpek6oIbtoCJekQS1xdm4jk3dnjT2i26MoWiCK8WV4HDz6aefvfW225CjxCJKZEVGbWg2SFGm0xPpHhdM52uvvrp69ZpIJKLlhw+9MbRyTRS4wgHgrm3ZizMTe1/d/vSjP3zxueeRP04TXjIciueNGC9wsF8RNikJDBqq6l/8QIECBQp0/iKMpd92b6yvt09h0xjGY7FkIlEqFiJNl2E7GmL6ddzXXnkdPEATD6aEaJZCNpWTElrfL7zy8rBgjNm2hWaZOS6AgQBGfzkYLPvGD9z4xus7sRHQQhEgR62qxWJR7AWukCGKQOk8mx0YBVDTD5uFjCQJeNE0zTAMBimqPLYAaZDvxlglSbBi/nZ/C4AH+YehTthGsYs0UQgKQE7wZ7gWNG2jZTuxaPR/f/e7N954Y0tLK90Go0oIiXhEqxlEV3Ynz3OpeqoiPv/8i1u3bqtphrnweqmQTaXisqIKYlgNsaB9nDnS8AIIjOuGc4EDTLWsnpovwYeu7OtFfWDsuru6cXaoaqBAgQIFuiARCd4u+DM0uPBhAMCKFZ3ggKl2ixyt0l0uutfFprGQlZksPznHa26TEkopSqi7N3RgXyGk7axUdTBM161YNOxxHqMZgQiZq6FoY2N6ZmaGAhHJBQk0TtqjwHoCAwVJonAgTab2n1bwQizCCzJBHYCxWq0GLGEXRScyr8aQR8IyXv1OS2yEswK9cDBSodrIB68Mbx7xleSP06bwRcem+Uf27tk1PjF18y23koVksFTpITQCGCxJMqGIukNpdN3+/Xuj0Xh3T8/k+JGZfXtXriaW84JcrjgHj2gljYezlOgLAcuIkMYJsJuNl+dzWVRwZd9KnA5KAZvpHAMFChQo0AWK2mi04P7KcTU0NDQ3NsmyYtl2b28P2tm5opdq7KOZFakHj0yYYYumHf35n7v5/i996rotfS3NSWAsFI60NOijh/bVilPgDgyPqlA3nd+GM7AItuXccOONu998HayinjqaF0qq6Sa7KUb/FFn24+P98BA09P6r6zqmZQFC2AUT5s9nDziBPdjrAwxiLKPuRBwJ0U0z+kMiR8aSMXiQR6SzBZdd6jP0J9EAIv/H//hfv/zLv0wGkSbloseyxOPhak1DuTgPme6KuVgIR9RHf/ijD950E6Do5N8YPjDWvTIJVre3NX3oYzf+yn0f7+vpGhqtjUwargeXiUuNEwH+hby9AnaxIZ1ubWlBPslUqqXlQiYFDhQoUKBAx3R6NwbVtBqNR+a4pubmSCSysLCQ7LiO2nuCCg1SXrO6//aPXX9kZPRfHv7R44+9LothkECW1Y0bwy/8dDrF7SqWyuCWpptR35Ax4wUHhjxBoiuvvPzA/v3YBBMGkIZUtVyuqiHWscY8FkMmwek4kEAkn15AF8iBXT6A6zuPyV+FWE4k5AAe60yGruMcUC42QiALjkTNPYdYqCji//uHf3TnRz7S3z/gMxXgCodDQC9KhEGkm2iwYuCSKB46uN807Y0bNx46fMidOdDUZoVDUWAsn8vt3vHSq8+/mMzEfukLH/vsz9+USUdRFyrMc9Mtq4/OVJH1wKpVBEVJrpXLVJNAgQIFCnThOiPG+np7o+yxJmhqu7q7QJCa2i8JkudScw96eLbxyPefeOutqfaW9l/91Y8oEeq+EyU5kYxF5bI2c2h2Yogj7nGyRD6MkMAeOAkbhBz6+leXirlCsQgayTQOjI+Eo8VCKRSiXjscKkkihRFy9eFZQBkABiOFFxAF7MErlqkyTIySJH8V8o/xDwP5wDD/eGSFjciZljlPDakMfl5YVf7bf/vmunUbYLD82oI7siyiSrWaLon+5FioFT0OJhRS/vEfHr7jjjtxjtWZ7cNvjay5rIEmzlJoeipUx3XsqSNDO57+yVu79oHGvp10HUtq2LKwMCdI4vp16+DiQPHe3j5kWL/ugQIFChToQnTG1hNtroNGVqXRvqsGVoERE/NGU8cm35AJPJfNF+782Ic++8sfae9te+m556fHxnAMTaahRq66Jvb0E6NN4pv5fAnmhWYBjoWpd04UAShwDA29ZVg33Xzz7jffQH7UFUgk8+Lx5Pz8Ij3MBCsezVsIzIAxSIUqHUeXLywTh47J7z084cbImJF184UDkAO2mCzQA6sAM/VqyrK/F1j65je/GY/FP3n3p+gGGOjEIh7j0XC1qtEadYpKdL1cT5all3dsV9XQ5VdcsWf37mjxSLrFiMUSshLKFd3DY9VcBcaO+ktx1rVSsVwoooK4piE1NF1rw7k1NzW1t7birNidO4uueKBAgQIFunCdEWOqqnZ2dYbVEJxFU1NTKp3K57Jq6wc51yI343K1auW1559+/vEfHdr9BpwOXIscUrMlUVbCiVSyIVmpTR2ZHt2FplwQZUBFVRW06RR4AeshChxNos9df/3WN958A4xgdk0AtBozTbNzC45riywukZILAkiDxh61Am+wAIFTWIZ8ZkH+6nH5NGOWirwdtiAV8vHZhmXsgHMD1bAL+7/+9a9HY/HPf/7zITZPFX7A2mg0pBt0OAGMekRFZIsFz7UefvgHn/zU3ZbtevmXBncNrdvYpNBjppWtN27+hV/+aEdr097DRdNGHhRFAgpS1T2nYcWWobF5nNKmjRtxspIstba0xmIxdskDBQoUKNAF62x9WfBBeIVfgWFYs3oNWuPpajqRbscOOCMwiTwKR515sGCLRW9y2rxh24ZUugGm5IqrU889eaQvunthIQvrphtOSKVJeJEKtobsF/WzcaFIfGCgd//+fWjrURAIARvV1taWL5TyuYWQqgJFKB0UwIJhGBYzLj6WyG0x78UqS8J25EDYYMsQJccx7L4XNmLZJxlWATBkKElSdnH+q7/z1TVr1937y/cqND6acodljESodE3TaVw2C5KkKE2eD4dD333ou5s2XT4w0H9w78vuxGDvWj4SiYHWsWj4J0+9vvvVnd2rur9w38cMW6azZbWFW+Q5q6RcWauWI6HwhvXrYHaxw3zboL1AgQIFCnT+OhvGGhoaMg2pkKrAu/Sv7A+HQpNTs6nuOziP3WFiIXxo7os1/si4ccXGVff+yscqWi2kCJKkhCOJyy733nzukJPf4dHjoeVqVYtGQmAEEAbOwN8AZTBTjZmW5ubM0NAQmntsQp7wSs1NTZKkHjiwn8aaCTQNP4QqefT4aeIQllG4Dy3AxpdPNYhVj4S9OAYEwy6I9ZTalmnWajVkGAopTz752B/+v3/885/9hU984hOoJCGH4krEsEq36FBnxjAP1pA46LqyJL311q7BwSN3ffKT+XwxWdk+emSot78FVhRGU1aET39q2+RE4anHX319x85rt6yJhoiLzIq5jW0bDozpKGL16lXRSBSASyQScLrsYgcKFChQoOVI/L3f+7364umE5l7TDdtx0MTDuywszEfSK8P6m7ZjiyKN14rGU7093bfetrlU0/bvfF2r4C9aagJMIinv2zW5rkfU1L5EIoPjbdsMh8LIjYb6snAPgRfAnGQyzXPO7MxsJtPo0wlEUhQl05A5dOhwtVrOZDKmSRNK+f2B/g0zLBCaXMCJnJZPLLzWdcyQQWT+wM5jHg474rFoNjv/zW9+q1bVf+3XvtjX34+U/ikjGzVEY9fKlRqw6rGJ8GE7kRAV1vTqH/3RH9/7+c+vWNE1M/ivu378oyu2JmKJJMgt0fxbTqlUvf626/u6W8dnNMvQTL2Kmju25do1seOefUNzOPc777gDl05hw/LwXcEvN1CgQIECLUPnwFg4HK5pNIW8aRjNLc3Dg0P5Um3Vyu7K/FuCKAuC7Ll2qqkhOzMzOzUBF1SfsoJuCNFEU63t/JOPjm27RvISV8G3ESM4R5FVmCbsJcKAY3SryY3FEqoqj42NAV0sB3rSGMiRaWxEtrt2AZxmQzoFJPhDv7CLogzpl1kdJlTYfyUSMnT5YMNG5IYjsRqPR6vV0j/8wz+++OKOj370ox/5yJ2xWMw/zE8Ii+Y6brVaEwUKSAF1cE7ANo6QFfEb/883rtty3fU33LAwfXjq+YfUaHZFT5sohchasqlAQKy5ifFKudqYiddKOU3THIcwlm7p3z3XW61U+vv6rtx8JSgcDUcyjRkabxAoUKBAgZarc2AMzbqh66YNE2RFQmGYs8XFhVByZdTeDTMEVEiSUMoXNBoaTAADgNCeA1c+yRRZjsa0N1+c3bApHsps4lxXN0yVHs4sgStIjCIoEcOPqqrpdGp8fCwajTEDRAI+wYeW1tZqVX/j9TdKpVw6nYxEIiidnBlowJBGPYlMRDMGreMbkT1yi8VQfXlqauKRH/7wtVdfv+aaa++666729naK5gd/WD2wEA4roCQMJfOLFJqI5CgFJwe8/cVf/HkoFPm5n7uH89z8m3+9/81XNl3TLSs0LAHZUHXpZFA8ZxlGpVgwDQv1IPvoaELHZ/cNzoiSSFZMkUKKiuOaaV7gugsMFChQoEDL0DkwBqGFLhaKaMcN02xtax0eGs4XK6sGVlfn3oQbA7YkiZ5aIh6bxpeoUP9LcXqxuJpbnKnMLPau6xcjnYBcpVoNh5FQokHEbDS0nwD4AfwymUw2O1+r6TCCgBAqACDpuk7errVNUUKHDh3ev38fHBXcWyIeBdLY3IysOCasKoociYSBrkgk5Lrm+Pjoju07nnnmp5WKds3V1950001tbW0yjqszjOqK3FRVqdY007SxB0QCa1EvUAh1CIfVv/vb/z0+PnXfffclUw3lQw89+fc/uO7mjnAkIdEzZehU2bz+FJMIdBJOXRqa4NAYAbNxxabXx5prWnWgv//KzZtxRqhnY6bBf551oECBAgVatgge9cUzK5vNLuZypXJZUdXdu3fv37e/o719hfm3xcK8LIdklU3xC6aRASMrJok8a8opLY1a1ivbnxn7wK1bN931+xUrjUa8WCw0NKRAMkBCkRUW9cgcGQVlwAKKSJPL5kKhKIgC1wUZhqFpGhYIEK5bLpfHx8fn5+c0mhveDYVUGLBEIo5dxWIJOeC1RkyyIpFoR8eK3t4eABJoJCcogXMKEAKSwQJiAcCDkdN1mvkXB6AueMWFsSyatlFVlIcf/sc339z9ld/8zZbW9urYD7/3R/9143XxhsZmUVIBZlhHx6VADpyD43oslASvrk1e0RA80+r49Zd3jaDcz/3CL4Cv9Bg0VWm76OdkBgoUKFCg88IY+DE0PAy8gCWyrPzwkUc03diyIVU88C1OishKSGVP5IIh8+0N+KQoIhuRRd16nmPpteLzT0zd/bnb1nz4GwslKnRhYaExkwIFHdsRZfJk2AihOIIAWTSvUimxOAuKd/dviZG1YQsQ5cxCNvxV1A174dtAIFAKr8QKtgChWqAIAQzmCWIki0YjyWRMkmTDAB1paAERiRlJZE6eiePVkPK3//u7e/fu//IDD7R3dJpzP/3BH/9/ulY5bZ0ddEtMom5V2DAgDClYKn/IGo1rpklHDK1p5Yd/si+ha9XLL7/8gzfeiE2Ad0dHezyeYFc3UKBAgQItX+fuVITQvmcaQrWaB1gAAbFobGJioqgpq7oi1cIYoIXWXxb9XjWiRUX3dh3IJRPwSEAb2ygr7Svkx/9pb2dmpnPdLTXdi8ViiwuLcGt0o+vYMGe/OMAJNACzYI3C4RD8nK5rII3PLf8YX8QLJiwjOeoJawV6YQHCFl/ELUYyv9sTlguHJJNRYK5Wg8nTkdrvmfQPQ32QJxaw8c//7M/Gxyd+48tfbmlpc/Ov/PBPfr+50+jsXYGiJDa3viBKbx7IFStWcyZCsz4yE0rdiZBtxZOZIf2GhcXFeCz2sY991LatkBppa0vFYil2BoECBQoU6KJ0XhiDPM6bm5+VJNW0zNbW1rm5uXw+p6Q3pNx9lmkxQBADqEdRkpLxyOoVSiQaZe05DzQASIqqtHWKj/1g14rUdPvq6yuaBztSqVQLhWxjY4Y9/YtmpcKr7+Eg27FNw4K/oSFZMhwSrBgMWT12A5g4TjWU7guUqhOLyd/iC4fJihyPR1KpOCxUpaLVgFPXpZtbx5LgGOSLV1g0Tat8/fe/Ho5E7//iF2PxhJfb/qM//Xq6tdo70CXLYaRCrZC9y4utSS8Tl3lJJvyxyEmqnGPznims+KW3Ds7Ard16882NDRl4TEMvp1KwoSrVO1CgQIECXZzOF2NwJg0NMU2DyaAevM7OzuHhI7l8qWfVNXbuFTYSWkSrDksFkiUbUn2bt9ZKRUunCEZsASHAFxil1i75yX96o1Edax+4oqwrsRhQJwwPDTU3NyEH5EyFAQMUHEEs8CMSDcPED4gYUuG3yGjhKOqtpAN8qJEYAv0uSX8R1ABcxEgknEhE0+kY7Jdp2qVSTdMMQJDIxbpBfYz5abECR7fnrV1/8P/9w21bt93zmc/gSG7h6R//xR/Bh/X0d0tKhBgGGyaA0oIiCauuui7V0pqbnQHGKLKDam67tpHp+9COQ7JlGr09vddv24ZzCIfj7a3pcDhJpxkoUKBAgS5a53VvzBfIMj5+VDc4MEVR1aGh4Z2vvRaJxK7uGssefYqXIsCLohCuAAVJoGdLIhW19S497x+im0eOWasWXn529Npt1278yBcXrf5IWIVVOnToYEM62dnZXatpNriBA2G+2BPFfIFn5HBYdx/qQkVIgCbVH1uwF+dB5KoHiRCZGJvg4TzLcmHjGN4oJB7VZHvh8CjEw79/BhPpr+I0/+f//F84u3/3hS+sXLlyfn42nH/yqYe+O7AxRPfD4MOYCwP1qCtU8HiOp9MCv1hYBwTu2paRaOg4ZNw5Nj4RDkd+8bM/T1USJNetdnX1imJgxQIFChTo0ugCMAZ5nnV4cJSnGXWNSDT69E+enp6ebmtr7Zd+VFgYEyS6KaXIoBcowss05opsE0yai4JAH94nmaFrlbdeG0mlem/5hc9O29emUmnwY2Z6emx8dMP69Wj3qzUNPouZLbJjflCHTzLaQhaMkEF9nZQvAczvNjzmwyBawjq2Uz3YwADQivGLAAYaEVrqgYuEs3g8+uqrr3zvez+4+uqrP/7xTyDNxMie8PzjL/74qStvaEpnWkQ6QfKdxDAXl4FKgAdkAKNXBlSqqiILlcZfeXPfOE759ts/1NvTwzZzK3sbRSmYCDhQoECBLpkuDGOQZVWnp+c1umXlSKL0w0cf1bTamv6OZO6/1zRDJEtD95pgiCQKXKQRYWAYluGF2My6AA0FsueLlez09OSwd9fnP7qg3BhJr0wl4sDU/n37LEtfu24dPBVFzJOzqQ9wPsYwIprvwMj7HBORq34u9BeIYvSqy6cXGalj8vfiFNSQmkzGjxwZfvjhH8TiiXt+7ue6ursnJqeN+ZfK+58dO7r3ym09sXiKZk0kCiIV5zgUSInCGLo8m72iDqgfwco1Qn1feOGtvG3ZoPJNN32wVqspstKYCYdCaVbDQIECBQp0aXTBGIPGx4dqOqUDFgqFwlNPPem53lXrMu74X1uENhgy4gV8kCQCYIQTLIMZ+LVdvlAyurpaxsZm8tl8TK6+8tz0tTdc1bzxAwvOpvb2DoUmEa6+9dZujnPWrFkry2q5XAEbKAaQddkRLQhrYBr9hVAVbDz+ihqiRJ9SKBsEI1yBqH4d2Cswhi1wYJFI6OiR4ccee8J2vI9+9KMbN26s1fTBg68326/v/+lLjR3myrVdihqTlFBIVYpVyzDcVFINK5xDoSeoBOtIhPMDVtltQ9fW0ivveuFAuKZVm5ua7/7UpwzTILC6Rl9fP6ypfw0DBQoUKNAl0XIwBmXzc5WKCbcUjoQHDx9+7dXXgIUta+Xa0YdsT4UlI5Kx2emBD3CEuuE4YbFgjI4vbrtmpa4brV1dvOeMHj6oVYv7d42XstGbP7ltltsgJja0tTXj+FKptG/fXk2r9vb2tLS06rqpaTocmI8un1h1hrF/qBWWIb+GwJX/6i/4APPpBbsYj0Vsx9y1a9f27a8kEqmbbrppzZo1yPXgwf1q7XV37OD4yODVN7akM02yGpEUtaa7eUNJJsKVufHZrB6LxzesajANiwwh1YDISqy1jYauG16d6Mvns5FIBMYOJaLoUEhozLSxegUKFChQoEupZWKskJtbyOYlJWIYeiwWe+XlVw4dPqSGIlsGauWj33c4GlOlytSDx8aSCY7HNTQ31coV0SqFEhm9VgOAOJ6jXjhTN/VaNjv/+gvzra19625Yd7TSl2i+DDADBjVDP3rk6OjoSCIR6e3tzWQaQY5qVTNNEyQD1Ihix3h2/Fyw4NMLv35/IugVDociEdU0jSNHjrz55q6FhfzAwMBVV13V3t5uGOahQwe94q5EbeLwG0MDl/EDa9vDkaSshGRFtRyvobUtpIqcxzd2ts0ceGt0bK5qhzpbY5ZlL2GY2dBx+a7FK+fmZhVZ+djHPtaQTpNrNPVEPJxpXuHXLVCgQIECXUItE2NQITszu1hRFAksicZizzzz9MT4RCQWv7YvXxx5xAXJaMoMeB9JiTVEVN42tYnxhb6uBsuT0OLzgrhvMNvXlRQ8RjJD12rlybHZN1/Welf39GzqmqiskJPrVnSuCIdCqGShUBgZGZmZmZYkobk509LSkqDHo9BQLVg004RLA9cIaawLk4wX6oZXnnc1rTY/vzAyMjY+PmEYdldn5+o1a7q6ulRFyRWKhw/ulbS9YWP+6J7Z5sbKFdc0JpINSigWCgHGsqrIbHpF0XMdgeab4les7JsZPjgyWWhubXYs06YJii2cQ7pt/f7y9VNTU4Ig3nbrrV3dXaZBsSmJmNzc0lm/aoECBQoU6JJq+RiDqqWFsi7WaiXwIxwKP/HkE3Nzc9FY4trebGn0UYdT/Rtl4UhEEIVyxdRKiyv7u6tVurFWrrn5xflkU3tEgZ0BxQxTh/WqVavFsSPZXbusxo6W1RubKl5zmR9o6RhozDRINAcxPbV5YWFhZmZmdnbWNHUWeU8jwxTwhtwXnRDApml6pVItFkvs7pgEG9fT093c3JxKpcA27B2fmCzM7Au7R6v53PChXFejftWV0VgyFQ7HQuEI6swLUkiVkT8yp2c0k+/DC8eJcltLZujQITGc9FgcJagMhh2sXD85NQ2CXn/99evWrtU0LRJLSG4llemoX69AgQIFCnSpdVEYc117bHTUpX5DAowaCj3++ONgTDSauLq3UB1/xPYU6s+DIZOkZHMLr+cdTjYNQxClfQcnr9vczamxI0dnDg3Nr1+Z4jyaF5GAptc0vbYwU9i5yyza0dVrkm3tKVNoM+S+RENPuqGBHBK7EeaHLfqzKUL+PTOcFAyZfw8MxAqpdK8Om3Ci5Up1cWFWyw9LxkitvDA2XsnNldd3O2tWK66S0W15TU9MlRWcSKHqzWe1Kzd2yIIXiUbgFdk9MI5IxgFsEbO6aHIRvVZzbT3VfsX+4jXTMzMoZcuWLZdddplW01BBy9S6ulbISqR+vQIFChQo0KXWRWHM1/jooOlIcC3wPbBETzzx5Pz8fDgSvXrAMce/ZzgU4SHSyGi5b+2q6ZEx17HHp0qtaa5v1drJ6dlDhyav3dxTs4VFmgWDppsyTcPjlQPDuYRa1suFI0fsA2O8p4S7ukIr2mPRWJpTWl2lXQw3K6EkmANi8QJPz0jxzRgJsIEnc5CVqdcMLefUZjx9yqjOZXPFyRmjmDM7ks66Xi+V4cMRNZ5IX3n1Ve29fdufeRbnEY/Hu/r6SgvTgxPV/q4UoRHZ8Twb44wFutWXSaiLhaqtVVJdN7w1v3pufh5V2LLl2ss2bKhpmut6jlnt619Tv0aBAgUKFOid0SXAGExKdn7Kk2K1ahltvaqqP3nqKVgTWVY3r47Jc39X00yOIt4hireAFctns+vX9hWqxoHDMz0tcmtn99jomK7bewZz4ZDU0SQVK87mta35inlg795arWzqZrXizs5zR6a4hYogqlI6LWRSUiqhRkIhRQ1LSlQQFJcDy3hCjedYlm4ZMEW1clnLlcx8wamWnbDodGa4ng4hnpIsQelpj5tGVVGUeCKhKiFQUOBcVE9R1Eg0vHqg7/U3DkaTyWhIxFm6Lt1vo5l/ea+qud2dTTOTY9HOj7wx1lAoFHBa27ZuXbNmjVarhcIRzzEam1rA9fo1ChQoUKBA74wuAcYgUy9PTc+Kkoo2nue5cDj8/PPPj4yMCIK4dmVzo/FIOTft8jLZMkmUJalvzcqR0fmpqQXJqVx7zWVHRydNyzo0nLt52wAfTR05dFSvlFcPdOx8cy89e5oMmoEf/LVM1zI5vcYVy1yuyGXLXNngDZu3XR4GiGapojk9IE/iPVniojKXjHANcS4Z48JRTlE4ReXSmdjaDRtlgRufnAbqBIGPxaL5qtyQcIEdVabeSDUUbmhq5G1t33Cxr7sBV0mS1InZMmxee0dTQyqcn5vl2+55Y9DUtKoiyx/4wAd7ero1DbmJWjXf2tpKrjFQoECBAr3DujQY8zVy5IDtyaFQGAYtEom+8eYbe/fuRf4d7S2r4rtKUy9jL3tatKSoSrKp5eihwbX9LWXdKxfzC3m9OSk1NreOjI2ZFt/VmshXjImJqYW8AQ7ZtmWDZfVJqSzbcmmuDId3PZ4eCsZJWDB0S+B526LIexasyAk0lwhHM4qInCRxosTJMkgmwb81NjdtXDew99CUqedBPkBrRVvr7sFcZ4sg8hzNp6+qnBhav6bXcLlSSasUcpzHda/sAYgnRkeUUCYX/tiBoXnHsSLR6G233tbQkDYMg8I9LG1l/2qeD4Y5BwoUKNC7oUuJMSi3OKvbsuvQA1DCkcjo6Oj27dvBnVg8salbd2f+paaZHi/KijI5W13ZprR39wwfGaVoCMta0ZJaKFQqVc3Q3cvWdu3aeyAajRmGkCuWs4WKZVipKIHMcWjIsU2Pa/EcTm5b0Z+My67nKWp0165Bq5ZzbXJlbKp9H2M8+8EyzV6vKkrNDrV3NK/rbZ5drGSzM5zrhcPqB26+qbC4+PT2Ix1NgiJLLqeYttjX2ySFY7npKXaRPF7goyFRbbnhUG5gZnYO1W5qar7ttlsBZtuyBCkkclZzS/BM50CBAgV693SJMebYZiE7pVuSIMqWY4dDoUql8uwzz+SLRVGQ+nsb29znCrP7ODGcaWlMR5Sj43OWQUGArU3pXL5oOs5CVl/dkzYdd3x8yvbE3o6mWDoFjzU3szgxNVGtlHmed7hwqVKJKG5LcwsvxfYPz3qem4qFb7t5049/+BSqQT2bnCeyuXtBMtMWwLFYiB7OySupjetXV/Xi6pU9s9MLY5NTrm3IspxpzPStXSfZ+hPPHUonhM4Vzd1rLzv4+msUM0JA9ETeSza0WI2f3DdiarWqIPBr1qzZsmWLaZo4hhcl0SmlMm1BXGKgQIECvZs63+eNnacEQYzE0pVyAbyJRhOGYSiyvHbdOl3TctnFxVwl7w20d66RjCM0zYYcmp+ZtWyaHF5SQ22r1hcLmuhoHW1Ng0dGsVEQQ00N0cGj0xYfufLay4YO7IfpAaDa29u6O7tVVapptY/c/fFrr1x7+aZVbRl1+463HMd0PamhpbtvZd9M1lQEM51Kbbnxhkg4WqqAPU5f1wpJ4mdnpmrVWktTeiFXc13Tc7mQGho5cjTT1Lr1g9fAxU1PTsyMjrqOjX+e66gSl+69fdy9eXAka1lmJBK+8cYbL9uwQTcMURBrtbJnm+2dK0VRrl+IQIECBQr0rugSu7Hj0qv58akpRYlKsoLVSCQyMTm5Y/v2WrXK8UJnR1NXaH9x4mlNs20XZobDP/ibSDR82TXXzo4c2fvWPl7gM+mG/pUr5ora7EK5ND+iV2u24wii0N7e1d2ReenV1w3dEkVRjaYUNXzDts379x4cGhzJNHetaFYODo1dv+WKl3YOqaIGQ7bl6o37Do/nsjMb1q4VRHXo6Kgi81duWnf46Hy5uOA4XktHT7WUjUSiVZRi+c+z5vGryF5z19Va4kNDExVDr6G4zhWd27ZthYEz2dT7Rq3U0tKcSDX5Jx4oUKBAgd5NXWI3dlySEs5kmivlYrWmq6pqmmY8kVi3dq2uG9lcNpcvTpfSiY7r0zHXLI2ZhgUiWKZZrWhHDh2sVqq6roNtV25ef3BwZHZ2XhVVQyvbtkkT/EpSQ7pRkrzxiWkUVDRifT09yXh476GZmckRRVE2re9ayJWKpXJLUyoaDU9Pz4KRne2tNd0qFQuRaLSzvWl0usR5RjyeTDWkS2UNfivVkMrOZyvlCqpKMzS6Du+Zje1rwn2/NFxcOTmTc20rFotdd911mzdf4Y+zhp/jXXPlwFo1FPXPOlCgQIECvct6pzDmC+hKxEL5QoXuLlEPndPb09Pe0VEoFEqlwtxCaV7vSHden47zRmnM0GkyDtNy6JmZDj2Jsmra7b0r4/FER9+KI4cOVw05W5Yz6fiK1nS1VpufX5RkdcvmtbVqbnpmZtPazmxR5zlnoLe9UKoVCsXmpoZ0Ijw2Me25Xkdbs+NyC9nFfK647srNrW2dnpwMR1XTFfLzs5VKNbeYRekuPQ4GALOaOzemVt07YW4anSyCqYoir1m9+sYbb0wmqKfUdT3T9Npa4k3NHcHgsECBAgV6D/VOdSoulWWVi8W8YYY81wQqKMxCUUZHR9948818Lmc7rhoKd7fHU+6+4vhP89lZ2xPYZBlIysP30IS8roPVTVde0b/h8sO731jZ3/vySy+PjI6JYviW6y/fuWe4phnXX71+ai6378DwZ+6+/c3dg0fHxi+/bHU6lfzJMy+Jcuiy9QOpeGhkcgGOTRCl9u5evVop5HL1mT84jgU2uuFIorX3Br7xhqm8AOvG85wsK11dnZs2bozH4/CMNPBNUkTBaMykZCXpn2CgQIECBXqv9G5gDPI8p1CYLZVMSQ7bFvUhCmz2qpGRkd1v7cnlssAV8NDWkmmO5Jzsq9nJN6vVsscJNJMhPTbaA2/wF1yRZKmxdYUqeoOHDl925ZaBdWvmp6erNXPl6p5/+duHdU1vam258fbbBvcfXrm696kf/lirVtdcdll7c7Kro/kHP3yyVq5w9ORMNrQMogFmnCKpjR3r4ytuqEo90/MlvVYTREFVlRUdHevWrUun00RTQZAV1XOtZFJNJpoEke75BQoUKFCg91bvEsZ8GUalUMhpms1xkk2P6KIBy7zAT4xP7N9/YG5+3rYt1/WisUR7UzwhzlvZ3fmZveXifP2pYsdeCWyuCwLhYI/n6VnTilqrVFGEB9smkL1SVJWmpQekAEOR7+vrjseje/ceokmliF6CwPHwXg1ta+Jtm61w73zBhjVECaIoRiKR7q7O/v5+ODAUhC2yrIJ8sZgcjyei0ZR/OoECBQoU6D3Xu4oxX5VytqbVikUQy3FdmqIeG+F18vn84NDw+Ph4tVp16eYYF4nGmjMwP7qgjeu54VJ2pFJc1E2K/qAfvDCkkdnzV2iR/bAOSfzAwXECzRssyTIBzBPCkWSyqSvRPCAmemtccrFQKxULSEpmS5YbGtK9Pb0rVnSAjNhIj7CWFElWU0khgpSpYGhzoECBAr2/9B5gzFe5PG+axtxclcUfCoZh+B13eJ2bmx8bG5uZna3RQ6IpJhCv0Vg8nYwlwoLiVXkzb9cW9UrWqOZNrWIYNceGwEW4M8IW9VjSpPqqEoqHoik12qDEmoRwgy3EarZYqugUVW+bZAUZvZLJZEd7+4oVK5LJBMrCdmxEVooSam4ORyLhZLK9Xu9AgQIFCvR+0nuGMV+1WqFWMyYnZ2DMAB2dTQTs9+OBS7kchSDOzMzmclnTMB3Xgedi/YjEHlUNhUOqIkuKLAoCJ5ALgwWDASOWeRxvWrZpuzoIqeuGaVIMPe3nkHlIDUUikVQ63drS0tzcFIvFKNKDY7tCIZAMC62tzelUPBJ0IQYKFCjQ+1jvMcZ8ARulUml8fBwL4XC4Wqv6wffgGdwSvJGm64V8fnFxMZvNFkslrVozLJM6HmG/kJ6dwsknQre//F+kRyaSBOwpsVgcfiuTacxkGoAxZrkoFd1cUxQUjQpgubW1tampCan8vAIFChQo0PtW7wuMHVe1Wp2cnIQh8/sYYYmw4I9HhnAA0IIKYwt8m6ZptVoNCxD1KTLsYS/oxZ44DTLJiqICThA8lqoo2I5M6seIItClqiq2YBUHRCORpubmVCqwX4ECBQr0M6P3F8aOC0wql8uzs7NAFKAFATnHcQWkEbHoCZZ1JiGJv3DsdE46LWyHwC0IZgvoQg5YBrrgyTJwZ42Nvu2rJwgUKFCgQD8jep9i7LhQvUqlgtfx8XEQaGFhAbxRVSWbzcXjcXg17IJ8H+YfDxrhFZTyF8Aq5JBO0/PAQKpkMiWIQlNTUzQaBc+Qp19QoECBAgX6WdT7HWOnCLZMluXh4eGOjo6hoaFEIjE/Pw8awaj50ALP4NtALOwCvVpbW/P5fH9/Pw7r7ukB5ZC8nlegQIECBfrZ188YxgIFChQoUKClCoLxAgUKFCjQz6w47v8PvRqx2u6A//8AAAAASUVORK5CYII=
 " />
 		<div id="tagline">Open Source JavaScript Client-Side GlobalBoost Wallet Generator</div>
@@ -6564,7 +6632,7 @@ iVBORw0KGgoAAAANSUhEUgAAAkIAAACACAIAAABoepHBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
 		
 		<div id="generate">
 			<span id="generatelabelbitcoinaddress">Generating GlobalBoost Address...</span><br />
-			<span id="generatelabelmovemouse">MOVE your mouse around to add some extra randomness... </span><span id="mousemovelimit"></span><br />
+			<span id="generatelabelmovemouse">MOVE your mouse around (or drag a finger across the screen) to add some extra randomness... </span><span id="mousemovelimit"></span><br />
 			<span id="generatelabelkeypress">OR type some random characters into this textbox</span> <input type="text" id="generatekeyinput" onkeydown="ninja.seeder.seedKeyPress(event);" /><br />
 			<div id="seedpooldisplay"></div>
 		</div>
@@ -6602,10 +6670,10 @@ iVBORw0KGgoAAAANSUhEUgAAAkIAAACACAIAAABoepHBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
 				
 				<div id="singlesafety">
 					<p id="singletip1"><b>A GlobalBoost wallet</b> is as simple as a single pairing of a GlobalBoost address with its corresponding GlobalBoost private key. Such a wallet has been generated for you in your web browser and is displayed above.</p>
-					<p id="singletip2"><b>To safeguard this wallet</b> you must print or otherwise record the GlobalBoost address and private key. It is important to make a backup copy of the private key and store it in a safe location. This site does not have knowledge of your private key. If you are familiar with PGP you can download this all-in-one HTML page and check that you have an authentic version from the author of this site by matching the SHA256 hash of this HTML with the SHA256 hash available in the signed version history document linked on the footer of this site. If you leave/refresh the site or press the "Generate New Address" button then a new private key will be generated and the previously displayed private key will not be retrievable.	Your GlobalBoost private key should be kept a secret. Whomever you share the private key with has access to spend all the globalboosts associated with that address. If you print your wallet then store it in a zip lock bag to keep it safe from water. Treat a paper wallet like cash.</p>
+					<p id="singletip2"><b>To safeguard this wallet</b> you must print or otherwise record the GlobalBoost address and private key. It is important to make a backup copy of the private key and store it in a safe location. This site does not have knowledge of your private key. For larger amounts, download this all-in-one HTML page from the GitHub repository linked in the footer and run it on a computer that is not connected to the internet. If you leave/refresh the site or press the "Generate New Address" button then a new private key will be generated and the previously displayed private key will not be retrievable.	Your GlobalBoost private key should be kept a secret. Whomever you share the private key with has access to spend all the globalboosts associated with that address. If you print your wallet then store it in a zip lock bag to keep it safe from water. Treat a paper wallet like cash.</p>
 					<p id="singletip3"><b>Add funds</b> to this wallet by instructing others to send globalboosts to your GlobalBoost address.</p>
-					<p id="singletip4"><b>Check your balance</b> by going to insight.globalboost.info or bstyexplorer.globalboost.info and entering your GlobalBoost address.</p>
-					<p id="singletip5"><b>Spend your globalboosts</b> by going to blockchain.info and sweep the full balance of your private key into your account at their website. You can also spend your funds by downloading one of the popular GlobalBoost p2p clients and importing your private key to the p2p client wallet. Keep in mind when you import your single key to a GlobalBoost p2p client and spend funds your key will be bundled with other private keys in the p2p client wallet. When you perform a transaction your change will be sent to another GlobalBoost address within the p2p client wallet. You must then backup the p2p client wallet and keep it safe as your remaining globalboosts will be stored there. Satoshi advised that one should never delete a wallet.</p>
+					<p id="singletip4"><b>Check your balance</b> by going to bstyexplorer.globalboost.info and entering your GlobalBoost address.</p>
+					<p id="singletip5"><b>Spend your BSTY</b> by importing your private key into the GlobalBoost Core wallet. The private keys on this page are written in the format that GlobalBoost Core 25 and later can import. The Wallet Details tab explains how to import a key and reads keys that were printed for older wallets. Keep in mind when you import your single key into the wallet and spend funds your key will be bundled with other private keys in the wallet. When you perform a transaction your change will be sent to another GlobalBoost address within the wallet. You must then backup the wallet and keep it safe as your remaining BSTY will be stored there. Satoshi advised that one should never delete a wallet.</p>
 				</div>
 			</div>
 
@@ -6658,7 +6726,7 @@ iVBORw0KGgoAAAANSUhEUgAAAkIAAACACAIAAABoepHBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
 							<li id="bulklabela2li1">Use the Bulk Wallet tab to pre-generate a large number of GlobalBoost addresses (10,000+). Copy and paste the generated comma separated values (CSV) list to a secure text file on your computer. Backup the file you just created to a secure location.</li>
 							<li id="bulklabela2li2">Import the GlobalBoost addresses into a database table on your web server. (Don't put the wallet/private keys on your web server, otherwise you risk hackers stealing your coins. Just the GlobalBoost addresses as they will be shown to customers.)</li>
 							<li id="bulklabela2li3">Provide an option on your website's shopping cart for your customer to pay in GlobalBoost. When the customer chooses to pay in GlobalBoost you will then display one of the addresses from your database to the customer as his "payment address" and save it with his shopping cart order.</li>
-							<li id="bulklabela2li4">You now need to be notified when the payment arrives. Google "GlobalBoost payment notification" and subscribe to at least one GlobalBoost payment notification service. There are various services that will notify you via Web Services, API, SMS, Email, etc. Once you receive this notification, which could be programmatically automated, you can process the customer's order. To manually check if a payment has arrived you can use Block Explorer. Replace THEADDRESSGOESHERE with the GlobalBoost address you are checking. It could take between 10 minutes to one hour for the transaction to be confirmed.<br />http://bstyexplorer.globalboost.info/address/THEADDRESSGOESHERE<br /><br />Unconfirmed transactions can be viewed at: http://bstyexplorer.globalboost.info/ <br />You should see the transaction there within 30 seconds.</li>
+							<li id="bulklabela2li4">You now need to be notified when the payment arrives. Google "GlobalBoost payment notification" and subscribe to at least one GlobalBoost payment notification service. There are various services that will notify you via Web Services, API, SMS, Email, etc. Once you receive this notification, which could be programmatically automated, you can process the customer's order. To manually check if a payment has arrived you can use Block Explorer. Replace THEADDRESSGOESHERE with the GlobalBoost address you are checking. It could take between 10 minutes to one hour for the transaction to be confirmed.<br />https://bstyexplorer.globalboost.info/address/THEADDRESSGOESHERE<br /><br />Unconfirmed transactions can be viewed at: https://bstyexplorer.globalboost.info/ <br />You should see the transaction there within 30 seconds.</li>
 							<li id="bulklabela2li5">GlobalBoosts will safely pile up on the block chain. Use the original wallet file you generated in step 1 to spend them.</li>
 							</ol>
 						</div>
@@ -6805,8 +6873,9 @@ iVBORw0KGgoAAAANSUhEUgAAAkIAAACACAIAAABoepHBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
 					<div class="notes">
 						<span id="detaillabelnote1">Your GlobalBoost Private Key is a unique secret number that only you know. It can be encoded in a number of different formats. Below we show the GlobalBoost Address and Public Key that corresponds to your Private Key as well as your Private Key in the most popular encoding formats (WIF, WIFC, HEX, B64).</span>
 						<br /><br />
-						<span id="detaillabelnote2">GlobalBoost v0.6+ stores public keys in compressed format. The client now also supports import and export of private keys with importprivkey/dumpprivkey. The format of the exported private key is determined by whether the address was generated in an old or new wallet.</span>
+						<span id="detaillabelnote2">This page creates legacy addresses, which start with an X or a Y. Private keys are shown in the Wallet Import Format that GlobalBoost Core 25 and later can import. Keys that were printed for older GlobalBoost-Y wallets can be entered here as well. See the questions at the bottom of this tab.</span>
 					</div>
+					<div class="item" style="display: none;" id="detailformatnotice"></div>
 					<div class="pubqr">
 						<div class="item">
 							<span class="label" id="detaillabelbitcoinaddress">GlobalBoost Address</span>
@@ -6862,6 +6931,15 @@ iVBORw0KGgoAAAANSUhEUgAAAkIAAACACAIAAABoepHBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
 						<span class="label" id="detaillabelprivbip38">Private Key BIP38 Format (58 characters base58, starts with '6P'):</span>
 						<span class="output" id="detailprivbip38"></span>
 					</div>
+					<div class="item" style="display: none;" id="detailoldformats">
+						<span class="label" id="detaillabeloldformats">The same Private Key written for older GlobalBoost-Y wallets:</span>
+						<span class="oldformat"><span id="detaillabelold017">GlobalBoost-Y 0.17 wallet (WIF, then WIF compressed)</span>
+							<span class="output" id="detailprivwifold017"></span>
+							<span class="output" id="detailprivwifold017comp"></span></span>
+						<span class="oldformat"><span id="detaillabelold016">GlobalBoost-Y 0.16 and older wallets (WIF, then WIF compressed)</span>
+							<span class="output" id="detailprivwifold016"></span>
+							<span class="output" id="detailprivwifold016comp"></span></span>
+					</div>
 				</div>
 				<div class="faqs">
 					<div id="detailfaq1" class="faq"> 
@@ -6870,6 +6948,34 @@ iVBORw0KGgoAAAANSUhEUgAAAkIAAACACAIAAABoepHBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
 							<div id="detaile1" class="more"></div>
 						</div>
 						<div id="detaila1" class="answer">An important part of creating a GlobalBoost wallet is ensuring the random numbers used to create the wallet are truly random. Physical randomness is better than computer generated pseudo-randomness. The easiest way to generate physical randomness is with dice. To create a GlobalBoost private key you only need one six sided die which you roll 99 times. Stopping each time to record the value of the die. When recording the values follow these rules: 1=1, 2=2, 3=3, 4=4, 5=5, 6=0. By doing this you are recording the big random number, your private key, in B6 or base 6 format. You can then enter the 99 character base 6 private key into the text field above and click View Details. You will then see the GlobalBoost address associated with your private key. You should also make note of your private key in WIF format since it is more widely used.</div>
+					</div>
+					<div id="detailfaq2" class="faq">
+						<div id="detailq2" class="question" onclick="ninja.wallets.detailwallet.openCloseFaq(2);">
+							<span id="detaillabelq2">How do I spend BSTY from a paper wallet?</span>
+							<div id="detaile2" class="more"></div>
+						</div>
+						<div id="detaila2" class="answer">Import the private key into the GlobalBoost Core wallet, then send the coins from there. In GlobalBoost Core open Window, then Console, and use the commands that match your wallet. Replace YOURPRIVATEKEY with the private key from your paper wallet.
+							<ol>
+							<li id="detaillabela2li1">Wallets created with GlobalBoost Core 25 or later (descriptor wallets): first run<br /><code>getdescriptorinfo "pkh(YOURPRIVATEKEY)"</code><br />and copy the value shown as "checksum". Then run the next command with that value in place of CHECKSUM:<br /><code>importdescriptors '[{"desc":"pkh(YOURPRIVATEKEY)#CHECKSUM","timestamp":0,"label":"paper wallet"}]'</code></li>
+							<li id="detaillabela2li2">Wallet files that were created by an older version (legacy wallets): run<br /><code>importprivkey "YOURPRIVATEKEY" "paper wallet"</code></li>
+							<li id="detaillabela2li3">The wallet then searches the block chain for the coins, which can take a while. If your wallet is encrypted, unlock it first with walletpassphrase.</li>
+							<li id="detaillabela2li4">Once you have spent from a paper wallet, treat that paper wallet as used. Move anything that is left to a new paper wallet.</li>
+							</ol>
+						</div>
+					</div>
+					<div id="detailfaq3" class="faq">
+						<div id="detailq3" class="question" onclick="ninja.wallets.detailwallet.openCloseFaq(3);">
+							<span id="detaillabelq3">My wallet says the private key is not valid. Which wallet versions can read these keys?</span>
+							<div id="detaile3" class="more"></div>
+						</div>
+						<div id="detaila3" class="answer">GlobalBoost has written private keys in three ways over the years. All three hold the same secret number and control the same address. Only the first characters differ.
+							<ol>
+							<li id="detaillabela3li1">GlobalBoost Core 25 and later: the key starts with a 5, or with a K or an L when compressed. This page prints keys this way.</li>
+							<li id="detaillabela3li2">GlobalBoost-Y 0.17: the key starts with a 7 or an 8, or with an X when compressed.</li>
+							<li id="detaillabela3li3">GlobalBoost-Y 0.16 and older: the key starts with a 7, or with an X when compressed.</li>
+							</ol>
+							A wallet only imports keys written its own way. To convert a key, paste it into the box at the top of this tab and press View Details. The page reads all three and shows the key in the current format, with the two older formats listed underneath for anyone who still runs an older wallet.
+						</div>
 					</div>
 				</div>
 			</div>
@@ -6881,12 +6987,12 @@ iVBORw0KGgoAAAANSUhEUgAAAkIAAACACAIAAABoepHBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
 				<div>
 					<span class="item"><span id="footerlabeldonations">Donations:</span>Y2bVk5gmxYHMt4Qkw8VSV5ewrgAi6nBjjj</span>
 					<span class="item" id="footerlabeltranslatedby"></span>
-					<span class="item"><a href="https://github.com/mendozg/bstyaddress.org" target="_blank" id="footerlabelgithub">GitHub Repository</a> 
-						(<a href="https://github.com/mendozg/bstyaddress.org/archive/master.zip" target="_blank" id="footerlabelgithubzip">zip</a>)</span>
+					<span class="item"><a href="https://github.com/GlobalBoost/BSTYPaperWallet" target="_blank" rel="noopener noreferrer" id="footerlabelgithub">GitHub Repository</a> 
+						(<a href="https://github.com/GlobalBoost/BSTYPaperWallet/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer" id="footerlabelgithubzip">zip</a>)</span>
 				</div>
 			</div>
 			<div class="copyright">
-				<span id="footerlabelcopyright1">Copyright liteaddress.org.</span>
+				<span id="footerlabelcopyright1">Copyright bitaddress.org.</span>
 				<span id="footerlabelcopyright2">JavaScript copyrights are included in the source.</span>
 				<span id="footerlabelnowarranty">No warranty.</span>
 			</div>
@@ -7275,9 +7381,11 @@ ninja.seeder = {
 		}
 		// seed mouse position X and Y when mouse movements are greater than 40ms apart.
 		else if ((ninja.seeder.seedCount < ninja.seeder.seedLimit) && evt && (timeStamp - ninja.seeder.lastInputTime) > 40) {
+			// a finger on a touch screen reports its position in evt.touches
+			var point = (evt.touches && evt.touches.length > 0) ? evt.touches[0] : evt;
 			SecureRandom.seedTime();
-			SecureRandom.seedInt16((evt.clientX * evt.clientY));
-			ninja.seeder.showPoint(evt.clientX, evt.clientY);
+			SecureRandom.seedInt16((point.clientX * point.clientY));
+			ninja.seeder.showPoint(point.clientX, point.clientY);
 			ninja.seeder.seedCount++;
 			ninja.seeder.lastInputTime = new Date().getTime();
 			ninja.seeder.showPool();
@@ -7327,8 +7435,9 @@ ninja.seeder = {
 	showPoint: function (x, y) {
 		var div = document.createElement("div");
 		div.setAttribute("class", "seedpoint");
-		div.style.top = y + "px";
-		div.style.left = x + "px";
+		// x and y are relative to the window, the point is placed relative to the page
+		div.style.top = (y + (window.pageYOffset || 0)) + "px";
+		div.style.left = (x + (window.pageXOffset || 0)) + "px";
 		document.body.appendChild(div);
 		ninja.seeder.seedPoints.push(div);
 	},
@@ -7607,7 +7716,7 @@ ninja.translator = {
 			"singletip1": "<b>A GlobalBoost wallet</b> is as simple as a single pairing of a GlobalBoost address with it's corresponding GlobalBoost private key. Such a wallet has been generated for you in your web browser and is displayed above.", //TODO: please translate
 			"singletip2": "<b>To safeguard this wallet</b> you must print or otherwise record the GlobalBoost address and private key. It is important to make a backup copy of the private key and store it in a safe location. This site does not have knowledge of your private key. If you are familiar with PGP you can download this all-in-one HTML page and check that you have an authentic version from the author of this site by matching the SHA1 hash of this HTML with the SHA1 hash available in the signed version history document linked on the footer of this site. If you leave/refresh the site or press the Generate New Address button then a new private key will be generated and the previously displayed private key will not be retrievable.	Your GlobalBoost private key should be kept a secret. Whomever you share the private key with has access to spend all the globalboosts associated with that address. If you print your wallet then store it in a zip lock bag to keep it safe from water. Treat a paper wallet like cash.", //TODO: please translate
 			"singletip3": "<b>Add funds</b> to this wallet by instructing others to send globalboosts to your GlobalBoost address.", //TODO: please translate
-			"singletip4": "<b>Check your balance</b> by going to insight.globalboost.info or bstyexplorer.globalboost.info and entering your GlobalBoost address.", //TODO: please translate
+			"singletip4": "<b>Check your balance</b> by going to bstyexplorer.globalboost.info and entering your GlobalBoost address.", //TODO: please translate
 			"singletip5": "<b>Spend your globalboosts</b> by downloading one of the popular globalboost p2p clients and importing your private key to the p2p client wallet. Keep in mind when you import your single key to a globalboost p2p client and spend funds your key will be bundled with other private keys in the p2p client wallet. When you perform a transaction your change will be sent to another globalboost address within the p2p client wallet. You must then backup the p2p client wallet and keep it safe as your remaining globalboosts will be stored there. Satoshi advised that one should never delete a wallet.", //TODO: please translate
 			"singleshare": "SHARE", //TODO: please translate
 			"singlesecret": "SECRET", //TODO: please translate
@@ -7635,7 +7744,7 @@ ninja.translator = {
 			"bulklabela2li1": "Usa el tab \"Direcciones en masa\" para generar por anticipado muchas direcciones (más de 10000). Copia y pega la lista de valores separados por comas (CSV) a un archivo de texto seguro (cifrado) en tu ordenador. Guarda una copia de seguridad en algún lugar seguro.",
 			"bulklabela2li2": "Importa las direcciones en la base de datos de tu servidor. No subas la cartera ni las claves públicas, o de lo contrario te lo pueden robar. Sube sólo las direcciones, ya que es lo que se va a mostrar a los clientes.",
 			"bulklabela2li3": "Ofrece una alternativa en el carro de la compra de tu web para que los clientes paguen con GlobalBoost. Cuando el cliente elija pagar con GlobalBoost, les muestras una de las direcciones de la base de datos como su \"dirección de pago\" y guardas esto junto con el pedido.",
-			"bulklabela2li4": "Ahora te hace falta recibir una notificación del pago. Busca en google \"notificación de pagos globalboost\" (o \"globalboost payment notification\" en inglés) y suscríbete a alguno de los servicios que aparezcan. Hay varios de ellos, que te pueden notificar vía Web services, API, SMS, email, etc. Una vez te llegue la notificación, lo cual puede ser automatizado, entonces ya puedes procesar el pedido. Para comprobar a mano si has recibido un pago, puedes usar Block Explorer: reemplaza DIRECCION a continuación por la dirección que estés comprobando. La transacción puede tardar entre 10 minutos y una hora en ser confirmada. <br />http://bstyexplorer.globalboost.info/address/DIRECCION<br /><br />Puedes ver las transacciones sin confirmar en: http://bstyexplorer.globalboost.info/ <br />Las transacciones sin confirmar suelen aparecer ahí en unos 30 segundos.",
+			"bulklabela2li4": "Ahora te hace falta recibir una notificación del pago. Busca en google \"notificación de pagos globalboost\" (o \"globalboost payment notification\" en inglés) y suscríbete a alguno de los servicios que aparezcan. Hay varios de ellos, que te pueden notificar vía Web services, API, SMS, email, etc. Una vez te llegue la notificación, lo cual puede ser automatizado, entonces ya puedes procesar el pedido. Para comprobar a mano si has recibido un pago, puedes usar Block Explorer: reemplaza DIRECCION a continuación por la dirección que estés comprobando. La transacción puede tardar entre 10 minutos y una hora en ser confirmada. <br />https://bstyexplorer.globalboost.info/address/DIRECCION<br /><br />Puedes ver las transacciones sin confirmar en: https://bstyexplorer.globalboost.info/ <br />Las transacciones sin confirmar suelen aparecer ahí en unos 30 segundos.",
 			"bulklabela2li5": "Las globalboosts que recibas se almacenarán de forma segura en la cadena de bloques. Usa la cartera original que generaste en el paso 1 para usarlas.",
 
 			// brain wallet html
@@ -7745,7 +7854,7 @@ ninja.translator = {
 			"singletip1": "<b>A GlobalBoost wallet</b> is as simple as a single pairing of a GlobalBoost address with it's corresponding GlobalBoost private key. Such a wallet has been generated for you in your web browser and is displayed above.", //TODO: please translate
 			"singletip2": "<b>To safeguard this wallet</b> you must print or otherwise record the GlobalBoost address and private key. It is important to make a backup copy of the private key and store it in a safe location. This site does not have knowledge of your private key. If you are familiar with PGP you can download this all-in-one HTML page and check that you have an authentic version from the author of this site by matching the SHA1 hash of this HTML with the SHA1 hash available in the signed version history document linked on the footer of this site. If you leave/refresh the site or press the Generate New Address button then a new private key will be generated and the previously displayed private key will not be retrievable.	Your GlobalBoost private key should be kept a secret. Whomever you share the private key with has access to spend all the globalboosts associated with that address. If you print your wallet then store it in a zip lock bag to keep it safe from water. Treat a paper wallet like cash.", //TODO: please translate
 			"singletip3": "<b>Add funds</b> to this wallet by instructing others to send globalboosts to your GlobalBoost address.", //TODO: please translate
-			"singletip4": "<b>Check your balance</b> by going to insight.globalboost.info or bstyexplorer.globalboost.info and entering your GlobalBoost address.", //TODO: please translate
+			"singletip4": "<b>Check your balance</b> by going to bstyexplorer.globalboost.info and entering your GlobalBoost address.", //TODO: please translate
 			"singletip5": "<b>Spend your globalboosts</b> by downloading one of the popular globalboost p2p clients and importing your private key to the p2p client wallet. Keep in mind when you import your single key to a globalboost p2p client and spend funds your key will be bundled with other private keys in the p2p client wallet. When you perform a transaction your change will be sent to another globalboost address within the p2p client wallet. You must then backup the p2p client wallet and keep it safe as your remaining globalboosts will be stored there. Satoshi advised that one should never delete a wallet.", //TODO: please translate
 			"singleshare": "PARTAGER",
 			"singlesecret": "SECRET",
@@ -7774,7 +7883,7 @@ ninja.translator = {
 			"bulklabela2li1": "Utilisez le Porte-monnaie en vrac pour pré-générer une large quantité d'adresses GlobalBoost (10,000+). Copiez collez les données séparées par des virgules (CSV) dans un fichier texte sécurisé dans votre ordinateur. Sauvegardez ce fichier dans un endroit sécurisé.",
 			"bulklabela2li2": "Importez les adresses GlobalBoost dans une base de donnée sur votre serveur web. (N'ajoutez pas le porte-monnaie ou les clés privées sur votre serveur web, sinon vous courrez le risque de vous faire voler si votre serveur est compromis. Ajoutez seulement les adresses GlobalBoost qui seront visibles à vos visiteurs.)",
 			"bulklabela2li3": "Ajoutez une option dans votre panier en ligne pour que vos clients puissent vous payer en GlobalBoost. Quand un client choisi de vous payer en GlobalBoost, vous pouvez afficher une des adresses de votre base de donnée comme \"adresse de paiment\" pour votre client et sauvegarder cette adresse avec sa commande.",
-			"bulklabela2li4": "Vous avez maintenant besoin d'être avisé quand le paiement est reçu. Cherchez \"globalboost payment notification\" sur Google et inscrivez-vous à un service de notification de paiement GlobalBoost. Il y a plusieurs services qui vous avertiront via des services Web, API, SMS, Email, etc. Une fois que vous avez reçu la notification, qui devrait être programmée automatiquement, vous pouvez traiter la commande de votre client. Pour vérifier manuellement si un paiement est arrivé, vous pouvez utiliser Block Explorer. Remplacez ADRESSE par l'adresse GlobalBoost que vous souhaitez vérifier. La confirmation de la transaction pourrait prendre de 10 à 60 minutes pour être confirmée.<br />http://bstyexplorer.globalboost.info/address/ADRESSE<br /><br />Les transactions non confirmées peuvent être visualisées ici: http://bstyexplorer.globalboost.info/ <br />Vous devriez voir la transaction à l'intérieur de 30 secondes.",
+			"bulklabela2li4": "Vous avez maintenant besoin d'être avisé quand le paiement est reçu. Cherchez \"globalboost payment notification\" sur Google et inscrivez-vous à un service de notification de paiement GlobalBoost. Il y a plusieurs services qui vous avertiront via des services Web, API, SMS, Email, etc. Une fois que vous avez reçu la notification, qui devrait être programmée automatiquement, vous pouvez traiter la commande de votre client. Pour vérifier manuellement si un paiement est arrivé, vous pouvez utiliser Block Explorer. Remplacez ADRESSE par l'adresse GlobalBoost que vous souhaitez vérifier. La confirmation de la transaction pourrait prendre de 10 à 60 minutes pour être confirmée.<br />https://bstyexplorer.globalboost.info/address/ADRESSE<br /><br />Les transactions non confirmées peuvent être visualisées ici: https://bstyexplorer.globalboost.info/ <br />Vous devriez voir la transaction à l'intérieur de 30 secondes.",
 			"bulklabela2li5": "Les GlobalBoosts vos s'accumuler de façon sécuritaire dans la chaîne de blocs. Utilisez le porte-monnaie original que vous avez généré à l'étape 1 pour les dépenser.",
 			
 			// brain wallet html
@@ -7866,7 +7975,7 @@ ninja.translator = {
 
 			// footer html
 			"footerlabeldonations": "Δωρεές:",
-			"footerlabeltranslatedby": "Μετάφραση: <a href='http://GlobalBoostX.gr/'><b>GlobalBoostX.gr</b></a> 1BitcoiNxkUPcTFxwMqxhRiPEiQRzYskf6",
+			"footerlabeltranslatedby": "Μετάφραση: <a href='http://BitcoinX.gr/' rel='noopener noreferrer'><b>BitcoinX.gr</b></a> 1BitcoiNxkUPcTFxwMqxhRiPEiQRzYskf6",
 			"footerlabelpgp": "PGP",
 			"footerlabelversion": "ιστορικό εκδόσεων",
 			"footerlabelgithub": "Αποθετήριο GitHub",
@@ -7884,7 +7993,7 @@ ninja.translator = {
 			"singletip1": "<b>A GlobalBoost wallet</b> is as simple as a single pairing of a GlobalBoost address with it's corresponding GlobalBoost private key. Such a wallet has been generated for you in your web browser and is displayed above.", //TODO: please translate
 			"singletip2": "<b>To safeguard this wallet</b> you must print or otherwise record the GlobalBoost address and private key. It is important to make a backup copy of the private key and store it in a safe location. This site does not have knowledge of your private key. If you are familiar with PGP you can download this all-in-one HTML page and check that you have an authentic version from the author of this site by matching the SHA1 hash of this HTML with the SHA1 hash available in the signed version history document linked on the footer of this site. If you leave/refresh the site or press the Generate New Address button then a new private key will be generated and the previously displayed private key will not be retrievable.	Your GlobalBoost private key should be kept a secret. Whomever you share the private key with has access to spend all the globalboosts associated with that address. If you print your wallet then store it in a zip lock bag to keep it safe from water. Treat a paper wallet like cash.", //TODO: please translate
 			"singletip3": "<b>Add funds</b> to this wallet by instructing others to send globalboosts to your GlobalBoost address.", //TODO: please translate
-			"singletip4": "<b>Check your balance</b> by going to insight.globalboost.info or bstyexplorer.globalboost.info and entering your GlobalBoost address.", //TODO: please translate
+			"singletip4": "<b>Check your balance</b> by going to bstyexplorer.globalboost.info and entering your GlobalBoost address.", //TODO: please translate
 			"singletip5": "<b>Spend your globalboosts</b> by downloading one of the popular globalboost p2p clients and importing your private key to the p2p client wallet. Keep in mind when you import your single key to a globalboost p2p client and spend funds your key will be bundled with other private keys in the p2p client wallet. When you perform a transaction your change will be sent to another globalboost address within the p2p client wallet. You must then backup the p2p client wallet and keep it safe as your remaining globalboosts will be stored there. Satoshi advised that one should never delete a wallet.", //TODO: please translate
 			"singleshare": "SHARE", //TODO: please translate
 			"singlesecret": "SECRET", //TODO: please translate
@@ -7912,7 +8021,7 @@ ninja.translator = {
 			"bulklabela2li1": "Χρησιμοποιήστε την καρτέλα Πολλαπλά Πορτοφόλια για να δημιουργήσετε έναν μεγάλο αριθμό διευθύνσεων GlobalBoost (10.000+). Αντιγράψτε κι επικολλήστε τη λίστα των χωρισμένων με κόμμα τιμών (CSV) που δημιουργήθηκαν, σε ένα ασφαλές αρχείο στον υπολογιστή σας. Αντιγράψτε το αρχείο που δημιουργήσατε σε μια ασφαλή τοποθεσία.",
 			"bulklabela2li2": "Εισάγετε τις διευθύνσεις GlobalBoost σε έναν πίνακα βάσης δεδομένων στον web server σας. (Μην αντιγράψετε τα προσωπικά κλειδιά ή το πορτοφόλι στον web server γιατί διακινδυνεύετε να σας τα κλέψουν. Μόνο τις διευθύνσεις GlobalBoost που θα εμφανίζονται στους πελάτες.)",
 			"bulklabela2li3": "Παρέχετε στο καλάθι αγορών σας μια επιλογή για πληρωμή σε GlobalBoost. Όταν ο πελάτης επιλέγει να πληρώσει με GlobalBoost, θα εμφανίσετε σε αυτόν μια από τις διευθύνσεις από τη βάση δεδομένων, ως την «προσωπική του διεύθυνση πληρωμής» την οποία θα αποθηκεύσετε μαζί με την εντολή αγοράς.",
-			"bulklabela2li4": "Τώρα χρειάζεται να ειδοποιηθείτε μόλις γίνει η πληρωμή. Ψάξτε στο Google για «globalboost payment notification» κι εγγραφείτε σε τουλάχιστο μία υπηρεσία ειδοποίησης πληρωμής. Υπάρχουν διάφορες υπηρεσίες που θα σας ειδοποιήσουν με Web υπηρεσίες, API, SMS, Email, κλπ. Όταν λάβετε την ειδοποίηση, η οποία μπορεί να αυτοματοποιηθεί προγραμματιστικά, εκτελείτε την εντολή του πελάτη. Για να ελέγξετε χειροκίνητα την πληρωμή μπορείτε να χρησιμοποιήσετε τον Block Explorer. Αντικαταστήστε το THEADDRESSGOESHERE με τη GlobalBoost διεύθυνσή σας. Η επιβεβαίωση της πληρωμής ενδέχεται να διαρκέσει από δέκα λεπτά έως μία ώρα.<br />http://bstyexplorer.globalboost.info/address/THEADDRESSGOESHERE<br /><br />Μπορείτε να δείτε τις συναλλαγές που δεν έχουν επιβεβαιωθεί στο: http://bstyexplorer.globalboost.info/ <br />Θα πρέπει να δείτε τη συναλλαγή εκεί εντός 30 δευτερολέπτων.",
+			"bulklabela2li4": "Τώρα χρειάζεται να ειδοποιηθείτε μόλις γίνει η πληρωμή. Ψάξτε στο Google για «globalboost payment notification» κι εγγραφείτε σε τουλάχιστο μία υπηρεσία ειδοποίησης πληρωμής. Υπάρχουν διάφορες υπηρεσίες που θα σας ειδοποιήσουν με Web υπηρεσίες, API, SMS, Email, κλπ. Όταν λάβετε την ειδοποίηση, η οποία μπορεί να αυτοματοποιηθεί προγραμματιστικά, εκτελείτε την εντολή του πελάτη. Για να ελέγξετε χειροκίνητα την πληρωμή μπορείτε να χρησιμοποιήσετε τον Block Explorer. Αντικαταστήστε το THEADDRESSGOESHERE με τη GlobalBoost διεύθυνσή σας. Η επιβεβαίωση της πληρωμής ενδέχεται να διαρκέσει από δέκα λεπτά έως μία ώρα.<br />https://bstyexplorer.globalboost.info/address/THEADDRESSGOESHERE<br /><br />Μπορείτε να δείτε τις συναλλαγές που δεν έχουν επιβεβαιωθεί στο: https://bstyexplorer.globalboost.info/ <br />Θα πρέπει να δείτε τη συναλλαγή εκεί εντός 30 δευτερολέπτων.",
 			"bulklabela2li5": "Τα GlobalBoosts θα συσσωρεύονται με ασφάλεια στην αλυσίδα των μπλοκ. Χρησιμοποιήστε το αρχικό πορτοφόλι που δημιουργήσατε στο βήμα 1 για να τα ξοδέψετε.",
 			
 			// brain wallet html
@@ -8022,8 +8131,8 @@ ninja.translator = {
 			"singletip1": "<b>Un portafogli GlobalBoost</b> è composto semplicemente da una coppia di valori: l'indirizzo e la sua chiave privata. Un portafogli è stato appena generato sul tuo browser e mostrato sopra.",
 			"singletip2": "<b>Per mettere in sicurezza questo portafogli</b> devi stampare o quantomeno salvare l'indirizzo GlobalBoost e la Chiave privata. È molto importante fare una copia di backup della chiave privata e conservarla in un posto sicuro. Questo sito non conosce la tua chiave privata. Se hai familiarità con PGP, puoi scaricare per intero questa pagina HTML e controllare la sua autentiticità. Puoi confrontare il codice SHA256 della pagina scaricata con il codice firmato dall'autore che trovi nella cronologia delle versioni (in fondo alla pagina). Se abbandoni/aggiorni la pagina web oppure premi il tasto Genera, un nuovo indirizzo sostituirà quello vecchio che non potrà più essere recuperato. La chiave privata dovrebbe essere tenuta segreta, chiunque conosca la chiave privata può avere accesso e spendere i tuoi GlobalBoost. Se stampi il tuo portafogli conservalo in una busta di plastica sigillata per tenerla al riparo dall'acqua. Tratta quanto stampato alla stregua di una banconota.",
 			"singletip3": "<b>Ricevi fondi</b> su questo portafogli mostrando l'indirizzo GlobalBoost per il versamento.",
-			"singletip4": "<b>Controlla il saldo</b> visitando bstyexplorer.globalboost.info o insight.globalboost.info cercando il tuo indirizzo GlobalBoost.",
-			"singletip5": "<b>Spendi i tuoi GlobalBoost</b> aprendo un account su bstyexplorer.globalboost.info usando la chiave privata. Puoi anche spendere i tuoi GlobalBoost scaricando il popolare client p2p ed importando in esso il portafogli. Tieni presente che quando importi una chiave nel client p2p, nel momento in cui spendi le monete, la chiave viene raggruppata insieme alle altre presenti nel programma con i restanti GlobalBoost. Quando esegui una transazione gli spiccioli verranno invitati verso un altro indirizzo all'interno del tuo portafogli gestito dal client p2p. Quindi dovresti tenere un backup del portafogli contenuto nel client p2p e tenere questo in un posto sicuro fin tanto terrai dei GlobalBoost lì. Satoshi consiglia di non cancellare mai un portafogli. ",
+			"singletip4": "<b>Controlla il saldo</b> visitando bstyexplorer.globalboost.info cercando il tuo indirizzo GlobalBoost.",
+			"singletip5": "<b>Spendi i tuoi GlobalBoost</b> scaricando il portafoglio GlobalBoost Core ed importando in esso la chiave privata. Tieni presente che quando importi una chiave nel client p2p, nel momento in cui spendi le monete, la chiave viene raggruppata insieme alle altre presenti nel programma con i restanti GlobalBoost. Quando esegui una transazione gli spiccioli verranno invitati verso un altro indirizzo all'interno del tuo portafogli gestito dal client p2p. Quindi dovresti tenere un backup del portafogli contenuto nel client p2p e tenere questo in un posto sicuro fin tanto terrai dei GlobalBoost lì. Satoshi consiglia di non cancellare mai un portafogli. ",
 			"singleshare": "SHARE", //TODO: please translate
 			"singlesecret": "SECRET", //TODO: please translate
 
@@ -8045,12 +8154,12 @@ ninja.translator = {
 			"bulklabelcsv": "Valori Separati da virgola:",
 			"bulklabelformat": "Indice,Indirizzo,Chiave Privata (WIF)",
 			"bulklabelq1": "Perché dovrei usare tanti portafogli per accettare GlobalBoost sul mio sito web?",
-			"bulka1": "Il tradizionale approcio per accettare i GlobalBoost è quello di installare il demone ufficiale GlobalBoost (\"bitcoind\"). Molti pacchetti di hosting web non supportano l'installazione di tale demone. Inoltre tenere in esecuzione il demone richiede che la chiave privata del portafogli sia custodita sul server, se questo viene violato tramite hacking puoi perdere tutti i GlobalBoost. Usando portafogli multipli puoi caricare sul server solo l'indirizzo per il versamento e non la chiave privata. Quindi non devi preoccuparti del tuo portafogli nel caso in cui il server venga violato con un attacco di hacking.",
+			"bulka1": "Il tradizionale approcio per accettare i GlobalBoost è quello di installare il demone ufficiale GlobalBoost (\"globalboostd\"). Molti pacchetti di hosting web non supportano l'installazione di tale demone. Inoltre tenere in esecuzione il demone richiede che la chiave privata del portafogli sia custodita sul server, se questo viene violato tramite hacking puoi perdere tutti i GlobalBoost. Usando portafogli multipli puoi caricare sul server solo l'indirizzo per il versamento e non la chiave privata. Quindi non devi preoccuparti del tuo portafogli nel caso in cui il server venga violato con un attacco di hacking.",
 			"bulklabelq2": "Come utilizzo tutti questi portafogli per accettare GlobalBoost sul mio sito web?",
 			"bulklabela2li1": "Usa la funzione \"Portafogli multipli\" per generare una grande quantità di indirizzi GlobalBoost (10,000+). Copia e incolla la lista generata in formato CSV (campi separati da virgola) su un file, al sicuro nel tuo computer. Fai una copia di backup di questo file e mettilo un posto sicuro.",
 			"bulklabela2li2": "Importa gli indirizzi GlobalBoost in una tabella del database sul tuo web server. (Non importare i portafogli/chiavi private sul web server, altrimenti corri il rischio che rubino i tuoi GlobalBoost con l'hacking. Usa gli indirizzi GlobalBoost così come verranno mostrati ai tuoi clienti.)",
 			"bulklabela2li3": "Fornisci una opzione nel carrello del tuo sito web per pagare in GlobalBoost. Quando il cliente sceglie di pagare in GlobalBoost, gli mostrerai un indirizzo dal tuo database come \"indirizzo di pagamento\" e conserverai questo stesso indirizzo insieme ai dati dell'ordine.",
-			"bulklabela2li4": "Ora hai bisogno di notificare l'arrivo del pagamento. Cerca su Google \"notifiche pagamento GlobalBoost\" ed iscriviti ad almeno un servizio di notifica. Esistono diversi servizi che possono notificare in vari modi come Web Services, API, SMS, Email, etc. Una volta ricevuta la notifica, la quale può essere automatizzata con la programmazione, puoi processare l'ordine del cliente. Per verificare manualmente se l'ordine è davvero arrivato puoi usare un block explorer. Sostituisci INDIRIZZODACONTROLLARE con l'indirizzo GlobalBoost da controllare. Possono volerci dai 10 fino a 60 minuti per fare in modo che una transazione venga confermata.<br>http://www.insight.globalboost.info/address/INDIRIZZODACONTROLLARE<br><br>Le transazioni non confermate possono essere visionate su: http://bstyexplorer.globalboost.info/ <br>Dovresti vedere la transazione entro 30 secondi.",
+			"bulklabela2li4": "Ora hai bisogno di notificare l'arrivo del pagamento. Cerca su Google \"notifiche pagamento GlobalBoost\" ed iscriviti ad almeno un servizio di notifica. Esistono diversi servizi che possono notificare in vari modi come Web Services, API, SMS, Email, etc. Una volta ricevuta la notifica, la quale può essere automatizzata con la programmazione, puoi processare l'ordine del cliente. Per verificare manualmente se l'ordine è davvero arrivato puoi usare un block explorer. Sostituisci INDIRIZZODACONTROLLARE con l'indirizzo GlobalBoost da controllare. Possono volerci dai 10 fino a 60 minuti per fare in modo che una transazione venga confermata.<br>https://bstyexplorer.globalboost.info/address/INDIRIZZODACONTROLLARE<br><br>Le transazioni non confermate possono essere visionate su: https://bstyexplorer.globalboost.info/ <br>Dovresti vedere la transazione entro 30 secondi.",
 			"bulklabela2li5": "In questo modo i GlobalBoost transiteranno nella blockchain in tutta sicurezza. Usa il portafogli creato nel Passo 1 per spendere i GlobalBoost.",
 
 			// brain wallet html
@@ -8159,9 +8268,9 @@ ninja.translator = {
 			"singlelabelprivatekey": "Privater Schl&uuml;ssel (WIF &ndash; zum Importieren geeignet):",
 			"singletip1": "<b>Ein GlobalBoost-Wallet </b>(Geldb&ouml;rse) ist nichts anderes als eine GlobalBoost-Adresse (&ouml;ffentlicher Schl&uuml;ssel) und der zu ihr geh&ouml;rende private Schl&uuml;ssel. Oben findest du ein solches, gerade f&uuml;r dich erstelltes Wallet, bestehend aus den beiden Zeichenketten. Die QR-Codes dienen lediglich der Vereinfachung und enthalten kodiert die Adresse bzw. den privaten Schl&uuml;ssel.",
 			"singletip2": "<b>Um dieses Wallet zu sch&uuml;tzen,</b> musst du es entweder ausdrucken oder anderweitig die GlobalBoost-Adresse und den privaten Schl&uuml;ssel sichern. Fertige auf jeden Fall eine Kopie des privaten Schl&uuml;ssels an und bewahre sie an einem sicheren Ort auf. Der private Schl&uuml;ssel liegt nur lokal auf deinem Rechner vor und wurde nicht ins Internet &uuml;bertragen. Falls du dich mit PGP auskennst, kannst du dir diese all-in-one HTML-Seite herunterladen. Um zu &uuml;berpr&uuml;fen, ob die heruntergeladene Version authentisch ist, kannst du den SHA256-Hash dieser Seite mit dem SHA256-Hash in der signierten Versionsgeschichte am unteren Ende dieser Seite abgleichen. Wenn du diese Seite verl&auml;sst, sie neul&auml;dst bzw. den \"Neues Wallet erstellen\"-Button dr&uuml;ckst, wird ein neues Wallet erstellt und das vorherige wird nicht mehr abrufbar sein. Du solltest deinen privaten Schl&uuml;ssel geheim halten. Wer den privaten Schl&uuml;ssel hat, kann damit auf alle im Wallet befindlichen GlobalBoost zugreifen und sie nach Belieben ausgeben. Behandle dein gedrucktes Wallet wie echtes Geld!",
-			"singletip3": "Du kannst <b>Guthaben</b> zu deinem Wallet <b>hinzuf&uuml;gen</b>, indem du genau wie bei anderen &Uuml;berweisungen Bitcoins an die GlobalBoost-Adresse deines Wallets schickst.",
-			"singletip4": "<b>&Uuml;berpr&uuml;fe dein Guthaben,</b> indem du deine GlobalBoost-Adresse auf bstyexplorer.globalboost.info bzw. insight.globalboost.info eingibst.",
-			"singletip5": "Du kannst deine <b>Bitcoins ausgeben</b>, indem du das gesamte mit deinem privaten Schl&uuml;ssel verbundene Guthaben auf deinen Account bei bstyexplorer.globalboost.info &uuml;bertr&auml;gst. Alternativ kannst du dir ein Bitcoinprogramm herunterladen und deinen privaten Schl&uuml;ssel in dieses importieren. Beachte dabei aber, dass, sobald du Bitcoins mit dem Programm sendest, dein privater Schl&uuml;ssel mit den anderen privaten Schl&uuml;sseln, die vom Programm bereitgestellt werden, verbunden wird. Bei einer &Uuml;berweisung wird etwas R&uuml;ckgeld an eine der GlobalBoost-Adressen des Programms geschickt. Deswegen musst du, um tats&auml;chlich dein gesamtes Guthaben zu sichern, ein Backup vom gesamten Wallet des Programms, das nun auch deinen importierten privaten Schl&uuml;ssel enth&auml;lt, anfertigen. Satoshi r&auml;t, dass man unter keinen Umst&auml;nden ein Wallet l&ouml;schen sollte.", 
+			"singletip3": "Du kannst <b>Guthaben</b> zu deinem Wallet <b>hinzuf&uuml;gen</b>, indem du genau wie bei anderen &Uuml;berweisungen GlobalBoost an die GlobalBoost-Adresse deines Wallets schickst.",
+			"singletip4": "<b>&Uuml;berpr&uuml;fe dein Guthaben,</b> indem du deine GlobalBoost-Adresse auf bstyexplorer.globalboost.info eingibst.",
+			"singletip5": "Du kannst deine <b>GlobalBoost ausgeben</b>, indem du dir das Wallet GlobalBoost Core herunterl&auml;dst und deinen privaten Schl&uuml;ssel in dieses importierst. Beachte dabei aber, dass, sobald du GlobalBoost mit dem Programm sendest, dein privater Schl&uuml;ssel mit den anderen privaten Schl&uuml;sseln, die vom Programm bereitgestellt werden, verbunden wird. Bei einer &Uuml;berweisung wird etwas R&uuml;ckgeld an eine der GlobalBoost-Adressen des Programms geschickt. Deswegen musst du, um tats&auml;chlich dein gesamtes Guthaben zu sichern, ein Backup vom gesamten Wallet des Programms, das nun auch deinen importierten privaten Schl&uuml;ssel enth&auml;lt, anfertigen. Satoshi r&auml;t, dass man unter keinen Umst&auml;nden ein Wallet l&ouml;schen sollte.", 
 			"singleshare": "SHARE", //TODO: please translate
 			"singlesecret": "SECRET", //TODO: please translate
 
@@ -8183,13 +8292,13 @@ ninja.translator = {
 			"bulklabelcsv": "Comma Separated Values (CSV):",
 			"bulklabelformat": "Index, Adresse, privater Schl&uuml;ssel (WIF)",
 			"bulklabelq1": "Warum sollte ich ein Massen-Wallet auf meiner Webseite einsetzen?",
-			"bulka1": "Bisher musste immer der offizielle GlobalBoost-Daemon, bitcoind, auf dem Server installiert sein, damit man Bitcoins auf seiner Webseite annehmen konnte. Viele Webhoster blockieren die Installation von bitcoind. Au&szlig;erdem m&uuml;ssen die privaten Schl&uuml;ssel auf dem Server liegen, damit bitcoind funktioniert, obwohl sie dort einfacher gestohlen werden k&ouml;nnen. Mit einem Massen-Wallet brauchst du nur noch die GlobalBoost-Adressen und nicht mehr zus&auml;tzlich die privaten Schl&uuml;ssel hochladen. Dadurch musst du dir keine Sorgen mehr machen, dass dein GlobalBoost-Wallet gestohlen werden k&ouml;nnte, wenn unberechtigt in deinen Server eingedrungen wird.",
+			"bulka1": "Bisher musste immer der offizielle GlobalBoost-Daemon, globalboostd, auf dem Server installiert sein, damit man GlobalBoost auf seiner Webseite annehmen konnte. Viele Webhoster blockieren die Installation von globalboostd. Au&szlig;erdem m&uuml;ssen die privaten Schl&uuml;ssel auf dem Server liegen, damit globalboostd funktioniert, obwohl sie dort einfacher gestohlen werden k&ouml;nnen. Mit einem Massen-Wallet brauchst du nur noch die GlobalBoost-Adressen und nicht mehr zus&auml;tzlich die privaten Schl&uuml;ssel hochladen. Dadurch musst du dir keine Sorgen mehr machen, dass dein GlobalBoost-Wallet gestohlen werden k&ouml;nnte, wenn unberechtigt in deinen Server eingedrungen wird.",
 			"bulklabelq2": "Wie kann ich ein Massen-Wallet in meine Webseite integrieren?",
 			"bulklabela2li1": "Erstelle mithilfe dieser Seite ganz viele GlobalBoost-Adressen (10.000+). Kopiere die CSV-Liste in eine sichere Textdatei auf deinem Computer. Fertige ein Backup dieser Datei an und speichere sie an einem sicheren Ort.",
 			"bulklabela2li2": "Importiere die GlobalBoost-Adressen in eine Datenbank auf deinem Server. (Lege nur die GlobalBoost-Adressen, nicht aber die privaten Schl&uuml;ssel auf deinem Server ab!)",
 			"bulklabela2li3": "Biete deinen Kunden auf deiner Webseite GlobalBoost als Zahlungsm&ouml;glichkeit an. Wenn ein Kunde mit GlobalBoost zahlen m&ouml;chte, zeige ihm eine der Adressen aus deiner Datenbank als Zahlungsadresse an und speichere sie mit seiner Bestellung.",
-			"bulklabela2li4": "Jetzt musst du dir den Zahlungseingang best&auml;tigen lassen. Google \"GlobalBoost payment notification\" und melde dich bei mindestens einem solchen Anbieter an. Es gibt verschiedene Anbieter, die dich via Web, API, SMS, E-Mail etc. &uuml;ber erfolgte Transaktionen informieren k&ouml;nnen. Sobald du die Eingangsbest&auml;tigung erh&auml;lst, kannst du automatisch die Bestellung abwickeln lassen. Um selber zu schauen, ob eine Zahlung erfolgt ist, kannst du Block Explorer nutzen. Ersetze BITCOINADRESSE durch die GlobalBoost-Adresse, die du pr&uuml;fen m&ouml;chtest. Es dauert von zehn Minuten bis zu einer Stunde, um Transaktionen zu best&auml;tigen. <br />http://www.insight.globalboost.info/address/BITCOINADRESSE<br /> <br />Unbest&auml;tigte Transaktionen findest du hier: http://bstyexplorer.globalboost.info/ <br /> S&auml;mtliche Transaktionen sollten dort innerhalb von 30 Sekunden auftauchen.",
-			"bulklabela2li5": "Deine Bitcoins werden sicher in die Block-Chain aufgenommen. Mithilfe des urspr&uuml;nglichen Wallets vom ersten Schritt kannst du sie ausgeben.",
+			"bulklabela2li4": "Jetzt musst du dir den Zahlungseingang best&auml;tigen lassen. Google \"GlobalBoost payment notification\" und melde dich bei mindestens einem solchen Anbieter an. Es gibt verschiedene Anbieter, die dich via Web, API, SMS, E-Mail etc. &uuml;ber erfolgte Transaktionen informieren k&ouml;nnen. Sobald du die Eingangsbest&auml;tigung erh&auml;lst, kannst du automatisch die Bestellung abwickeln lassen. Um selber zu schauen, ob eine Zahlung erfolgt ist, kannst du Block Explorer nutzen. Ersetze BITCOINADRESSE durch die GlobalBoost-Adresse, die du pr&uuml;fen m&ouml;chtest. Es dauert von zehn Minuten bis zu einer Stunde, um Transaktionen zu best&auml;tigen. <br />https://bstyexplorer.globalboost.info/address/GLOBALBOOSTADRESSE<br /> <br />Unbest&auml;tigte Transaktionen findest du hier: https://bstyexplorer.globalboost.info/ <br /> S&auml;mtliche Transaktionen sollten dort innerhalb von 30 Sekunden auftauchen.",
+			"bulklabela2li5": "Deine GlobalBoost werden sicher in die Block-Chain aufgenommen. Mithilfe des urspr&uuml;nglichen Wallets vom ersten Schritt kannst du sie ausgeben.",
 
 			// brain wallet html
 			"brainlabelenterpassphrase": "Passphrase eingeben:",
@@ -8254,10 +8363,10 @@ ninja.translator = {
 			"paperlabelencryptedkey": "Šifrovaný soukromý klíč (Vyžadováno heslo)",
 			"bulkgeneratingaddresses": "Generuji adresy... ",
 			"brainalertpassphrasetooshort": "Zadané heslo je příliš krátké.\n\n",
-			"brainalertpassphrasewarning": "Varování: Je důležité zvolit silné heslo, které je odolné proti útoku hrubou silou a krádeži vašich Bitcoinů.",
+			"brainalertpassphrasewarning": "Varování: Je důležité zvolit silné heslo, které je odolné proti útoku hrubou silou a krádeži vašich GlobalBoostů.",
 			"brainalertpassphrasedoesnotmatch": "Heslo nejsou stejná.",
 			"detailalertnotvalidprivatekey": "Zadaný text není platým soukromým klíčem",
-			"detailconfirmsha256": "Zadaný text není platným soukromým klíčem!\n\nChcete použít zadaný text jako heslo a vytvořit soukromý klíč pomocí SHA256?\n\nVarování: Je důležité zvolit silné heslo, které je odolné proti útoku hrubou silou a krádeži vašich Bitcoinů.",
+			"detailconfirmsha256": "Zadaný text není platným soukromým klíčem!\n\nChcete použít zadaný text jako heslo a vytvořit soukromý klíč pomocí SHA256?\n\nVarování: Je důležité zvolit silné heslo, které je odolné proti útoku hrubou silou a krádeži vašich GlobalBoostů.",
 			"bip38alertincorrectpassphrase": "Špatné heslo pro BIP38",
 			"bip38alertpassphraserequired": "Vyžadováno heslo pro BIP38 klíč",
 			"vanityinvalidinputcouldnotcombinekeys": "Špatný vstup. Kombinovat klíče není možné.",
@@ -8298,8 +8407,8 @@ ninja.translator = {
 			"singletip1": "<b>GlobalBoost peněženka</b> je jednoduchý pár GlobalBoost adresy s přidruženým soukromým klíčem. Taková peněženka byla právě vytvořena ve vašem prohlížeči a zobrazena výše.",
 			"singletip2": "<b>Pro zabezpečení této peněženky</b> musíte tuto GlobalBoost adresu a soukromý klíč vytisknout a nebo jinak poznamenat. Je důležité provést zálohu soukromého klíče a jeho uschování na bezpečném místě. Tato webová stránka nemá žádné informace o vašem soukromém klíči. Pokud ovládáte PGP, můžete celou tuto stránku stáhnout v jednom HTML souboru a ověřit její pravost srovnáním SHA256 hashe s podepsaným dokumentem historie verzí. Odkaz naleznete v patičce této stránky. Pokud opustíte či obnovíte tuto stránku nebo kliknete na 'Vytvořit novou adresu' dojde k vygenerování nového soukromého klíče a předtím zobrazený klíč bude ztracen. Váš soukromý klíč musíte uchovat v tajnosti. Každý kdo má tento klíč k dispozici může utratit všechny peníze v této peněžence. Pokud budete peněženku tisknout, uzavřete ji do nepropustného obalu nebo ji zalaminujte. Tím zabráníte jejímu poškození vodou. Chovejte se k této peněžence jako k normálním bankovkám.",
 			"singletip3": "<b>Pro vložení</b> peněz do této peněženky stačí zaslat peníze na GlobalBoost adresu.",
-			"singletip4": "<b>Zkontrolovat zůstatek</b> můžete na webové stránce bstyexplorer.globalboost.info nebo insight.globalboost.info po zadání GlobalBoost adresy.",
-			"singletip5": "<b>Utratit Bitcoiny</b> můžete pomocí bstyexplorer.globalboost.info načtením celého zůstatku pomocí soukromého klíče do vašeho účtu. Utratit zůstatek můžete také pomocí jednoho z P2P GlobalBoost klientů naimportováním soukromého klíče. Myslete na to, že importem klíče do klienta se stane součástí jeho peněženky. Pokud převedete někomu peníze, nespotřebovaný zůstatek se zašle na jinou GlobalBoost adresu uvedenou v P2P klienta. Tuto novou adresu musíte vyzálohovat a udržovat v bezpečí. Satoshi doporučuje, že by nikdo nikdy neměl mazat peněženku.",
+			"singletip4": "<b>Zkontrolovat zůstatek</b> můžete na webové stránce bstyexplorer.globalboost.info po zadání GlobalBoost adresy.",
+			"singletip5": "<b>Utratit GlobalBoosty</b> můžete naimportováním soukromého klíče do peněženky GlobalBoost Core. Myslete na to, že importem klíče do klienta se stane součástí jeho peněženky. Pokud převedete někomu peníze, nespotřebovaný zůstatek se zašle na jinou GlobalBoost adresu uvedenou v P2P klienta. Tuto novou adresu musíte vyzálohovat a udržovat v bezpečí. Satoshi doporučuje, že by nikdo nikdy neměl mazat peněženku.",
 			"singleshare": "SDÍLEJTE",
 			"singlesecret": "SOUKROMÉ",
 
@@ -8320,14 +8429,14 @@ ninja.translator = {
 			"bulkprint": "Tisk",
 			"bulklabelcsv": "Čárkou oddělené hodnoty (CSV):",
 			"bulklabelformat": "Index, Adresa, Soukromý klíč (WIF &ndash; Formát pro import do peněženky)",
-			"bulklabelq1": "Proč bych měl používat Hromadnou peněženku pro příjem Bitcoinů na mé stránce?",
-			"bulka1": "Tradiční způsob jak přijímat Bitcoiny na vaší webové stránce vyžaduje instalaci oficiálního GlobalBoost klienta (\"bitcoind\"). Mnoho webhostingových společností neumožňuje tuto instalaci provést. Také běh GlobalBoost démona na webovém serveru znamená, že soukromé klíče jsou uloženy na serveru a mohou být ukradeny. Pokud použijete Hromadnou peněženku, tak stačí na server nahrát pouze veřejnou GlobalBoost adresu a ne soukromé klíče. Poté se nemusíte bát, že vaše Bitcoiny budou ukradeny v případě napadení serveru.",
-			"bulklabelq2": "Jakým způsobem mohou přijímat Bitcoiny na mé stránce pomocí Hromadné peněženky?",
+			"bulklabelq1": "Proč bych měl používat Hromadnou peněženku pro příjem GlobalBoostů na mé stránce?",
+			"bulka1": "Tradiční způsob jak přijímat GlobalBoosty na vaší webové stránce vyžaduje instalaci oficiálního GlobalBoost klienta (\"globalboostd\"). Mnoho webhostingových společností neumožňuje tuto instalaci provést. Také běh GlobalBoost démona na webovém serveru znamená, že soukromé klíče jsou uloženy na serveru a mohou být ukradeny. Pokud použijete Hromadnou peněženku, tak stačí na server nahrát pouze veřejnou GlobalBoost adresu a ne soukromé klíče. Poté se nemusíte bát, že vaše GlobalBoosty budou ukradeny v případě napadení serveru.",
+			"bulklabelq2": "Jakým způsobem mohou přijímat GlobalBoosty na mé stránce pomocí Hromadné peněženky?",
 			"bulklabela2li1": "Předgenerujte si velké množství GlobalBoost adres (10 000+). Okopírujte si CSV seznam do souboru na bezpečné místo ve vašem počítači. Poté jej vyzálohujte na bezpečné místo.",
 			"bulklabela2li2": "Naimportujte GlobalBoost adresy do databáze na vašem webovém serveru. Neimportujte soukromé klíče, abyste zabránili krádeži vašich peněz.",
-			"bulklabela2li3": "Umožněte na vaší stránce platbu pomocí Bitcoinu. Stačí vždy zobrazit jednu z vygenerovaných adres a uložit si ji u objednávky.",
-			"bulklabela2li4": "Nyní je již pouze potřeba zařídit notifikace o příchozí transakci. Zadejte do Google \"GlobalBoost payment notification\" a využijte jednu z existujících služeb. Existuje jich několik a podporují např. Web Services, API, SMS, Email, apod. Notifikaci můžete zpracovat automaticky. Pro ruční kontrolu, zda peníze přišly, stačí použít Block Explorer. Nahraďte SEMPATŘÍADRESA GlobalBoost adresou, kterou chcete zkontrolovat. Potvrzení transkace může trvat od 10 minut do jedné hodiny.<br />http://www.insight.globalboost.info/address/SEMPATŘÍADRESA<br /><br />Nepotvrzené tansakce je možné zkontrolovat na: http://bstyexplorer.globalboost.info/ <br />Většinou se zde zobrazí do 30 sekund.",
-			"bulklabela2li5": "Bitcoiny budou bezpečně převedeny v řetězci bloků. Pro spotřebování stačí kdykoliv naimportovat soubor vygenerovaný v prvním kroku.",
+			"bulklabela2li3": "Umožněte na vaší stránce platbu pomocí GlobalBoostu. Stačí vždy zobrazit jednu z vygenerovaných adres a uložit si ji u objednávky.",
+			"bulklabela2li4": "Nyní je již pouze potřeba zařídit notifikace o příchozí transakci. Zadejte do Google \"GlobalBoost payment notification\" a využijte jednu z existujících služeb. Existuje jich několik a podporují např. Web Services, API, SMS, Email, apod. Notifikaci můžete zpracovat automaticky. Pro ruční kontrolu, zda peníze přišly, stačí použít Block Explorer. Nahraďte SEMPATŘÍADRESA GlobalBoost adresou, kterou chcete zkontrolovat. Potvrzení transkace může trvat od 10 minut do jedné hodiny.<br />https://bstyexplorer.globalboost.info/address/SEMPATŘÍADRESA<br /><br />Nepotvrzené tansakce je možné zkontrolovat na: https://bstyexplorer.globalboost.info/ <br />Většinou se zde zobrazí do 30 sekund.",
+			"bulklabela2li5": "GlobalBoosty budou bezpečně převedeny v řetězci bloků. Pro spotřebování stačí kdykoliv naimportovat soubor vygenerovaný v prvním kroku.",
 
 			// brain wallet html
 			"brainlabelenterpassphrase": "Zadejte heslo:",
@@ -8392,10 +8501,10 @@ ninja.translator = {
 			"paperlabelencryptedkey": "Titkosított privát kulcs (Jelszó szükséges)",
 			"bulkgeneratingaddresses": "Cím generálás... ",
 			"brainalertpassphrasetooshort": "A megadott jelmondat túl rövid.\n\n",
-			"brainalertpassphrasewarning": "Figyelem: Fontos, hogy erős jelmondatot válasszon, mert különben a jelmondatot nyers erővel feltörhetik és a bitcoinjait ellophatják.",
+			"brainalertpassphrasewarning": "Figyelem: Fontos, hogy erős jelmondatot válasszon, mert különben a jelmondatot nyers erővel feltörhetik és a GlobalBoostjait ellophatják.",
 			"brainalertpassphrasedoesnotmatch": "A jelmondat és az ellenőrző jelmondat nem azonos.",
 			"detailalertnotvalidprivatekey": "A beadott szöveg nem érvénytelen Privát Kulcs",
-			"detailconfirmsha256": "Az ön által beadott szöveg érvénytelen Privát Kulcs!\n\nSzeretné a beadott szöveget jelmondatként kezelni, és annak SHA256 zanzájából egy Privát Kulcsot előállítani?\n\nFigyelem: Fontos, hogy erős jelmondatot válasszon, mert különben a jelmondatot nyers erővel feltörhetik és a bitcoinjait ellophatják.",
+			"detailconfirmsha256": "Az ön által beadott szöveg érvénytelen Privát Kulcs!\n\nSzeretné a beadott szöveget jelmondatként kezelni, és annak SHA256 zanzájából egy Privát Kulcsot előállítani?\n\nFigyelem: Fontos, hogy erős jelmondatot válasszon, mert különben a jelmondatot nyers erővel feltörhetik és a GlobalBoostjait ellophatják.",
 			"bip38alertincorrectpassphrase": "Érvénytelen jelmondat a titkosított privát kulcshoz.",
 			"bip38alertpassphraserequired": "A BIP38 kulcshoz jelmondat szükséges",
 			"vanityinvalidinputcouldnotcombinekeys": "Érvénytelen bemenet. A kulcsok nem tartoznak össsze.",
@@ -8435,10 +8544,10 @@ ninja.translator = {
 			"singlelabelbitcoinaddress": "GlobalBoost cím:",
 			"singlelabelprivatekey": "Privát kulcs (WIF, tárca import formátumban):",
 			"singletip1": "<b>Egy GlobalBoost pénztárca</b> nem más, mint egy GlobalBoost címből és a hozzá tartozó privát kulcsból álló számpár. Egy ilyen pénztárcát állítottunk elő és jelenítettünk meg fent az Ön számára a Web böngészőben.",
-			"singletip2": "<b>A pénztárca biztonságos megőrzése</b> érdekében nyomtassa ki vagy más módon rögzítse a GlobalBoost címet és privát kulcsot. Fontos, hogy a privát kulcsból készítsen másolatot, és tárolja biztonságos helyen. Ez a webhely nem tud az ön privát kulcsairól. Ha ismeri a PGP-t, akkor egyben letöltheti az egész web lapot, és ellenőrizheti, hogy a webhely szerzője álatal írt valódi változatot töltötte-e le. Ehhez össze kell hasonlítania a HTML-ből képzett SHA256 zanzát a webhely láblécében hivatkozott, aláírt verzió történetben lévő SHA256 zanzával. Ha elhagyja/megfrissíti a webhelyet vagy megnyomja az 'Új cím előállítása' gombot, akkor egy új privát kulcs áll elő, és az előzőleg megjelenített privát kulcs elvész. A GlobalBoost címhez tartozó privát kulcsot titokban kell tartani. Bárki, aki megszerzi ezt a kulcsot, el tudja költeni az ehhez a címhez tartozó összes bitcoint. Ha kinyomtatja a pénztárcát, akkor tárolja egy villámzáras vízhatlan nylon-zacskóban. A papír pénztárcát tekintse úgy, mintha pénz lenne.",
-			"singletip3": "<b>Pénzt úgy tehet</b> a pénztárcájába, hogy másokkal bitcoinokat küldet erre a GlobalBoost címre.",
-			"singletip4": "<b>A pénztárca egyenlegét</b> úgy kérdezheti le, hogy elmegy a bstyexplorer.globalboost.info vagy a insight.globalboost.info weblapokra, és ott beadja ezt a GlobalBoost címet.",
-			"singletip5": "<b>Ha el akarja költeni a bitcoinjait,</b> akkor menjen a bstyexplorer.globalboost.info weblapra, és a privát kulcson lévő teljes egyenleget töltse át (sweep) a weblapon lévő számlájára. A pénzt úgy is elköltheti, hogy letölti valamelyik népszerű p2p GlobalBoost klienst, és beimportálja a privát kulcsot a p2p kliens pénztárcájába. Ne feledje, hogy miután beimportálta a kulcsot a p2p GlobalBoost kliensbe, a kulcsot a p2p kliens a pénztárcában lévő többi kulccsal együtt tárolja. Pénz küldésekor a visszajáró pénzt a p2p kliens pénztárcájában lévő másik GlobalBoost címre fogják küldeni. Ekkor biztonsági másolatot kell készítenie a p2p kliens pénztárcáról, és a másolatot biztos helyen kell őriznie, mivel a maradék bitcoinjait a pénztárca kulcsai tárolják. Satoshi tanácsa, hogy pénztárcát soha ne töröljünk.",
+			"singletip2": "<b>A pénztárca biztonságos megőrzése</b> érdekében nyomtassa ki vagy más módon rögzítse a GlobalBoost címet és privát kulcsot. Fontos, hogy a privát kulcsból készítsen másolatot, és tárolja biztonságos helyen. Ez a webhely nem tud az ön privát kulcsairól. Ha ismeri a PGP-t, akkor egyben letöltheti az egész web lapot, és ellenőrizheti, hogy a webhely szerzője álatal írt valódi változatot töltötte-e le. Ehhez össze kell hasonlítania a HTML-ből képzett SHA256 zanzát a webhely láblécében hivatkozott, aláírt verzió történetben lévő SHA256 zanzával. Ha elhagyja/megfrissíti a webhelyet vagy megnyomja az 'Új cím előállítása' gombot, akkor egy új privát kulcs áll elő, és az előzőleg megjelenített privát kulcs elvész. A GlobalBoost címhez tartozó privát kulcsot titokban kell tartani. Bárki, aki megszerzi ezt a kulcsot, el tudja költeni az ehhez a címhez tartozó összes GlobalBoostot. Ha kinyomtatja a pénztárcát, akkor tárolja egy villámzáras vízhatlan nylon-zacskóban. A papír pénztárcát tekintse úgy, mintha pénz lenne.",
+			"singletip3": "<b>Pénzt úgy tehet</b> a pénztárcájába, hogy másokkal GlobalBoostokat küldet erre a GlobalBoost címre.",
+			"singletip4": "<b>A pénztárca egyenlegét</b> úgy kérdezheti le, hogy elmegy a bstyexplorer.globalboost.info weblapra, és ott beadja ezt a GlobalBoost címet.",
+			"singletip5": "<b>Ha el akarja költeni a GlobalBoostjait,</b> akkor töltse le a GlobalBoost Core pénztárcát, és importálja be a privát kulcsot a pénztárcába. Ne feledje, hogy miután beimportálta a kulcsot a p2p GlobalBoost kliensbe, a kulcsot a p2p kliens a pénztárcában lévő többi kulccsal együtt tárolja. Pénz küldésekor a visszajáró pénzt a p2p kliens pénztárcájában lévő másik GlobalBoost címre fogják küldeni. Ekkor biztonsági másolatot kell készítenie a p2p kliens pénztárcáról, és a másolatot biztos helyen kell őriznie, mivel a maradék GlobalBoostjait a pénztárca kulcsai tárolják. Satoshi tanácsa, hogy pénztárcát soha ne töröljünk.",
 
 			// paper wallet html
 			"paperlabelhideart": "A grafika elrejtése?",
@@ -8457,14 +8566,14 @@ ninja.translator = {
 			"bulkprint": "Nyomtatás",
 			"bulklabelcsv": "Vesszővel elválasztott értékek (CSV):",
 			"bulklabelformat": "Index, Cím, Privát cím (WIF)",
-			"bulklabelq1": "Miért jó a Tömeges pénztárca használata, ha Ön bitcoint szeretne elfogadni a web-en?",
-			"bulka1": "Ha Ön bitcoint szeretne elfogadni a web-en, akkor a szokásos megoldás az, hogy installálja a hivatalos GlobalBoost kliens démont (\"bitcoind\"). Sok web szolgáltató nem támogatja a GlobalBoost démon installálását. Ráadásul, ha a GlobalBoost démont a web szerveren futtatja, akkor a privát kulcsai is a web szerveren lesznek tárolva, és a web szerver meghekkelésekor ellophatják őket. A Tömeges pénztárca használatakor csak a GlobalBoost címeket kell feltölteni a web szerverre, a privát kulcsokat nem. Így nem kell aggódnia, hogy ellopják a GlobalBoost pénztárcáját, ha betörnek a web szerverre.",
+			"bulklabelq1": "Miért jó a Tömeges pénztárca használata, ha Ön GlobalBoostot szeretne elfogadni a web-en?",
+			"bulka1": "Ha Ön GlobalBoostot szeretne elfogadni a web-en, akkor a szokásos megoldás az, hogy installálja a hivatalos GlobalBoost kliens démont (\"globalboostd\"). Sok web szolgáltató nem támogatja a GlobalBoost démon installálását. Ráadásul, ha a GlobalBoost démont a web szerveren futtatja, akkor a privát kulcsai is a web szerveren lesznek tárolva, és a web szerver meghekkelésekor ellophatják őket. A Tömeges pénztárca használatakor csak a GlobalBoost címeket kell feltölteni a web szerverre, a privát kulcsokat nem. Így nem kell aggódnia, hogy ellopják a GlobalBoost pénztárcáját, ha betörnek a web szerverre.",
 			"bulklabelq2": "Hogyan használható a Tömeges pénztárca az Ön web helyén GlobalBoost elfogadásra?",
 			"bulklabela2li1": "A Tömeges pénztárcával állítson elő nagy mennyiségű (10,000+) GlobalBoost címet. Másolja át a vesszővel elválasztott adatokat (CSV) egy biztonságos szöveges állományba a számítógépére. A szöveges állományról készítsen mentést, és azt őrizze biztonságos környezetben.",
 			"bulklabela2li2": "Importálja be a GlobalBoost címeket a web szerverén futó adatbázisba. (A pénztárca privát kulcsait ne importája be, mert ezzel azt kockáztatja, hogy a hackerek ellopják a pénzét. Csak a GlobalBoost címeket importálja be, úgy, ahogy azt a ügyfelei látják majd.)",
-			"bulklabela2li3": "Web helyének vásárlókosarába vegye fel a bitcoinnal történő fizetés lehetőségét. Ha egy ügyfél bitcoinnal kíván fizetni, akkor \"fizetési címként\" az adatbázis egyik címét jelenítse meg, és a megrendelés mellett ezt a címet tárolja.",
-			"bulklabela2li4": "Most szüksége van arra, hogy értesítést kapjon, ha megérkezett a pénz. A Google-on keressen rá a \"GlobalBoost payment notification\" kifejezésre, és iratkozzon föl valamelyik szolgáltatóhoz, amely értesítést küld, ha bizonyos címekre Bitcoint küldtek. Számos ilyen szolgáltató van, amelyik Web szervíz, API, SMS, Email, stb. segítségével értesítést küld. Amint megérkezik az értesítés, amelynek automatikus figyelése beprogramozható, máris megkezdheti az ügyfél megrendelésének feldolgozását. Ha manuálisan szeretné ellenőrizni, hogy érkezett-e valamelyik címre pénz, akkor a Block Explorer-t használhatja. A CÍM helyébe írja azt a GlobalBoost címet, amelyet ellenőrizni szeretne. A tranzakció megerősítéséhez 10 és 60 perc közötti időre van szükség.<br />http://www.insight.globalboost.info/address/CÍM<br /><br />A megerősítetlen tranzakciókat itt lehet megnézni: http://bstyexplorer.globalboost.info/ <br />A tranzakció 30 másodpercen belül megjelenik.",
-			"bulklabela2li5": "Az Ön bitcoinjai biztonságos módon gyűlnek a blokkláncon. Használja az 1. lépés során előállított eredeti pénztárcát, ha szeretné őket elkölteni.",
+			"bulklabela2li3": "Web helyének vásárlókosarába vegye fel a GlobalBoosttal történő fizetés lehetőségét. Ha egy ügyfél GlobalBoosttal kíván fizetni, akkor \"fizetési címként\" az adatbázis egyik címét jelenítse meg, és a megrendelés mellett ezt a címet tárolja.",
+			"bulklabela2li4": "Most szüksége van arra, hogy értesítést kapjon, ha megérkezett a pénz. A Google-on keressen rá a \"GlobalBoost payment notification\" kifejezésre, és iratkozzon föl valamelyik szolgáltatóhoz, amely értesítést küld, ha bizonyos címekre GlobalBoostot küldtek. Számos ilyen szolgáltató van, amelyik Web szervíz, API, SMS, Email, stb. segítségével értesítést küld. Amint megérkezik az értesítés, amelynek automatikus figyelése beprogramozható, máris megkezdheti az ügyfél megrendelésének feldolgozását. Ha manuálisan szeretné ellenőrizni, hogy érkezett-e valamelyik címre pénz, akkor a Block Explorer-t használhatja. A CÍM helyébe írja azt a GlobalBoost címet, amelyet ellenőrizni szeretne. A tranzakció megerősítéséhez 10 és 60 perc közötti időre van szükség.<br />https://bstyexplorer.globalboost.info/address/CÍM<br /><br />A megerősítetlen tranzakciókat itt lehet megnézni: https://bstyexplorer.globalboost.info/ <br />A tranzakció 30 másodpercen belül megjelenik.",
+			"bulklabela2li5": "Az Ön GlobalBoostjai biztonságos módon gyűlnek a blokkláncon. Használja az 1. lépés során előállított eredeti pénztárcát, ha szeretné őket elkölteni.",
 
 			// brain wallet html
 			"brainlabelenterpassphrase": "Adja be a jelmondatot: ",
@@ -8581,8 +8690,8 @@ ninja.translator = {
 			"singletip1": "<b>GlobalBoostウォレットとは</b> GlobalBoostのアドレスと対応するプライベートキーを組み合わせたものです。新しいアドレスがブラウザー上で生成され、上記に表示されています。",
 			"singletip2": "<b>このウォレットを守るためには</b> GlobalBoostアドレスとGlobalBoostプライベートキーを印刷するなどの手段で記録しなければいけません。プライベートキーが無いとペアになっているアドレスに送られたGlobalBoostが使えないので、人に晒されないような方法でプライベートキーのコピーを取り、大事に保管して下さい。このサイトはこのプライベートキーの保存はしません。PGPをご存知の方は、このサイトを1つのhtmlファイルで落とすことができるので、このサイトのhtmlファイルのSHA256ハッシュとサイトのフッターにデジタル署名されたメッセージに入ったハッシュを比べて不正にいじられていないかをお確かめいただけます。このページを閉じたり、離れたり、”新アドレス生成”を押すと現在表示されているプライベートキーは消え、新規アドレスが生成されるので、ご使用の場合は必ず何らかの手段で記録しておいて下さい。プライベートキーは秘密にしてください。共有されますと、対応するGlobalBoostアドレスに存在するコインが全て共有者間で利用可能となります。ウォレット情報を印刷したら、濡れないようにジップロックに入れましょう。紙幣と同様に扱うよう心がけてください。",
 			"singletip3": "<b>このウォレットにコインを追加 : </b> 他の人から自分のGlobalBoostアドレスに送ってもらう。",
-			"singletip4": "<b>残高照会は</b> blockchain.infoやblockexplorer.comに行き、GlobalBoostアドレスを入力してお調べ下さい。",
-			"singletip5": "<b>GlobalBoostを使おう。</b> 送金するには、このページで生成したプライベートキーをblockchain.infoのウォレットや各種パソコン・スマホ端末にあるウォレットアプリなどに取り込んで使えます。しかし、その時点でそのアドレスが取り込んだウォレットの他のアドレスと融合してしまい、この一つのアドレスのバックアップだけじゃGlobalBoostを保管することはできなくなります。取り込み先のウォレットを強いパスワードで暗号化し、バックアップして、安全に扱って下さい。GlobalBoostの考案者「サトシさん」曰く、「一度作ったウォレットを、空にしたとしても、削除しない方が良い。」(メールアドレスと同じく、いつ昔の友達や親戚から古いアドレス宛にGlobalBoostを送ってくるかわかりませんから。)",
+			"singletip4": "<b>残高照会は</b> bstyexplorer.globalboost.infoに行き、GlobalBoostアドレスを入力してお調べ下さい。",
+			"singletip5": "<b>GlobalBoostを使おう。</b> 送金するには、このページで生成したプライベートキーをGlobalBoost Coreウォレットに取り込んで使えます。しかし、その時点でそのアドレスが取り込んだウォレットの他のアドレスと融合してしまい、この一つのアドレスのバックアップだけじゃGlobalBoostを保管することはできなくなります。取り込み先のウォレットを強いパスワードで暗号化し、バックアップして、安全に扱って下さい。GlobalBoostの考案者「サトシさん」曰く、「一度作ったウォレットを、空にしたとしても、削除しない方が良い。」(メールアドレスと同じく、いつ昔の友達や親戚から古いアドレス宛にGlobalBoostを送ってくるかわかりませんから。)",
 
 			// paper wallet html
 			"paperlabelhideart": "デザイン非表示",
@@ -8602,12 +8711,12 @@ ninja.translator = {
 			"bulklabelcsv": "カンマ区切り値",
 			"bulklabelformat": "番号、アドレス、プライベートキー(WIF形式)",
 			"bulklabelq1": "ウェブサイトでGlobalBoostを受け付ける時、何故大量のアドレスを生成しておいた方がいいのか？",
-			"bulka1": "以前はGlobalBoostをサイトで受け付けたかったら、「bitcoind」というGlobalBoostのシステムサービスをサーバーにアップロードし、サーバー上で実行しなければいけませんでした。しかし、このやり方だとサーバーがハッキングされてしまった場合、プライベートキーも全て持って行かれてしまいます。大量に生成しておいて、GlobalBoostアドレスだけをサーバーにアップしておけば、プライベートキーを安全な場所に保管できます。",
+			"bulka1": "以前はGlobalBoostをサイトで受け付けたかったら、「globalboostd」というGlobalBoostのシステムサービスをサーバーにアップロードし、サーバー上で実行しなければいけませんでした。しかし、このやり方だとサーバーがハッキングされてしまった場合、プライベートキーも全て持って行かれてしまいます。大量に生成しておいて、GlobalBoostアドレスだけをサーバーにアップしておけば、プライベートキーを安全な場所に保管できます。",
 			"bulklabelq2": "どうやって大量生成を使ってサイトでGlobalBoostを受け付けられるようにできるのか？",
 			"bulklabela2li1": "大量生成タブで大量のGlobalBoostを生成(10,000+でも可)。出てくるCSVテキストをコピーして、安全なテキストエディターで貼り付けて、安全な場所に保存しておいて下さい。一つバックアップを取り、別の場所で保管しておく(強いパスワードのかかったzipなどで)",
 			"bulklabela2li2": "GlobalBoostアドレスをウェブサーバーにアップロード。プライベートキーはアップロードしないで下さい。ユーザーに見せたい宛先用のアドレスのみをアップロードして下さい。",
 			"bulklabela2li3": "サイトのショッピングカート機能にGlobalBoostのリンクを追加して下さい。クリックされた時、お値段と先ほどアップしたGlobalBoostアドレスが順番に出てくるようにしておいて下さい(1取引1アドレス)。注文の情報と一緒に、このアドレスも一緒に保存して、後で紐付けられるようにしておいて下さい。",
-			"bulklabela2li4": "後は支払いの通知を受けないと注文を通すか否か分かりません。グーグルで「GlobalBoost payment notification」と検索したら、SMS、メール、APIなどでGlobalBoostの支払いがあった際教えてくれます。これをコードの中に組み込んで、支払いがあったら注文を通すようにもできます。手動で送金があったかを見る場合、blockchain.infoに行き、宛先のアドレスを入力すれば、取引履歴から送金の事実を確認できます。大体送金の30秒後に表示され、10分～1時間の間に「確認」されます。",
+			"bulklabela2li4": "後は支払いの通知を受けないと注文を通すか否か分かりません。グーグルで「GlobalBoost payment notification」と検索したら、SMS、メール、APIなどでGlobalBoostの支払いがあった際教えてくれます。これをコードの中に組み込んで、支払いがあったら注文を通すようにもできます。手動で送金があったかを見る場合、bstyexplorer.globalboost.infoに行き、宛先のアドレスを入力すれば、取引履歴から送金の事実を確認できます。大体送金の30秒後に表示され、10分～1時間の間に「確認」されます。",
 			"bulklabela2li5": "送られたGlobalBoostはブロックチェーンにて安全に保管されます。送金するには1番で作成したウォレットを何らかのGlobalBoostソフトに取り込んでご利用下さい。",
 
 			// brain wallet html
@@ -8677,7 +8786,7 @@ ninja.translator = {
 		"zh-cn": {	
 			// javascript alerts or messages
 			"testneteditionactivated": "TESTNET EDITION ACTIVATED",
-			"paperlabelbitcoinaddress": "莱特币地址",
+			"paperlabelbitcoinaddress": "GlobalBoost地址",
 			"paperlabelprivatekey": "私钥 (WIF格式)",
 			"paperlabelencryptedkey": "加密私钥(需要密码)",
 			"bulkgeneratingaddresses": "创建地址中...",
@@ -8695,7 +8804,7 @@ ninja.translator = {
 			"vanityalertinvalidinputprivatekeysmatch": "错误输入，请使用不同的私钥。",
 
 			// header and menu html
-			"tagline": "开源JavaScript莱特币钱包工具",
+			"tagline": "开源JavaScriptGlobalBoost钱包工具",
 			"generatelabelbitcoinaddress": "地址生成中...",
 			"generatelabelmovemouse": "请移动鼠标产生随机种子...",
 			"generatelabelkeypress": "或者在文本框中输入随机字符",
@@ -8722,13 +8831,13 @@ ninja.translator = {
 			// single wallet html
 			"newaddress": "生成新地址",
 			"singleprint": "打印",
-			"singlelabelbitcoinaddress": "莱特币地址",
+			"singlelabelbitcoinaddress": "GlobalBoost地址",
 			"singlelabelprivatekey": "私钥 (WIF格式-可导入客户端的格式)",
-			"singletip1": "<b>莱特币钱包</b>就是这么简单，一个地址，对应一个私钥，浏览器已自动生成了一个，就显示在上面。私钥必须保密，地址可以公开。",
-			"singletip2": "<b>妥善保管你的钱包</b> 为了保护你的钱包，建议你用打印或者其他方式来保管你的私钥和地址。把你的私钥备份保存在安全、保密的位置是必要的。本站不提供私钥的相关知识，请自行学习。如果你熟悉PGP，你也可以下载这个HTML文件（它是单文件全功能的），用它的SHA256摘要和作者在本站页脚留下的相比对。本工具支持离线使用，这样它生成的私钥-地址就很难被监视了。莱特币私钥必须保密，任何知道你私钥的人都可以随意花费其对应地址的莱特币。你可以打印你的钱包（即纸钱包），把它装进一个防水的口袋里——就像你在保管纸币一样。",
-			"singletip3": "<b>获得莱特币: </b> 让别人往你的地址汇入莱特币。",
-			"singletip4": "<b>查询余额：</b> 访问bstyexplorer.globalboost.info或者insight.globalboost.info可以查看到任何地址中的莱特币余额。",
-			"singletip5": "<b>花费莱特币：</b> 你可以下载莱特币客户端，或者访问bstyexplorer.globalboost.info之类的在线钱包网站，导入你的莱特币私钥来花费对应地址上的莱特币。如果你选择了客户端，每当你发送一笔钱之后，找零有可能会发回客户端生成的另外一个地址，记得备份客户端生成的钱包文件，否则你可能丢钱。莱特币作者中本聪说过，不要删除任何钱包，因为你的亲戚朋友说不定还会往你的旧地址里汇款。",
+			"singletip1": "<b>GlobalBoost钱包</b>就是这么简单，一个地址，对应一个私钥，浏览器已自动生成了一个，就显示在上面。私钥必须保密，地址可以公开。",
+			"singletip2": "<b>妥善保管你的钱包</b> 为了保护你的钱包，建议你用打印或者其他方式来保管你的私钥和地址。把你的私钥备份保存在安全、保密的位置是必要的。本站不提供私钥的相关知识，请自行学习。如果你熟悉PGP，你也可以下载这个HTML文件（它是单文件全功能的），用它的SHA256摘要和作者在本站页脚留下的相比对。本工具支持离线使用，这样它生成的私钥-地址就很难被监视了。GlobalBoost私钥必须保密，任何知道你私钥的人都可以随意花费其对应地址的GlobalBoost。你可以打印你的钱包（即纸钱包），把它装进一个防水的口袋里——就像你在保管纸币一样。",
+			"singletip3": "<b>获得GlobalBoost: </b> 让别人往你的地址汇入GlobalBoost。",
+			"singletip4": "<b>查询余额：</b> 访问bstyexplorer.globalboost.info可以查看到任何地址中的GlobalBoost余额。",
+			"singletip5": "<b>花费GlobalBoost：</b> 你可以下载GlobalBoost Core钱包客户端，导入你的私钥来花费对应地址上的GlobalBoost。每当你发送一笔钱之后，找零有可能会发回客户端生成的另外一个地址，记得备份客户端生成的钱包文件，否则你可能丢钱。中本聪说过，不要删除任何钱包，因为你的亲戚朋友说不定还会往你的旧地址里汇款。",
 
 			// paper wallet html
 			"paperlabelhideart": "隐藏背景图案",
@@ -8748,13 +8857,13 @@ ninja.translator = {
 			"bulklabelcsv": "逗号分隔值：",
 			"bulklabelformat": "编号,地址,私钥(WIF格式)",
 			"bulklabelq1": "什么时候我会需要批量钱包？",
-			"bulka1": "例如，当你建设一个莱特币收款网站，需要分别为每一个用户准备一个收款地址时，传统的做法是使用莱特币客户端“bitcoind”生成大量的地址，但是不一定所有的网站托管都支持它。另外，你在服务器上运行莱特币客户端，也就意味着你的私钥也会保存在服务器上，当骇客攻破服务器时，你的莱特币可能会被盗。使用批量钱包一次生成大量的钱包，只把生成的地址放在服务器上，即使服务器被攻破，也不必担心莱特币的安全。",
-			"bulklabelq2": "我该怎样在我的网站上使用批量钱包接受莱特币？",
-			"bulklabela2li1": "    在批量钱包选项卡预生成大量莱特币地址（比如，一万个）。把生成的逗号分隔值清单（CSV）复制到一个安全的环境中，注意备份。",
+			"bulka1": "例如，当你建设一个GlobalBoost收款网站，需要分别为每一个用户准备一个收款地址时，传统的做法是使用GlobalBoost客户端“globalboostd”生成大量的地址，但是不一定所有的网站托管都支持它。另外，你在服务器上运行GlobalBoost客户端，也就意味着你的私钥也会保存在服务器上，当骇客攻破服务器时，你的GlobalBoost可能会被盗。使用批量钱包一次生成大量的钱包，只把生成的地址放在服务器上，即使服务器被攻破，也不必担心GlobalBoost的安全。",
+			"bulklabelq2": "我该怎样在我的网站上使用批量钱包接受GlobalBoost？",
+			"bulklabela2li1": "    在批量钱包选项卡预生成大量GlobalBoost地址（比如，一万个）。把生成的逗号分隔值清单（CSV）复制到一个安全的环境中，注意备份。",
 			"bulklabela2li2": "    把地址列表导入到Web服务器上（注意，<b>不要</b>把私钥部分也一并导入，否则会有被盗的危险）",
-			"bulklabela2li3": "    为你的客户提供一个莱特币支付的接口。每当一名客户选择使用莱特币支付，你就从你的数据库中提取一个地址，作为该客户专用的“付款地址”，并保存订单信息。",
-			"bulklabela2li4": "接下来你需要一个收款通知，联系相关服务的供应商（谷歌搜索“GlobalBoost payment notification”），它们可以监视指定地址的资金变动，并通过WebAPI、短信、电邮或者其他方式来提醒你，你也可以通过编程使一切自动化。在http://www.insight.globalboost.info/address/地址 或者 https://bstyexplorer.globalboost.info/address/地址 查看交易确认数。通常情况下，你能够在30秒之内看见交易，而根据你对安全的要求不同，你可能需要10分钟到1小时的时间等待交易确认。",
-			"bulklabela2li5": "莱特币在区块链上稳定之后，你就可以使用在第一步中生成的私钥来花费它们。",
+			"bulklabela2li3": "    为你的客户提供一个GlobalBoost支付的接口。每当一名客户选择使用GlobalBoost支付，你就从你的数据库中提取一个地址，作为该客户专用的“付款地址”，并保存订单信息。",
+			"bulklabela2li4": "接下来你需要一个收款通知，联系相关服务的供应商（谷歌搜索“GlobalBoost payment notification”），它们可以监视指定地址的资金变动，并通过WebAPI、短信、电邮或者其他方式来提醒你，你也可以通过编程使一切自动化。在https://bstyexplorer.globalboost.info/address/地址 查看交易确认数。通常情况下，你能够在30秒之内看见交易，而根据你对安全的要求不同，你可能需要10分钟到1小时的时间等待交易确认。",
+			"bulklabela2li5": "GlobalBoost在区块链上稳定之后，你就可以使用在第一步中生成的私钥来花费它们。",
 
 			// brain wallet html
 			"brainlabelenterpassphrase": "口令",
@@ -8763,7 +8872,7 @@ ninja.translator = {
 			"brainlabelconfirm": "口令确认",
 			"brainview": "生成脑钱包",
 			"brainalgorithm": "算法： SHA256 (口令)",
-			"brainlabelbitcoinaddress": "莱特币地址",
+			"brainlabelbitcoinaddress": "GlobalBoost地址",
 			"brainlabelprivatekey": "私钥(WIF格式)",
 
 			// vanity wallet html
@@ -8801,10 +8910,10 @@ ninja.translator = {
 			"detailkeyformats": "接受下列格式：WIF, WIFC, HEX, B64, B6, MINI, BIP38",
 			"detailview": "显示详情",
 			"detailprint": "打印",
-			"detaillabelnote1": "莱特币私钥应当是只有你知道的保密代码，这段代码有许多种不同的编码格式。下面会给出此私钥对应的地址、公钥，以及最流行的私钥编码格式(WIF, WIFC, HEX, B64, MINI)",
+			"detaillabelnote1": "GlobalBoost私钥应当是只有你知道的保密代码，这段代码有许多种不同的编码格式。下面会给出此私钥对应的地址、公钥，以及最流行的私钥编码格式(WIF, WIFC, HEX, B64, MINI)",
 			"detaillabelnote2": "GlobalBoost v0.6+ 存储压缩格式的公钥。现在客户端支持导入/导出私钥，命令是importprivkey/dumpprivkey，导出的格式可能因钱包文件版本而不同。",
-			"detaillabelbitcoinaddress": "莱特币地址",
-			"detaillabelbitcoinaddresscomp": "莱特币地址(压缩格式)",
+			"detaillabelbitcoinaddress": "GlobalBoost地址",
+			"detaillabelbitcoinaddresscomp": "GlobalBoost地址(压缩格式)",
 			"detaillabelpublickey": "公钥 (130位[0-9A-F]字符)",
 			"detaillabelpublickeycomp": "公钥 (压缩格式，66位[0-9A-F]字符)",
 			"detaillabelprivwif": "私钥 (WIF格式)<br />(51位base58字符) ",
@@ -8841,8 +8950,8 @@ ninja.translator = {
             "vanityalertinvalidinputprivatekeysmatch": "Некорректный ввод. Обе записи имеют одинаковый приватный ключ. Введите два разных приватных ключа.",
 
             // header and menu html
-            "tagline": "JavaScript генератор Лайткоин кошельков на стороне клиента с открытым исходным кодом",
-            "generatelabelbitcoinaddress": "Генерация Лайткоин адреса...",
+            "tagline": "JavaScript генератор GlobalBoost кошельков на стороне клиента с открытым исходным кодом",
+            "generatelabelbitcoinaddress": "Генерация GlobalBoost адреса...",
             "generatelabelmovemouse": "Двигайте указателем мыши по экрану для добавления случайности...",
             "generatelabelkeypress": "ИЛИ введите несколько случайных символов в это текстовое поле",
             "singlewallet": "Один кошелек",
@@ -8867,13 +8976,13 @@ ninja.translator = {
             // single wallet html
             "newaddress": "Сгенерировать новый адрес",
             "singleprint": "Распечатать",
-            "singlelabelbitcoinaddress": "Адрес Лайткоин кошелька",
+            "singlelabelbitcoinaddress": "Адрес GlobalBoost кошелька",
             "singlelabelprivatekey": "Приватный Ключ (в формате для импорта)",
-            "singletip1": "<b>Лайткоин кошелек</b> это простая пара идентификаторов, состоящая из адреса Лайткоин кошелька и соответствующего ему приватного ключа. Такой колшелек был сгенерирован для Вас в Вашем браузере и отображен выше.",
-            "singletip2": "<b>Для обеспечения сохранности этого кошелька</b> Вам необходимо распечатать или каким-либо другим спобом записать Лайткоин адрес и приватный ключ. Очень важно иметь запасную копию приватного ключа и хранить ее в безопасном месте. Этот сайт не хранит информацию о Вашем ключе. Если Вы имеете опыт работы с PGP, то Вы можете сохранить эту HTML страницу в формате архива и проверить то, что Вы используете подлинную версию страницы от автора сайта, сравнив SHA256 хэш этой HTML страницы с SHA256 хэшем указанным истории версий данной страницы, которая подписана ключем автора сайта. Данную ифнормацию можно найти внизу страницы. Если Вы покинете или обновите страницу с сайтом или нажмете кнопку 'Сгенерировать новый адрес', то будет сгенерирован новый приватный ключ и предыдущий приватный ключ восстановить будет невозможно. Ваш приватный ключ Лайткоин кошелька должен храниться в секрете. С кем бы Вы не поделились информацией о приватном ключе - он будет иметь возможность потратить Лайткоины кошелька с этим адресом. Если вы распечатали приватный ключ - необходимо обеспечить его сохранность в месте, недоступном для воды. Обращайтесь с бумажным кошельком для Лайткоинов как с наличными деньгами.",
-            "singletip3": "<b>Пополните кошелек</b> сообщив другим свой Лайткоин адрес.",
-            "singletip4": "<b>Проверить баланс кошелька</b> можно на сайте bstyexplorer.globalboost.info or insight.globalboost.info по адресу Лайткоин кошелька.",
-            "singletip5": "<b>Потратить Ваши Лайткоины</b> можно на сайте bstyexplorer.globalboost.info переведя все средства соответсвующие приватному ключу на аккаунт этого сайта. Также Вы можете потратить Лайткоины загрузив один из наиболее популярных Лайткоин p2p-клиентов и выполнив импорт Вашего приватного ключа. Необходимо учесть, что когда Вы импортируете свой один приватный ключ в программу-клиент и тратите Лайткоины - Ваш ключ смешан с другими приватными ключами в программе-клиенте. При выполнении транзакции по расходу или получению средств, сдача будет перенаправлена на другой Лайткоин адрес программного кошелька.После выполнения транзации необходимо сделать резервную копию Вашего программного кошелька и сохранить ее в надежном месте, так как на нем будут сожержаться оставшиеся средства. Сатоши рекомендует никогда не удалять кошелек.",
+            "singletip1": "<b>GlobalBoost кошелек</b> это простая пара идентификаторов, состоящая из адреса GlobalBoost кошелька и соответствующего ему приватного ключа. Такой колшелек был сгенерирован для Вас в Вашем браузере и отображен выше.",
+            "singletip2": "<b>Для обеспечения сохранности этого кошелька</b> Вам необходимо распечатать или каким-либо другим спобом записать GlobalBoost адрес и приватный ключ. Очень важно иметь запасную копию приватного ключа и хранить ее в безопасном месте. Этот сайт не хранит информацию о Вашем ключе. Если Вы имеете опыт работы с PGP, то Вы можете сохранить эту HTML страницу в формате архива и проверить то, что Вы используете подлинную версию страницы от автора сайта, сравнив SHA256 хэш этой HTML страницы с SHA256 хэшем указанным истории версий данной страницы, которая подписана ключем автора сайта. Данную ифнормацию можно найти внизу страницы. Если Вы покинете или обновите страницу с сайтом или нажмете кнопку 'Сгенерировать новый адрес', то будет сгенерирован новый приватный ключ и предыдущий приватный ключ восстановить будет невозможно. Ваш приватный ключ GlobalBoost кошелька должен храниться в секрете. С кем бы Вы не поделились информацией о приватном ключе - он будет иметь возможность потратить GlobalBoost кошелька с этим адресом. Если вы распечатали приватный ключ - необходимо обеспечить его сохранность в месте, недоступном для воды. Обращайтесь с бумажным кошельком для GlobalBoost как с наличными деньгами.",
+            "singletip3": "<b>Пополните кошелек</b> сообщив другим свой GlobalBoost адрес.",
+            "singletip4": "<b>Проверить баланс кошелька</b> можно на сайте bstyexplorer.globalboost.info по адресу GlobalBoost кошелька.",
+            "singletip5": "<b>Потратить Ваши GlobalBoost</b> можно, загрузив кошелек GlobalBoost Core и выполнив импорт Вашего приватного ключа. Необходимо учесть, что когда Вы импортируете свой один приватный ключ в программу-клиент и тратите GlobalBoost - Ваш ключ смешан с другими приватными ключами в программе-клиенте. При выполнении транзакции по расходу или получению средств, сдача будет перенаправлена на другой GlobalBoost адрес программного кошелька.После выполнения транзации необходимо сделать резервную копию Вашего программного кошелька и сохранить ее в надежном месте, так как на нем будут сожержаться оставшиеся средства. Сатоши рекомендует никогда не удалять кошелек.",
             "singleshare": "Поделиться",
             "singlesecret": "Хранить в секрете",
 
@@ -8893,14 +9002,14 @@ ninja.translator = {
             "bulkprint": "Распечатать",
             "bulklabelcsv": "Значения разделенные запятой:",
             "bulklabelformat": "Порядковый номер, Адрес, Приватный Ключ (импорт)",
-            "bulklabelq1": "Почему нужно использовать несколько кошельков, чтобы принимать Лайткоины на Вашем сайте?",
-            "bulka1": "Традиционный подход к приему Лайткоинов на Вашем сайте - это установка оффициального демона клиента Лайткоин ('bitcoind'). Большинство хостингов для вебсайтов не поддерживают установку демона Лайткоин. Также, запуск демона клиента Лайткоин на Вашем веб-сервере означает, что Вы храните приватные ключи на этом сервере и они могут быть украдены, если Ваш веб-сервер подвергнется взлому. При использовании нескольких кошельков Вы можете выгрузить только адреса Лайткоин на Ваш сервер, в то время как приватные ключи останутся в секрете. В этом случае Вам не следует беспокоиться того, что Ваш веб-сервер будет взломан и Лайткоин кошелек будет украден.",
-            "bulklabelq2": "Как использовать несколько кошельков, чтобы принимать Лайткоины на Вашем сайте?",
-            "bulklabela2li1": "Используйте вкладку 'Несколько кошельков', для того чтобы сгенерировать большое количество адресов Лайткоин (10.000+). Скопируйте и вставьте сгенерированные идентификаторы в виде списка (в формате CSV) в секретный файл на вашем компьютере. Сделайте резервную копию созданного файла и сохраните ее в надежном месте. ",
-            "bulklabela2li2": "Импортируйте Лайткоин адреса в базу данных или иное хранилище Вашего веб-сервера. (Не размещайте приватные ключи кошелька на Вашем веб-сервере, в противном случае Вы рискуете потерять свои Лайткоины. Своим клиентам Вам достаточно предоставить Лайткоин адрес.)",
-            "bulklabela2li3": "Добавьте опцию для оплаты заказа из корзины Вашего клиента для оплаты Лайткоинами. Если клиент выбирает оплату Лайткоинами - предоставьте ему информацию о Лайткоин адресе для приема оплаты, который будет закреплен за этим клиентом и сохраните соответствующим образом заказ.",
-            "bulklabela2li4": "Вам необходимо получать информацию о получении оплаты. Загуглите 'нотификации об оплате Лайткоинами' и подпишитесь на какой-нибудь сервис нотификаций. В интернете можно найти множество сервисов дял получения нотификаций через веб-сервисы, api, смс, электронную почту и т.д. Как только Вы получите нотификацию об оплате, которую можно обрабатывать в автоматическом режиме, Вы можете приступить к подготовке заказа для Вашего клиента. Чтобы вручную проверить статус оплаты воспользуйтесь сервисом Block Explorer. Заменить АДРЕС на Ваш адрес Лайткоин, который Вы хотите проверить. Подтверждение транзакции оплаты может занимать от 10 минут до одного часа. http://www.insight.globalboost.info/address/АДРЕС\n\nНеподтвержденные транзации оплаты можно посмотреть на: http://bstyexplorer.globalboost.info/\nНеподтвержденная транзакция будет отображаться через 30 секунд.",
-            "bulklabela2li5": "Лайткоины накапливаются в цепочке блоков. Используйте оригинальный файл сгенерированный на 1 шаге, чтобы потратить их.",
+            "bulklabelq1": "Почему нужно использовать несколько кошельков, чтобы принимать GlobalBoost на Вашем сайте?",
+            "bulka1": "Традиционный подход к приему GlobalBoost на Вашем сайте - это установка оффициального демона клиента GlobalBoost ('globalboostd'). Большинство хостингов для вебсайтов не поддерживают установку демона GlobalBoost. Также, запуск демона клиента GlobalBoost на Вашем веб-сервере означает, что Вы храните приватные ключи на этом сервере и они могут быть украдены, если Ваш веб-сервер подвергнется взлому. При использовании нескольких кошельков Вы можете выгрузить только адреса GlobalBoost на Ваш сервер, в то время как приватные ключи останутся в секрете. В этом случае Вам не следует беспокоиться того, что Ваш веб-сервер будет взломан и GlobalBoost кошелек будет украден.",
+            "bulklabelq2": "Как использовать несколько кошельков, чтобы принимать GlobalBoost на Вашем сайте?",
+            "bulklabela2li1": "Используйте вкладку 'Несколько кошельков', для того чтобы сгенерировать большое количество адресов GlobalBoost (10.000+). Скопируйте и вставьте сгенерированные идентификаторы в виде списка (в формате CSV) в секретный файл на вашем компьютере. Сделайте резервную копию созданного файла и сохраните ее в надежном месте. ",
+            "bulklabela2li2": "Импортируйте GlobalBoost адреса в базу данных или иное хранилище Вашего веб-сервера. (Не размещайте приватные ключи кошелька на Вашем веб-сервере, в противном случае Вы рискуете потерять свои GlobalBoost. Своим клиентам Вам достаточно предоставить GlobalBoost адрес.)",
+            "bulklabela2li3": "Добавьте опцию для оплаты заказа из корзины Вашего клиента для оплаты GlobalBoost. Если клиент выбирает оплату GlobalBoost - предоставьте ему информацию о GlobalBoost адресе для приема оплаты, который будет закреплен за этим клиентом и сохраните соответствующим образом заказ.",
+            "bulklabela2li4": "Вам необходимо получать информацию о получении оплаты. Загуглите 'нотификации об оплате GlobalBoost' и подпишитесь на какой-нибудь сервис нотификаций. В интернете можно найти множество сервисов дял получения нотификаций через веб-сервисы, api, смс, электронную почту и т.д. Как только Вы получите нотификацию об оплате, которую можно обрабатывать в автоматическом режиме, Вы можете приступить к подготовке заказа для Вашего клиента. Чтобы вручную проверить статус оплаты воспользуйтесь сервисом Block Explorer. Заменить АДРЕС на Ваш адрес GlobalBoost, который Вы хотите проверить. Подтверждение транзакции оплаты может занимать от 10 минут до одного часа. https://bstyexplorer.globalboost.info/address/АДРЕС\n\nНеподтвержденные транзации оплаты можно посмотреть на: https://bstyexplorer.globalboost.info/\nНеподтвержденная транзакция будет отображаться через 30 секунд.",
+            "bulklabela2li5": "GlobalBoost накапливаются в цепочке блоков. Используйте оригинальный файл сгенерированный на 1 шаге, чтобы потратить их.",
 
             // brain wallet html
             "brainlabelenterpassphrase": "Парольная фраза:",
@@ -8909,7 +9018,7 @@ ninja.translator = {
             "brainlabelconfirm": "Подтверждение парольной фразы:",
             "brainview": "Просмотр",
             "brainalgorithm": "Алгоритм SHA256(парольная фраза)",
-            "brainlabelbitcoinaddress": "Адрес Лайткоин кошелька:",
+            "brainlabelbitcoinaddress": "Адрес GlobalBoost кошелька:",
             "brainlabelprivatekey": "Приватный ключ (в формате импорта):",
 
             // vanity wallet html
@@ -8927,7 +9036,7 @@ ninja.translator = {
             "vanitylabelradioadd": "Сложить",
             "vanitylabelradiomultiply": "Перемножить",
             "vanitycalc": "Вычислить адрес кошелька",
-            "vanitylabelbitcoinaddress": "Адрес Лайткоин кошелька:",
+            "vanitylabelbitcoinaddress": "Адрес GlobalBoost кошелька:",
             "vanitylabelnotesbitcoinaddress": "Это Ваш новый адрес с префиксом.",
             "vanitylabelpublickeyhex": "Публичный ключ (в формате HEX):",
             "vanitylabelnotespublickeyhex": "Это публичный ключ в формате hex.",
@@ -8939,10 +9048,10 @@ ninja.translator = {
             "detailkeyformats": "Форматы ключа: WIF, WIFC, HEX, B64, B6, MINI, BIP38",
             "detailview": "Детальная информация",
             "detailprint": "Распечатать",
-            "detaillabelnote1": "Ваш Приватный Ключ - это секретная информация, которую знаете только Вы. Этот ключ можно закодировать несколькими способами. Ниже вы видите адрес Лайткоин и публичный ключ, которые соответствуют Вашему приватному ключу, если Ваш приватный ключ в одном из популярных форматов (WIF, WIFC, HEX, B64, MINI)",
-            "detaillabelnote2": "Приложение GlobalBoost версии 0.6 и выше хранит ключи в сжатом формате. Это приложение также поддерживает импорт и экспорт приватных ключей командами importprivkey/dumpprivkey. Формат экспортированного ключа определяется кошельком, который сгенерировал адрес Лайткоин.",
-            "detaillabelbitcoinaddress": "Адрес Лайткоин кошелька",
-            "detaillabelbitcoinaddresscomp": "Короткий адрес Лайткоин кошелька",
+            "detaillabelnote1": "Ваш Приватный Ключ - это секретная информация, которую знаете только Вы. Этот ключ можно закодировать несколькими способами. Ниже вы видите адрес GlobalBoost и публичный ключ, которые соответствуют Вашему приватному ключу, если Ваш приватный ключ в одном из популярных форматов (WIF, WIFC, HEX, B64, MINI)",
+            "detaillabelnote2": "Приложение GlobalBoost версии 0.6 и выше хранит ключи в сжатом формате. Это приложение также поддерживает импорт и экспорт приватных ключей командами importprivkey/dumpprivkey. Формат экспортированного ключа определяется кошельком, который сгенерировал адрес GlobalBoost.",
+            "detaillabelbitcoinaddress": "Адрес GlobalBoost кошелька",
+            "detaillabelbitcoinaddresscomp": "Короткий адрес GlobalBoost кошелька",
             "detaillabelpublickey": "Публичный ключ (130 символов [0-9A-F]):",
             "detaillabelpublickeycomp": "Публичный ключ (короткий, 66 символов [0-9A-F]):",
             "detaillabelprivwif": "Приватный ключ (в формате импорта), 51 символ base58, начинается с '5'",
@@ -8954,7 +9063,7 @@ ninja.translator = {
             "detaillabelpassphrase": "Парольная фраза BIP38",
             "detaildecrypt": "Расшифровать BIP38",
             "detaillabelq1": "Как сделать кошелек используя игральный кости? Что такое B6?",
-            "detaila1": "Очень важно понимать, что при генерации Лайткоин кошелька используются действительно случайные числа. Физическая случайность лучше компьютерной псевдо-случайности. Самым простым способом генерации физической случайности является игральная кость. Для генерации Приватного Ключа Лайткоин кошелька Вам нужна игральная кость с шестью сторонами, которую необходимо бросить 99 раз. Необходимо записать каждую цифру, выпавшую на игральной кости. Итоговый результат необходимо записать в таком виде: 1=1, 2=2, 3=3, 4=4, 5=5, 6=0. Таким образом Вы запишите большое случайное число - Ваш Приватный Ключ, в формате B6 или Base6. После этого Вы можете ввести 99 символов приватного ключа в формате Base6 в текстовое поле вверху страницы и получить детальную информацию о кошельке. После этого Вы сможете увидеть адрес Лайткоин кошелька соответствующий полученному приватному ключу. Вам потребуется сделать запись приватного ключа в формате для импорта, так как он наиболее часто используется."
+            "detaila1": "Очень важно понимать, что при генерации GlobalBoost кошелька используются действительно случайные числа. Физическая случайность лучше компьютерной псевдо-случайности. Самым простым способом генерации физической случайности является игральная кость. Для генерации Приватного Ключа GlobalBoost кошелька Вам нужна игральная кость с шестью сторонами, которую необходимо бросить 99 раз. Необходимо записать каждую цифру, выпавшую на игральной кости. Итоговый результат необходимо записать в таком виде: 1=1, 2=2, 3=3, 4=4, 5=5, 6=0. Таким образом Вы запишите большое случайное число - Ваш Приватный Ключ, в формате B6 или Base6. После этого Вы можете ввести 99 символов приватного ключа в формате Base6 в текстовое поле вверху страницы и получить детальную информацию о кошельке. После этого Вы сможете увидеть адрес GlobalBoost кошелька соответствующий полученному приватному ключу. Вам потребуется сделать запись приватного ключа в формате для импорта, так как он наиболее часто используется."
         }
 	}
 };
@@ -9629,6 +9738,22 @@ ninja.wallets.detailwallet = {
 				}
 			}
 			ninja.wallets.detailwallet.populateKeyDetails(btcKey);
+			ninja.wallets.detailwallet.showFormatNotice(key);
+		}
+	},
+
+	// names of the older wallets, by the version byte they put in front of a private key
+	oldFormatNames: { 0xD0: "the GlobalBoost-Y 0.17 wallet", 0xCD: "GlobalBoost-Y wallets 0.16 and older" },
+
+	// tell the user when the key they entered was written for an older GlobalBoost-Y wallet
+	showFormatNotice: function (key) {
+		var version = Bitcoin.ECKey.getWalletImportFormatVersion(key, false);
+		if (version == null) version = Bitcoin.ECKey.getWalletImportFormatVersion(key, true);
+		var name = ninja.wallets.detailwallet.oldFormatNames[version];
+		if (version != null && version != Bitcoin.ECKey.privateKeyPrefix && name && Bitcoin.ECKey.isSupportedPrivateKeyPrefix(version)) {
+			document.getElementById("detailformatnotice").innerHTML = "<b>The key you entered is written for " + name + ".</b> " +
+				"It is the same key as the one shown below in the current format, which GlobalBoost Core 25 and later can import.";
+			document.getElementById("detailformatnotice").style.display = "block";
 		}
 	},
 
@@ -9648,6 +9773,17 @@ ninja.wallets.detailwallet = {
 			document.getElementById("detailpubkeycomp").innerHTML = btcKey.getPubKeyHex();
 			document.getElementById("detailaddresscomp").innerHTML = bitcoinAddressComp;
 			document.getElementById("detailprivwifcomp").innerHTML = wifComp;
+
+			// the same key in the encodings written by older GlobalBoost-Y wallets (mainnet only)
+			if (!ninja.testnetMode) {
+				document.getElementById("detailprivwifold017comp").innerHTML = btcKey.getBitcoinWalletImportFormat(0xD0);
+				document.getElementById("detailprivwifold016comp").innerHTML = btcKey.getBitcoinWalletImportFormat(0xCD);
+				btcKey.setCompressed(false);
+				document.getElementById("detailprivwifold017").innerHTML = btcKey.getBitcoinWalletImportFormat(0xD0);
+				document.getElementById("detailprivwifold016").innerHTML = btcKey.getBitcoinWalletImportFormat(0xCD);
+				btcKey.setCompressed(true);
+				document.getElementById("detailoldformats").style.display = "block";
+			}
 
 			ninja.qrCode.showQrCode({
 				"detailqrcodepublic": bitcoinAddress,
@@ -9678,6 +9814,13 @@ ninja.wallets.detailwallet = {
 		document.getElementById("detailmini").style.display = "none";
 		document.getElementById("detailbip38commands").style.display = "none";
 		document.getElementById("detailbip38").style.display = "none";
+		document.getElementById("detailprivwifold017").innerHTML = "";
+		document.getElementById("detailprivwifold017comp").innerHTML = "";
+		document.getElementById("detailprivwifold016").innerHTML = "";
+		document.getElementById("detailprivwifold016comp").innerHTML = "";
+		document.getElementById("detailoldformats").style.display = "none";
+		document.getElementById("detailformatnotice").innerHTML = "";
+		document.getElementById("detailformatnotice").style.display = "none";
 	}
 };
 	</script>
@@ -9883,7 +10026,7 @@ ninja.wallets.splitwallet = {
 			testGetBitcoinAddressFromByteArray: function () {
 				var bytes = [4, 120, 152, 47, 64, 250, 12, 11, 122, 85, 113, 117, 131, 175, 201, 154, 78, 223, 211, 1, 162, 114, 157, 197, 155, 11, 142, 185, 225, 134, 146, 188, 181, 33, 240, 84, 250, 217, 130, 175, 76, 193, 147, 58, 253, 31, 27, 86, 62, 167, 121, 166, 170, 108, 206, 54, 163, 11, 148, 125, 214, 83, 230, 62, 68];
 				var address = ninja.publicKey.getBitcoinAddressFromByteArray(bytes);
-				if (address != "1Cnz9ULjzBPYhDw1J8bpczDWCEXnC9HuU1") {
+				if (address != "YBpRxqHvf551fbfgBSFMxeB5f5NQu6KA7c") {
 					return false;
 				}
 				return true;
@@ -10246,7 +10389,7 @@ ninja.wallets.splitwallet = {
 			testBugWithLeadingZeroBytePublicKey: function () {
 				var key = "5Je7CkWTzgdo1RpwjYhwnVKxQXt8EPRq17WZFtWcq5umQdsDtTP";
 				var btcKey = new Bitcoin.ECKey(key);
-				if (btcKey.getBitcoinAddress() != "1M6dsMZUjFxjdwsyVk8nJytWcfr9tfUa9E") {
+				if (btcKey.getBitcoinAddress() != "YL85giWfQ9eCcKceP3nKedr65WgnfvVV7u") {
 					return false;
 				}
 				return true;
@@ -10254,9 +10397,75 @@ ninja.wallets.splitwallet = {
 			testBugWithLeadingZeroBytePrivateKey: function () {
 				var key = "0004d30da67214fa65a41a6493576944c7ea86713b14db437446c7a8df8e13da";
 				var btcKey = new Bitcoin.ECKey(key);
-				if (btcKey.getBitcoinAddress() != "1NAjZjF81YGfiJ3rTKc7jf1nmZ26KN7Gkn") {
+				if (btcKey.getBitcoinAddress() != "YMCBP6CJgRx8gfnXLdFf5JyNEPrj46jqiD") {
 					return false;
 				}
+				return true;
+			},
+
+			// GlobalBoost (BSTY) key and address formats
+			testBstyKnownKeyCurrentFormat: function () {
+				// private key 1 in the format of GlobalBoost Core 25 and later (version byte 0x80, address version 77)
+				var btcKey = new Bitcoin.ECKey("0000000000000000000000000000000000000000000000000000000000000001");
+				btcKey.setCompressed(false);
+				if (btcKey.getBitcoinWalletImportFormat() != "5HpHagT65TZzG1PH3CSu63k8DbpvD8s5ip4nEB3kEsreAnchuDf") return false;
+				if (btcKey.getBitcoinAddress() != "YDJpPTMEysiNtjydDMnf6t1dBbNLgRjCYN") return false;
+				btcKey.setCompressed(true);
+				if (btcKey.getBitcoinWalletImportFormat() != "KwDiBf89QgGbjEhKnhXJuH7LrciVrZi3qYjgd9M7rFU73sVHnoWn") return false;
+				if (btcKey.getBitcoinAddress() != "YAhiNWqo2xYE7gvf75ksAWNZaxHBpHGVdB") return false;
+				return true;
+			},
+			testBstyReadsCurrentAndOlderWifFormats: function () {
+				var hex = "C4BBCB1FBEC99D65BF59D85C8CB62EE2DB963F0FE106F483D9AFA73BD4E39A8A";
+				// [key, compressed] for version bytes 0x80 (current), 0xD0 (0.17) and 0xCD (0.16 and older)
+				var keys = [
+					["5KJvsngHeMpm884wtkJNzQGaCErckhHJBGFsvd3VyK5qMZXj3hS", false],
+					["L3p8oAcQTtuokSCRHQ7i4MhjWc9zornvpJLfmg62sYpLRJF9woSu", true],
+					["7zpUzLaqpPvsukZNR7xKJ4EXTN84m2hM8PvVSc5DVjcrqH8MTpp", false],
+					["XtCaY5SNUCCohqFsXTh9kHGhRNEBbLV5qeB6Y1oc9q7Gwn7r581g", true],
+					["7tzFTeEkG7uCWHpFhP6KS6SCi2GuovAimUiAiA1XWmbhMP6scZ1", false],
+					["XSTgpbMfwjTPnHDZsEWUMkzEg4dE65fuMKJhremKgPr96nZQhVRd", true]
+				];
+				for (var i = 0; i < keys.length; i++) {
+					if (!ninja.privateKey.isPrivateKey(keys[i][0])) return false;
+					var btcKey = new Bitcoin.ECKey(keys[i][0]);
+					if (btcKey.priv == null || btcKey.getBitcoinHexFormat() != hex) return false;
+					if (btcKey.compressed != keys[i][1]) return false;
+					var expectedAddress = keys[i][1] ? "YB9SSpcyRtTJyR2L3LZv6jPt1G9jYwpyei" : "YHxtGGYtSZnBNGAQnHVEpCVraSQJpbjuUb";
+					if (btcKey.getBitcoinAddress() != expectedAddress) return false;
+					// whatever format was read, the key is written out in the current format
+					if (btcKey.getBitcoinWalletImportFormat() != keys[i % 2][0]) return false;
+				}
+				return true;
+			},
+			testBstyWritesOlderWifFormats: function () {
+				var btcKey = new Bitcoin.ECKey("C4BBCB1FBEC99D65BF59D85C8CB62EE2DB963F0FE106F483D9AFA73BD4E39A8A");
+				btcKey.setCompressed(false);
+				if (btcKey.getBitcoinWalletImportFormat(0xD0) != "7zpUzLaqpPvsukZNR7xKJ4EXTN84m2hM8PvVSc5DVjcrqH8MTpp") return false;
+				if (btcKey.getBitcoinWalletImportFormat(0xCD) != "7tzFTeEkG7uCWHpFhP6KS6SCi2GuovAimUiAiA1XWmbhMP6scZ1") return false;
+				btcKey.setCompressed(true);
+				if (btcKey.getBitcoinWalletImportFormat(0xD0) != "XtCaY5SNUCCohqFsXTh9kHGhRNEBbLV5qeB6Y1oc9q7Gwn7r581g") return false;
+				if (btcKey.getBitcoinWalletImportFormat(0xCD) != "XSTgpbMfwjTPnHDZsEWUMkzEg4dE65fuMKJhremKgPr96nZQhVRd") return false;
+				return true;
+			},
+			testBstyRejectsForeignOrDamagedWif: function () {
+				// the same key in Litecoin's format (version byte 0xB0) is not a GlobalBoost key
+				if (ninja.privateKey.isPrivateKey("6vcfLvDpYnHdbVxoQa6Lmo3k9iR5xVjKwwf3dp4XgmQT3QJywYi")) return false;
+				if (ninja.privateKey.isPrivateKey("T9eQEuuasGtQXGqHq34aGiF7TToJswopdWEvdUiaSWzVwBivgnwo")) return false;
+				// one changed character breaks the checksum
+				if (ninja.privateKey.isPrivateKey("5KJvsngHeMpm884wtkJNzQGaCErckhHJBGFsvd3VyK5qMZXj3hT")) return false;
+				if (ninja.privateKey.isPrivateKey("L3p8oAcQTtuokSCRHQ7i4MhjWc9zornvpJLfmg62sYpLRJF9woSv")) return false;
+				if ((new Bitcoin.ECKey("5KJvsngHeMpm884wtkJNzQGaCErckhHJBGFsvd3VyK5qMZXj3hT")).priv != null) return false;
+				return true;
+			},
+			testBstyAddressDecodeChecksVersion: function () {
+				var hash = Bitcoin.Address.decodeString("YHxtGGYtSZnBNGAQnHVEpCVraSQJpbjuUb");
+				if ((new Bitcoin.Address(hash)).toString() != "YHxtGGYtSZnBNGAQnHVEpCVraSQJpbjuUb") return false;
+				try {
+					// a Bitcoin address is not a GlobalBoost address
+					Bitcoin.Address.decodeString("1EHNa6Q4Jz2uvNExL497mE43ikXhwF6kZm");
+					return false;
+				} catch (e) { }
 				return true;
 			},
 
@@ -10371,19 +10580,21 @@ ninja.wallets.splitwallet = {
 		asynchronousTests: {
 			//https://en.bitcoin.it/wiki/BIP_0038
 			testBip38: function (done) {
+				// The BIP38 test vectors, encrypted for the GlobalBoost address of each key.
+				// (An encrypted key carries a hash of its address, so the Bitcoin vectors do not decrypt here.)
 				var tests = [
 				//No compression, no EC multiply
-					["6PRVWUbkzzsbcVac2qwfssoUJAN1Xhrg6bNk8J7Nzm5H7kxEbn2Nh2ZoGg", "TestingOneTwoThree", "5KN7MzqK5wt2TP1fQCYyHBtDrXdJuXbUzm4A9rKAteGu3Qi5CVR"],
-					["6PRNFFkZc2NZ6dJqFfhRoFNMR9Lnyj7dYGrzdgXXVMXcxoKTePPX1dWByq", "Satoshi", "5HtasZ6ofTHP6HCwTqTkLDuLQisYPah7aUnSKfC7h4hMUVw2gi5"],
+					["6PRTcgtBBSC1N7kH43d3DTjVuoFXNzKQLxwova2QZRrG6MZG282pt8PLFu", "TestingOneTwoThree", "5KN7MzqK5wt2TP1fQCYyHBtDrXdJuXbUzm4A9rKAteGu3Qi5CVR"],
+					["6PRQoktot7YfSzqFJy2FyJVpyyt8fbstxZ88ZQyefZU4sBfCfb9S8w8T3U", "Satoshi", "5HtasZ6ofTHP6HCwTqTkLDuLQisYPah7aUnSKfC7h4hMUVw2gi5"],
 				//Compression, no EC multiply
-					["6PYNKZ1EAgYgmQfmNVamxyXVWHzK5s6DGhwP4J5o44cvXdoY7sRzhtpUeo", "TestingOneTwoThree", "L44B5gGEpqEDRS9vVPz7QT35jcBG2r3CZwSwQ4fCewXAhAhqGVpP"],
-					["6PYLtMnXvfG3oJde97zRyLYFZCYizPU5T3LwgdYJz1fRhh16bU7u6PPmY7", "Satoshi", "KwYgW8gcxj1JWJXhPSu4Fqwzfhp5Yfi42mdYmMa4XqK7NJxXUSK7"],
+					["6PYM3MebgzfnqNDKRFkMR3Ugts2mW2SEfeU7FoQZrxFySqQwhihem8svNw", "TestingOneTwoThree", "L44B5gGEpqEDRS9vVPz7QT35jcBG2r3CZwSwQ4fCewXAhAhqGVpP"],
+					["6PYMKwKQPmNJGmcLo36Ri5oz6SC3Tfdzef3QkTyyADtKKJm4qJdV8EfaDw", "Satoshi", "KwYgW8gcxj1JWJXhPSu4Fqwzfhp5Yfi42mdYmMa4XqK7NJxXUSK7"],
 				//EC multiply, no compression, no lot/sequence numbers
-					["6PfQu77ygVyJLZjfvMLyhLMQbYnu5uguoJJ4kMCLqWwPEdfpwANVS76gTX", "TestingOneTwoThree", "5K4caxezwjGCGfnoPTZ8tMcJBLB7Jvyjv4xxeacadhq8nLisLR2"],
-					["6PfLGnQs6VZnrNpmVKfjotbnQuaJK4KZoPFrAjx1JMJUa1Ft8gnf5WxfKd", "Satoshi", "5KJ51SgxWaAYR13zd9ReMhJpwrcX47xTJh2D3fGPG9CM8vkv5sH"],
+					["6PfSf3orVeJwyxcPyBQQuiTiyYNJXsmZBQ1mL8hvF3mr2Nm46vNdnA6KkC", "TestingOneTwoThree", "5K4caxezwjGCGfnoPTZ8tMcJBLB7Jvyjv4xxeacadhq8nLisLR2"],
+					["6PfXPMB3D3GN92om8zQxmPFkP1cPsccvQ6FcWnfq1Rdbmwdt9fJSbjsV8w", "Satoshi", "5KJ51SgxWaAYR13zd9ReMhJpwrcX47xTJh2D3fGPG9CM8vkv5sH"],
 				//EC multiply, no compression, lot/sequence numbers
-					["6PgNBNNzDkKdhkT6uJntUXwwzQV8Rr2tZcbkDcuC9DZRsS6AtHts4Ypo1j", "MOLON LABE", "5JLdxTtcTHcfYcmJsNVy1v2PMDx432JPoYcBTVVRHpPaxUrdtf8"],
-					["6PgGWtx25kUg8QWvwuJAgorN6k9FbE25rv5dMRwu5SKMnfpfVe5mar2ngH", Crypto.charenc.UTF8.bytesToString([206, 156, 206, 159, 206, 155, 206, 169, 206, 157, 32, 206, 155, 206, 145, 206, 146, 206, 149])/*UTF-8 characters, encoded in source so they don't get corrupted*/, "5KMKKuUmAkiNbA3DazMQiLfDq47qs8MAEThm4yL8R2PhV1ov33D"]];
+					["6PgD3tionGjTHofHbMNwVYHZRFJavEDwwKYcstfjEAHFTkUGrC5KA1RX51", "MOLON LABE", "5JLdxTtcTHcfYcmJsNVy1v2PMDx432JPoYcBTVVRHpPaxUrdtf8"],
+					["6PgCzDLoC7jXyQkWr3FuoMRGVUK1d294DzeMQMF7QzztivEMCMKPV3r8yw", Crypto.charenc.UTF8.bytesToString([206, 156, 206, 159, 206, 155, 206, 169, 206, 157, 32, 206, 155, 206, 145, 206, 146, 206, 149])/*UTF-8 characters, encoded in source so they don't get corrupted*/, "5KMKKuUmAkiNbA3DazMQiLfDq47qs8MAEThm4yL8R2PhV1ov33D"]];
 
 				// running each test uses a lot of memory, which isn't freed
 				// immediately, so give the VM a little time to reclaim memory
@@ -10520,10 +10731,11 @@ if (ninja.getQueryString()["culture"] != undefined) {
 if (ninja.getQueryString()["testnet"] == "true" || ninja.getQueryString()["testnet"] == "1") {
 	document.getElementById("testnet").innerHTML = ninja.translator.get("testneteditionactivated");
 	document.getElementById("testnet").style.display = "block";
-	document.getElementById("detailwifprefix").innerHTML = "'9'";
-	document.getElementById("detailcompwifprefix").innerHTML = "'c'";
-	Bitcoin.Address.networkVersion = 0x6F; // testnet
-	Bitcoin.ECKey.privateKeyPrefix = 0xEF; // testnet
+	document.getElementById("detailwifprefix").innerHTML = "'7'";
+	document.getElementById("detailcompwifprefix").innerHTML = "'V'";
+	Bitcoin.Address.networkVersion = 0x41; // testnet (65, addresses start with T)
+	Bitcoin.ECKey.privateKeyPrefix = 0xC1; // testnet (193)
+	Bitcoin.ECKey.legacyPrivateKeyPrefixes = []; // the older mainnet formats do not apply on testnet
 	ninja.testnetMode = true;
 }
 if (ninja.getQueryString()["showseedpool"] == "true" || ninja.getQueryString()["showseedpool"] == "1") {
